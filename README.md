@@ -6,29 +6,17 @@ A guided course for [QUICKSURFACE](https://www.quicksurface.com/?p=quicksurface8
 
 ## Install on Windows
 
-You install the trainer with a Windows installer file (`.msi`). It is not in this repository or in your clone. GitHub builds it, so download it first.
+**[⬇ Download QS-Trainer-Setup.msi](https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/raw/main/installer/QS-Trainer-Setup.msi)** (about 8 MB, Windows 10 or 11)
 
-**From a release** (once one is published):
+1. Click the link above. The installer saves to your Downloads folder.
+2. Double-click `QS-Trainer-Setup.msi`.
+3. If Windows says **"Windows protected your PC"**, click **More info**, then **Run anyway**. This appears because the installer is not code-signed yet.
+4. Click **Next**, then **Install**, and **Yes** when Windows asks for permission.
+5. Open **QS Trainer** from the Start menu or the desktop icon.
 
-1. Open the [latest release](https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/releases/latest).
-2. Under **Assets**, download `qs-app-x86_64-pc-windows-msvc.msi`.
+That's it. No other software is needed apart from QUICKSURFACE itself. More detail, including how to update and uninstall, is in [installer/README.md](installer/README.md).
 
-**Before the first release**, every pull request builds the installer. Get it from the build:
-
-1. Open the [Release workflow runs](https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/actions/workflows/release.yml) while signed in to GitHub, and pick the newest green run.
-2. Under **Artifacts** at the bottom, download `artifacts-build-local-x86_64-pc-windows-msvc`.
-3. Unzip it. The `.msi` is inside, next to a `.zip` holding a bare `qs-trainer.exe`.
-
-Or [build the installer yourself](#build-the-installer-yourself).
-
-**Then:**
-
-1. Double-click the `.msi`. Windows may show "Windows protected your PC" because the installer is not code-signed yet: click **More info**, then **Run anyway**. Installing needs administrator rights.
-2. Start **QS Trainer** from the Start menu or the desktop shortcut.
-
-The installer puts `qs-trainer.exe` in `C:\Program Files\QS Trainer\bin` and adds that folder to `PATH`, so `qs-trainer list` and the other commands below also work in a new terminal. Uninstall it from **Settings > Apps** like any other program.
-
-**Updating.** The trainer checks GitHub for a newer release when it starts (you can turn this off in Settings). When one is out, an **Update** button appears at the top right. Download the new `.msi` and run it; it replaces the old version and keeps your progress, notes and sample files, which live in `%APPDATA%\qs-trainer`.
+**Updating.** When a new version is out, QS Trainer shows an **Update** button in the top-right corner. Download the installer again and run it. Your progress, notes and sample files are kept (they live in `%APPDATA%\qs-trainer`).
 
 ## Using the trainer
 
@@ -70,6 +58,10 @@ cargo run -p qs-app --bin qs-trainer              # open the window
 cargo run -p qs-app --bin qs-trainer -- --help    # list the commands
 ```
 
+### Test builds
+
+Every pull request builds the installer. Open the PR's **Release** workflow run and download `artifacts-build-local-x86_64-pc-windows-msvc` under **Artifacts**.
+
 ### Build the installer yourself
 
 On Windows you need [Rust](https://rustup.rs) with the Visual Studio C++ build tools that rustup offers to install, and the [WiX Toolset 3.14](https://github.com/wixtoolset/wix3/releases) (`wix314.exe`). Then, in the repository folder:
@@ -96,6 +88,7 @@ The installer is written to `target\distrib\qs-app-x86_64-pc-windows-msvc.msi`. 
 | `tools/gen-content` | Makes lesson stubs from a captured site catalog |
 | `tools/sync-catalog` | Crawls the tutorials site and reports what changed |
 | `assets/`, `tools/make-icon` | App icon and the script that draws it |
+| `installer/` | The current Windows installer (`QS-Trainer-Setup.msi`), updated automatically after each release |
 | `dist-workspace.toml`, `crates/qs-app/wix` | Windows installer and release settings |
 
 ## Writing a lesson
@@ -141,6 +134,7 @@ Releases are built by [dist](https://github.com/axodotdev/cargo-dist) (`dist-wor
 1. Set the new `version` in the root `Cargo.toml` (`[workspace.package]`) and commit it to `main`.
 2. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
 3. The **Release** workflow builds `qs-trainer.exe`, the `.msi` and a `.zip`, and publishes them as a GitHub release with checksums.
+4. The **Update installer on main** workflow then copies the new `.msi` to `installer/QS-Trainer-Setup.msi` on `main`, so the download link above always gets the latest version. To redo it by hand, run that workflow from the Actions tab with the tag.
 
 Every pull request also builds the installer; download it from the workflow run's **Artifacts** to try a change before it ships. The MSI layout (name, shortcuts, icon) is hand-edited in `crates/qs-app/wix/main.wxs`; keep `upgrade-guid` in `crates/qs-app/Cargo.toml` unchanged or upgrades will install side by side. The icon is drawn by `tools/make-icon/make_icon.py` into `assets/`; copy `assets/icon.ico` to `crates/qs-app/wix/Product.ico` after changing it. Run `dist plan` after changing the dist config, and `dist generate` after upgrading dist.
 
