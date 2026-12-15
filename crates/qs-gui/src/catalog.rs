@@ -1,38 +1,19 @@
 //! Builds the window's [`Course`] from `qs-catalog`, the lesson content
 //! compiled into the binary.
-//!
-//! Most lessons have no written steps yet (WS5 writes them), so a demo mode
-//! can give one lesson clearly marked demo steps and a quiz to show off the
-//! player. Tests use it too.
 
 use crate::backend::{
     ContentStatus, Course, Difficulty, LearningPath, Lesson, Module, QuizQuestion, Sample, Step,
 };
 
-pub const DEMO_LESSON: &str = "get-started-lesson-1";
-
 /// Load the embedded catalog.
-pub fn load_embedded(demo: bool) -> Result<Course, String> {
+pub fn load_embedded() -> Result<Course, String> {
     let cat = qs_catalog::Catalog::load_embedded().map_err(|e| e.to_string())?;
-    let mut course = from_catalog(&cat);
-    if demo {
-        add_demo(&mut course);
-    }
-    Ok(course)
+    Ok(from_catalog(&cat))
 }
 
-/// Load the embedded catalog with the demo lesson. For tests and demos.
+/// Load the embedded catalog, panicking if it is broken. For tests.
 pub fn load_course() -> Course {
-    load_embedded(true).expect("embedded catalog loads")
-}
-
-pub fn add_demo(course: &mut Course) {
-    if let Some(l) = course.lessons.iter_mut().find(|l| l.slug == DEMO_LESSON) {
-        if l.steps.is_empty() {
-            add_demo_content(l);
-            course.demo_lesson = Some(DEMO_LESSON.to_string());
-        }
-    }
+    load_embedded().expect("embedded catalog loads")
 }
 
 pub fn from_catalog(cat: &qs_catalog::Catalog) -> Course {
@@ -129,66 +110,7 @@ pub fn from_catalog(cat: &qs_catalog::Catalog) -> Course {
         lessons,
         samples,
         paths,
-        demo_lesson: None,
     }
-}
-
-/// Placeholder content so the player has something to show. Marked as demo
-/// in the UI; WS5 replaces it with steps written from the video.
-fn add_demo_content(lesson: &mut Lesson) {
-    lesson.status = ContentStatus::Draft;
-    lesson.tools = vec!["Import".into(), "View controls".into()];
-    let step = |title: &str, body: &str, menu: &str, expect: &str, tip: &str, at: &str| Step {
-        title: title.into(),
-        body: body.into(),
-        menu_path: menu.into(),
-        expect: expect.into(),
-        tip: tip.into(),
-        video_at: at.into(),
-    };
-    lesson.steps = vec![
-        step(
-            "Open the example scan",
-            "Load the example that ships with QUICKSURFACE.",
-            "Help > Examples > Lego block",
-            "A grey scanned mesh appears in the 3D view.",
-            "",
-            "00:30",
-        ),
-        step(
-            "Look around the model",
-            "Rotate, pan and zoom until you can see every face of the part.",
-            "",
-            "You can view the part from all sides.",
-            "Use the view buttons to snap to standard views.",
-            "01:10",
-        ),
-        step(
-            "Find the main toolbars",
-            "Follow the video and locate the tools it uses for this project.",
-            "",
-            "You know where each tool in the video lives.",
-            "",
-            "",
-        ),
-        step(
-            "Follow the project to the end",
-            "Work along with the video until you have the finished CAD model.",
-            "",
-            "A solid CAD body sits on top of the scan.",
-            "Pause the video after each step and catch up.",
-            "",
-        ),
-    ];
-    lesson.quiz = vec![QuizQuestion {
-        q: "Where do the built-in example files live?".into(),
-        choices: vec![
-            "File > Open recent".into(),
-            "Help > Examples".into(),
-            "Tools > Options".into(),
-        ],
-        answer: 1,
-    }];
 }
 
 #[cfg(test)]
@@ -201,7 +123,6 @@ mod tests {
         assert_eq!(c.modules.len(), 13);
         assert_eq!(c.lessons.len(), 146);
         assert_eq!(c.paths.len(), 3);
-        assert_eq!(c.demo_lesson.as_deref(), Some(DEMO_LESSON));
         assert_eq!(c.path("full").unwrap().lessons.len(), 146);
         // Every sample id a lesson uses is known.
         for l in &c.lessons {
@@ -221,11 +142,11 @@ mod tests {
     }
 
     #[test]
-    fn demo_lesson_has_steps() {
+    fn first_lesson_has_steps_and_quiz() {
         let c = load_course();
-        let l = c.lesson(DEMO_LESSON).unwrap();
+        let l = c.lesson("get-started-lesson-1").unwrap();
         assert!(!l.steps.is_empty());
-        assert!(l.quiz[0].answer < l.quiz[0].choices.len());
+        assert!(l.quiz.iter().all(|q| q.answer < q.choices.len()));
     }
 
     #[test]

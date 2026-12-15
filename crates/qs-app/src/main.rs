@@ -3,6 +3,8 @@
 //! With no subcommand it opens the desktop window (`qs-gui`); the
 //! subcommands list and check lesson content from the command line.
 
+mod download;
+
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -47,6 +49,21 @@ enum Command {
     Show {
         /// The lesson slug, as shown by `list`.
         slug: String,
+    },
+    /// Download sample files: `all`, a module id, a lesson slug or a sample id.
+    Download {
+        /// What to download, for example `all`, `basics`, `fillet` or `turbine`.
+        #[arg(required = true)]
+        targets: Vec<String>,
+        /// Use only files already on disk; never touch the network.
+        #[arg(long)]
+        offline: bool,
+        /// Data folder (default: the OS data folder, or $QS_TRAINER_DATA).
+        #[arg(long, value_name = "DIR")]
+        data_dir: Option<PathBuf>,
+        /// Afterwards, print sha256 and size_bytes for content/samples.toml.
+        #[arg(long)]
+        print_hashes: bool,
     },
     /// Check all lesson content and report problems.
     Validate {
@@ -108,6 +125,20 @@ fn main() -> ExitCode {
         }) => list(&catalog, module, status, path, &query.join(" ")),
         Some(Command::Show { slug }) => show(&catalog, &slug),
         Some(Command::Validate { strict }) => validate(&catalog, strict),
+        Some(Command::Download {
+            targets,
+            offline,
+            data_dir,
+            print_hashes,
+        }) => download::run(
+            &catalog,
+            &targets,
+            download::Options {
+                offline,
+                data: data_dir,
+                print_hashes,
+            },
+        ),
         Some(Command::Progress { data_dir, action }) => {
             progress::run(&catalog, data_dir.as_deref(), action)
         }

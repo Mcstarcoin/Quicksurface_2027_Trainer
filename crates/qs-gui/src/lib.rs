@@ -8,6 +8,7 @@ pub mod app;
 pub mod backend;
 pub mod catalog;
 pub mod celebrate;
+pub mod fetch;
 pub mod progress;
 pub mod screens;
 pub mod stub;
@@ -26,7 +27,6 @@ pub fn default_data_dir() -> PathBuf {
 /// Open the trainer window with the built-in lesson content and block until
 /// it closes.
 ///
-/// Set `QS_GUI_DEMO=1` to give the first lesson placeholder demo steps.
 pub fn run() -> eframe::Result {
     let cat = qs_catalog::Catalog::load_embedded().map_err(|e| {
         eframe::Error::AppCreation(format!("Could not load lesson content: {e}").into())
@@ -37,10 +37,7 @@ pub fn run() -> eframe::Result {
 /// Open the window for a catalog (for example one loaded with
 /// `qs-trainer --content DIR`).
 pub fn run_with(cat: qs_catalog::Catalog) -> eframe::Result {
-    let mut course = catalog::from_catalog(&cat);
-    if std::env::var_os("QS_GUI_DEMO").is_some() {
-        catalog::add_demo(&mut course);
-    }
+    let course = catalog::from_catalog(&cat);
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("QS Trainer — QUICKSURFACE course")
@@ -63,15 +60,19 @@ pub fn run_with(cat: qs_catalog::Catalog) -> eframe::Result {
                 PathBuf::from(settings.data_dir.trim())
             };
             let engine = progress::StoreEngine::open_in(&data_dir, &cat)?;
-            let downloads =
-                stub::fetch::StubDownloader::new(data_dir.join("samples"), Duration::from_secs(3));
-            let mut app = TrainerApp::new(
-                course,
-                Box::new(downloads),
-                Box::new(engine),
-                settings,
-                data_dir,
-            );
+            let downloads: Box<dyn backend::Downloader> =
+                if std::env::var_os("QS_GUI_FAKE_DOWNLOADS").is_some() {
+                    Box::new(stub::fetch::StubDownloader::new(
+                        data_dir.join("samples"),
+                        Duration::from_secs(3),
+                    ))
+                } else {
+                    Box::new(
+                        fetch::FetchDownloader::new(data_dir.clone(), &cat, false)?
+                            .with_repaint(cc.egui_ctx.clone()),
+                    )
+                };
+            let mut app = TrainerApp::new(course, downloads, Box::new(engine), settings, data_dir);
             if let Ok(start) = std::env::var("QS_GUI_START") {
                 app.screen = parse_start_screen(&start);
             }

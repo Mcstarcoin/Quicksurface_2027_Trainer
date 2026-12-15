@@ -6,6 +6,8 @@ use std::time::Duration;
 use egui::{Event as InputEvent, Key, Modifiers, RawInput};
 use qs_gui::backend::Event;
 use qs_gui::catalog;
+
+const FIRST: &str = "get-started-lesson-1";
 use qs_gui::progress::StoreEngine;
 use qs_gui::stub::fetch::StubDownloader;
 use qs_gui::{Screen, Settings, TrainerApp};
@@ -67,7 +69,7 @@ fn every_screen_draws() {
     ];
     screens.extend(course.modules.iter().map(|m| Screen::Module(m.id.clone())));
     // A lesson with a built-in example, one with samples, one with neither.
-    screens.push(Screen::Lesson(catalog::DEMO_LESSON.into()));
+    screens.push(Screen::Lesson(FIRST.into()));
     screens.push(Screen::Lesson("reverse-engineering-of-turbine".into()));
     screens.push(Screen::Lesson("reverse-engineering-threads".into()));
     for s in screens {
@@ -91,7 +93,7 @@ fn learner_journey_pick_download_tick_finish() {
     let ctx = egui::Context::default();
 
     // Continue goes to the first lesson of the beginner path.
-    assert_eq!(a.continue_target().as_deref(), Some(catalog::DEMO_LESSON));
+    assert_eq!(a.continue_target().as_deref(), Some(FIRST));
 
     // Opening a lesson with a sample starts its download.
     let slug = "reverse-engineering-of-turbine";
@@ -106,10 +108,10 @@ fn learner_journey_pick_download_tick_finish() {
     }
     assert!(a.lesson_download_state(slug).unwrap().is_ready());
 
-    // Tick steps and finish the demo lesson.
-    a.go(Screen::Lesson(catalog::DEMO_LESSON.into()));
+    // Tick a step and finish the first lesson.
+    a.go(Screen::Lesson(FIRST.into()));
     a.record(Event::StepChecked {
-        lesson: catalog::DEMO_LESSON.into(),
+        lesson: FIRST.into(),
         step: 0,
     });
     assert_eq!(a.summary().xp, 10);
@@ -117,8 +119,8 @@ fn learner_journey_pick_download_tick_finish() {
         a.celebrate.toasts.iter().any(|t| t.text == "+10 XP"),
         "ticking a step shows an XP toast"
     );
-    a.complete_lesson(catalog::DEMO_LESSON);
-    assert!(a.progress.lesson(catalog::DEMO_LESSON).completed);
+    a.complete_lesson(FIRST);
+    assert!(a.progress.lesson(FIRST).completed);
     assert_eq!(a.summary().xp, 60);
     assert!(
         a.celebrate
@@ -135,7 +137,7 @@ fn learner_journey_pick_download_tick_finish() {
     draw(&ctx, &mut a, input());
 
     // Continue now points past the finished lesson.
-    assert_ne!(a.continue_target().as_deref(), Some(catalog::DEMO_LESSON));
+    assert_ne!(a.continue_target().as_deref(), Some(FIRST));
 }
 
 #[test]
@@ -152,7 +154,7 @@ fn keyboard_navigation() {
     draw(&ctx, &mut a, key(Key::ArrowLeft, Modifiers::ALT));
     assert_eq!(a.screen, Screen::Map);
 
-    a.go(Screen::Lesson(catalog::DEMO_LESSON.into()));
+    a.go(Screen::Lesson(FIRST.into()));
     draw(&ctx, &mut a, key(Key::ArrowRight, Modifiers::COMMAND));
     assert_eq!(a.screen, Screen::Lesson("get-started-lesson-2".into()));
     draw(&ctx, &mut a, key(Key::Enter, Modifiers::COMMAND));

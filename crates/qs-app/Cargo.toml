@@ -16,3 +16,6 @@ qs-catalog.workspace = true
 qs-progress.workspace = true
 clap.workspace = true
 qs-gui = { path = "../qs-gui" }
+qs-fetch.workspace = true
+tokio = { version = "1", features = ["rt-multi-thread"] }
+directories = "6"

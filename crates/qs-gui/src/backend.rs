@@ -1,10 +1,9 @@
 //! The seam between the window and the three engine crates.
 //!
 //! The window only talks to the types and traits in this file. Course content
-//! comes from `qs-catalog` (see [`crate::catalog`]) and progress from
-//! `qs-progress` (see [`crate::progress`]). Downloads use the stub in
-//! [`crate::stub`] until `qs-fetch` merges; then a small adapter implements
-//! [`Downloader`] and nothing in `screens/` changes.
+//! comes from `qs-catalog` ([`crate::catalog`]), progress from `qs-progress`
+//! ([`crate::progress`]) and sample downloads from `qs-fetch`
+//! ([`crate::fetch`]). The tests swap in network-free stubs ([`crate::stub`]).
 //!
 //! The shapes follow the content contract in the software plan.
 
@@ -113,8 +112,6 @@ pub struct Course {
     pub lessons: Vec<Lesson>,
     pub samples: Vec<Sample>,
     pub paths: Vec<LearningPath>,
-    /// Lesson that carries placeholder demo steps, if demo mode is on.
-    pub demo_lesson: Option<String>,
 }
 
 impl Course {
