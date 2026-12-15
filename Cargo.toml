@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+# Each workstream adds its own crate on its own line.
+members = [
+    "crates/qs-catalog",
+    "crates/qs-app",
+    "crates/qs-progress",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Mcstarcoin/Quicksurface_2027_Trainer"
+rust-version = "1.85"
+
+[workspace.dependencies]
+qs-catalog = { path = "crates/qs-catalog" }
+qs-progress = { path = "crates/qs-progress" }
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+thiserror = "2"
+include_dir = "0.7"
+clap = { version = "4", features = ["derive"] }

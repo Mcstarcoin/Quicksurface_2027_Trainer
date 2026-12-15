@@ -1,0 +1,171 @@
+# Sample files used by the lessons. URLs are tried in order.
+# sha256 and size_bytes are filled in by the first verified download.
+# Files are downloaded from the official hosts at run time and never bundled.
+
+[[sample]]
+id = "examplesfiles"
+urls = ["https://www.quicksurface3d.com/samples/examplesfiles.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "basic_part_STL"
+urls = ["http://www.mesh2surface.com/samples/basic_part_STL.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "aerosol_knob"
+urls = ["https://www.mesh2surface.com/samples/aerosol_knob.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "npointsalign"
+urls = ["https://www.mesh2surface.com/samples/npointsalign.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "mill_turn_QSF"
+urls = ["http://www.mesh2surface.com/samples/mill_turn_QSF.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "watch_QSF"
+urls = ["http://www.mesh2surface.com/samples/watch_QSF.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "thread_tutorial"
+urls = ["http://www.quicksurface3d.com/samples/thread_tutorial.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "mechanicalpart"
+urls = ["https://www.mesh2surface.com/samples/mechanicalpart.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "plasticcap2"
+urls = ["https://www.quicksurface.com/samples/plasticcap2.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "cardoor"
+urls = ["https://www.quicksurface.com/samples/cardoor.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "turbine"
+urls = ["https://www.mesh2surface.com/samples/turbine.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "Z900_Cowl"
+urls = ["https://www.quicksurface.com/samples/Z900_Cowl.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "HubCap_Wheel_Truck"
+urls = ["https://www.quicksurface.com/samples/HubCap_Wheel_Truck.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "radio_panel"
+urls = ["https://www.quicksurface.com/samples/radio_panel.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "shifter_knob_mesh"
+urls = ["https://www.quicksurface.com/samples/shifter_knob_mesh.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "nozzle_prototype"
+urls = ["https://www.quicksurface.com/samples/nozzle_prototype.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "MotorCasing"
+urls = ["https://www.quicksurface.com/samples/MotorCasing.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "bosch_battery"
+urls = ["https://www.quicksurface.com/samples/bosch_battery.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "rim_insert"
+urls = ["https://www.quicksurface.com/samples/rim_insert.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "variable_thread"
+urls = ["https://www.quicksurface.com/samples/variable_thread.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "spindle"
+urls = ["https://www.quicksurface.com/samples/spindle.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "coolant_outlet_flange"
+urls = ["https://www.quicksurface.com/samples/coolant_outlet_flange.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "bmw_steering_wheel"
+urls = ["https://www.quicksurface.com/samples/bmw_steering_wheel.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "hydraulic_fitting"
+urls = ["https://www.quicksurface.com/samples/hydraulic_fitting.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "carmirrorbracket"
+urls = ["https://www.quicksurface3d.com/samples/carmirrorbracket.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "bumper_insert"
+urls = ["https://www.quicksurface.com/samples/bumper_insert.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "Impellerv2_mesh"
+urls = ["https://www.quicksurface.com/samples/Impellerv2_mesh.zip"]
+sha256 = ""
+size_bytes = 0
+
+[[sample]]
+id = "Bracket2"
+urls = ["https://www.quicksurface.com/samples/Bracket2.zip"]
+sha256 = ""
+size_bytes = 0

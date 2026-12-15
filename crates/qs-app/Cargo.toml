@@ -1,0 +1,17 @@
+[package]
+name = "qs-app"
+description = "qs-trainer: a guided training course for QUICKSURFACE"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "qs-trainer"
+path = "src/main.rs"
+
+[dependencies]
+qs-catalog.workspace = true
+qs-progress.workspace = true
+clap.workspace = true
