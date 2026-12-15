@@ -1,0 +1,81 @@
+slug = "environment"
+title = "Environment"
+module = "basics"
+site_group = "Basics"
+order = 6
+minutes = 4
+difficulty = "beginner"
+summary = "How to start and activate the software, customise colours and navigate objects on screen."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=environment"
+video = { youtube_id = "WHrNhG8kJzI" }
+tools = ["Activation", "Settings", "Navigation"]
+samples = []
+builtin_example = ""
+prereqs = []
+status = "draft"
+
+[[steps]]
+title = "Start the software"
+body = "Launch QUICKSURFACE from the Start menu or desktop shortcut."
+menu_path = ""
+expect = "The main window opens with an empty 3D view."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Activate your licence"
+body = "If asked, enter your licence key or start the trial, and connect your dongle if you use one."
+menu_path = ""
+expect = "The licence dialog closes and all commands are available."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Find the main areas"
+body = "Locate the model tree on the left, the command toolbars at the top and the 3D view in the centre."
+menu_path = ""
+expect = "You can point to each area."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Change the colours"
+body = "Open the settings and change the background and mesh colours to suit you."
+menu_path = "Settings"
+expect = "The 3D view uses your new colours."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Load something to look at"
+body = "Open any example so you have an object on screen."
+menu_path = "Help > Examples"
+expect = "A scan appears in the view."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Navigate"
+body = "Rotate, pan and zoom the object with the mouse."
+menu_path = ""
+expect = "The object turns, moves and zooms as you drag and scroll."
+tip = "The mouse wheel zooms towards the cursor."
+video_at = ""
+
+[[steps]]
+title = "Use the standard views"
+body = "Switch between front, top and side views and back to fit-all."
+menu_path = ""
+expect = "The object snaps to each standard view."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "Where are meshes, primitives and bodies listed?"
+choices = ["The model tree", "The status bar", "The Help menu"]
+answer = 0
+
+[[quiz]]
+q = "What does the mouse wheel do in the 3D view?"
+choices = ["Rotates", "Zooms", "Deletes"]
+answer = 1

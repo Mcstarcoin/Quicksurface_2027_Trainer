@@ -1,0 +1,81 @@
+slug = "get-started-lesson-5"
+title = "Get started - Lesson 5"
+module = "quickstart"
+site_group = "Quickstart guide"
+order = 5
+minutes = 0
+difficulty = "intermediate"
+summary = "Combine autosurfacing and mechanical design to make a first hybrid model."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-5"
+video = { youtube_id = "iyZqPIlqWlA" }
+tools = ["Auto Surface", "Extract primitives", "Extrude", "Boolean", "Hybrid modelling"]
+samples = []
+builtin_example = "Help > Examples > Tool"
+prereqs = ["get-started-lesson-2", "get-started-lesson-3"]
+status = "draft"
+
+[[steps]]
+title = "Load the Tool example"
+body = "Open the Tool example."
+menu_path = "Help > Examples > Tool"
+expect = "The tool scan appears in the view."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Split the job"
+body = "Decide which areas are free form (surface them automatically) and which are mechanical (model them with features)."
+menu_path = ""
+expect = "You have a plan: organic handle versus prismatic features."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Select the organic area"
+body = "Brush over the organic part of the scan."
+menu_path = ""
+expect = "The selected area is highlighted."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Auto surface the selection"
+body = "Run automatic surfacing on the selected area only."
+menu_path = "Surface > Auto Surface"
+expect = "Surface patches cover the organic area."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Model the mechanical features"
+body = "Extract planes and cylinders, sketch and extrude the prismatic parts."
+menu_path = "Primitives; Sketch > 2D Sketch; Feature > Extrude"
+expect = "Solid features sit on the mechanical areas."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Combine"
+body = "Trim and join the surfaced body and the CAD features into one solid."
+menu_path = "Feature > Boolean"
+expect = "One hybrid solid in the model tree."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Check and export"
+body = "Check the deviation, then export as STEP."
+menu_path = "File > Export"
+expect = "A finished hybrid model is saved."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "What is a hybrid model?"
+choices = ["A mix of free form surfaces and CAD features", "Two copies of the scan", "A mesh with colour"]
+answer = 0
+
+[[quiz]]
+q = "Which areas suit automatic surfacing best?"
+choices = ["Flat faces and holes", "Organic, free form areas", "Threads"]
+answer = 1

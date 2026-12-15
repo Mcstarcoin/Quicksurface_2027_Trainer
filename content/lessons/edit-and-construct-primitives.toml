@@ -1,0 +1,73 @@
+slug = "edit-and-construct-primitives"
+title = "Edit and construct primitives"
+module = "basics"
+site_group = "Basics"
+order = 12
+minutes = 8
+difficulty = "beginner"
+summary = "Edit and construct planes, cylinders and spheres."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=edit-and-construct-primitives"
+video = { youtube_id = "epncIW8wprI" }
+tools = ["Edit primitives", "Construct primitives", "Plane", "Cylinder", "Sphere"]
+samples = []
+builtin_example = "Help > Examples > Basic part"
+prereqs = ["extract-primitives"]
+status = "draft"
+
+[[steps]]
+title = "Load the Basic part"
+body = "Open the Basic part and extract a plane and a cylinder."
+menu_path = "Help > Examples > Basic part"
+expect = "The primitives are listed in the model tree."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Edit a primitive"
+body = "Double-click a primitive in the model tree to change its values."
+menu_path = ""
+expect = "A panel shows its position, direction or radius."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Round the values"
+body = "Type an exact value, for example a round radius or angle."
+menu_path = ""
+expect = "The primitive updates to the exact value."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Construct an offset plane"
+body = "Create a new plane at a distance from an existing one."
+menu_path = "Primitives > Plane"
+expect = "A parallel plane appears at the given offset."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Construct from other primitives"
+body = "Build a plane through a cylinder axis, or a plane through three points."
+menu_path = "Primitives > Plane"
+expect = "A new plane based on the chosen references."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Construct a cylinder or sphere"
+body = "Make a cylinder or sphere by typed values instead of the mesh."
+menu_path = "Primitives > Cylinder"
+expect = "A primitive that is not fitted to the scan."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "How do you change the radius of an extracted cylinder?"
+choices = ["Edit it and type a value", "Re-scan the part", "Export and re-import"]
+answer = 0
+
+[[quiz]]
+q = "A constructed primitive is..."
+choices = ["Built from values or other references", "Always fitted to the mesh", "A sketch"]
+answer = 0

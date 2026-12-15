@@ -1,0 +1,57 @@
+slug = "auto-constrain-primitives"
+title = "Auto constrain primitives"
+module = "basics"
+site_group = "Basics"
+order = 11
+minutes = 2
+difficulty = "beginner"
+summary = "Constrain extracted primitives for correct design intent."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=auto-constrain-primitives"
+video = { youtube_id = "DFbI9UJvLo8" }
+tools = ["Auto constrain", "Primitives"]
+samples = []
+builtin_example = "Help > Examples > Basic part"
+prereqs = ["extract-primitives"]
+status = "draft"
+
+[[steps]]
+title = "Load the Basic part with primitives"
+body = "Open the Basic part and extract a few planes and cylinders."
+menu_path = "Help > Examples > Basic part"
+expect = "Several primitives are listed in the model tree."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Start auto constrain"
+body = "Open the auto constrain command for primitives."
+menu_path = "Primitives > Auto constrain"
+expect = "A panel with an angle and distance tolerance opens."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Set the tolerance"
+body = "Choose how close primitives must be to count as parallel, perpendicular or coaxial."
+menu_path = ""
+expect = "The tolerance is set."
+tip = "Small tolerances avoid forcing features that were really meant to be different."
+video_at = ""
+
+[[steps]]
+title = "Apply"
+body = "Run the command."
+menu_path = ""
+expect = "Nearly parallel planes become exactly parallel, nearly coaxial cylinders share one axis."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "What does auto constrain fix?"
+choices = ["Small angle and position errors between primitives", "Holes in the mesh", "The file name"]
+answer = 0
+
+[[quiz]]
+q = "Why is this called design intent?"
+choices = ["The designer meant faces to be exactly parallel or perpendicular", "It makes the model colourful", "It exports faster"]
+answer = 0

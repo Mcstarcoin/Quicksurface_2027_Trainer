@@ -1,0 +1,65 @@
+slug = "extract-primitives"
+title = "Extract primitives"
+module = "basics"
+site_group = "Basics"
+order = 10
+minutes = 6
+difficulty = "beginner"
+summary = "Create basic primitives like planes, cylinders and spheres."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extract-primitives"
+video = { youtube_id = "AO-PfFuymxg" }
+tools = ["Extract primitives", "Plane", "Cylinder", "Sphere", "Mesh selection"]
+samples = []
+builtin_example = "Help > Examples > Basic part"
+prereqs = ["importing-meshes"]
+status = "draft"
+
+[[steps]]
+title = "Load the Basic part"
+body = "Open the Basic part example."
+menu_path = "Help > Examples > Basic part"
+expect = "The part scan appears in the view."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Extract a plane"
+body = "Start the plane command and brush over a flat face."
+menu_path = "Primitives > Plane"
+expect = "A plane is fitted to the face and added to the model tree."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Extract a cylinder"
+body = "Start the cylinder command and brush over a round hole or boss."
+menu_path = "Primitives > Cylinder"
+expect = "A cylinder with its axis is fitted and listed."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Extract a sphere"
+body = "Brush over a spherical area if the part has one."
+menu_path = "Primitives > Sphere"
+expect = "A sphere with its centre point is listed."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Check the fit"
+body = "Read the fit error shown for each primitive."
+menu_path = ""
+expect = "Small errors mean the selection was clean."
+tip = "If the error is high, reselect without the edge triangles."
+video_at = ""
+
+[[quiz]]
+q = "What do you select to extract a primitive?"
+choices = ["An area of the reference mesh", "A sketch", "A STEP file"]
+answer = 0
+
+[[quiz]]
+q = "A high fit error usually means..."
+choices = ["The selection included triangles from other faces", "The part is perfect", "The units are wrong"]
+answer = 0

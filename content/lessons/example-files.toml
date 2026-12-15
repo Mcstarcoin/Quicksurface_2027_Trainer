@@ -1,0 +1,57 @@
+slug = "example-files"
+title = "Example files"
+module = "basics"
+site_group = "Basics"
+order = 7
+minutes = 1
+difficulty = "beginner"
+summary = "Example mesh files delivered with the QUICKSURFACE installation (also downloadable as a bundle)."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=example-files"
+video = { youtube_id = "fDIsVjucTSQ" }
+tools = ["Help > Examples"]
+samples = ["examplesfiles"]
+builtin_example = ""
+prereqs = ["environment"]
+status = "draft"
+
+[[steps]]
+title = "Open the examples menu"
+body = "Open the list of example meshes that come with the install."
+menu_path = "Help > Examples"
+expect = "A list of sample parts such as Lego block, Basic part and Aerosol knob."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Load one"
+body = "Pick any example to load it."
+menu_path = ""
+expect = "The example mesh opens in the 3D view."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Get the bundle"
+body = "If an example is missing, let the trainer download the example bundle for this lesson."
+menu_path = ""
+expect = "The trainer shows the folder where the files were unzipped."
+tip = "Use Open folder in the lesson header to find them."
+video_at = ""
+
+[[steps]]
+title = "Import from the bundle"
+body = "Import one mesh from the downloaded folder."
+menu_path = "File > Import"
+expect = "The mesh appears in the view, the same as from the menu."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "Where are the built-in example meshes?"
+choices = ["Help > Examples", "Settings > Colours", "Feature > Extrude"]
+answer = 0
+
+[[quiz]]
+q = "What can you do if an example is missing from your install?"
+choices = ["Nothing", "Download the example bundle", "Reinstall Windows"]
+answer = 1

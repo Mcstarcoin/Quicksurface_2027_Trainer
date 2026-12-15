@@ -1,0 +1,65 @@
+slug = "importing-meshes"
+title = "Importing meshes"
+module = "basics"
+site_group = "Basics"
+order = 9
+minutes = 6
+difficulty = "beginner"
+summary = "Import meshes from a 3D scanner, simplify the mesh and prepare it as a reference mesh."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=importing-meshes"
+video = { youtube_id = "-AVFknSks_4" }
+tools = ["Import mesh", "Reference mesh", "Mesh simplification"]
+samples = []
+builtin_example = ""
+prereqs = ["environment"]
+status = "draft"
+
+[[steps]]
+title = "Import the scan"
+body = "Import a mesh exported from your 3D scanner (STL, OBJ or PLY)."
+menu_path = "File > Import"
+expect = "The mesh appears in the 3D view and the model tree."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Check the size"
+body = "Look at the triangle count in the mesh properties."
+menu_path = ""
+expect = "You know how heavy the scan is."
+tip = "Very dense scans slow down every tool; a few million triangles is usually plenty."
+video_at = ""
+
+[[steps]]
+title = "Simplify the mesh"
+body = "Reduce the triangle count while keeping the shape."
+menu_path = "Mesh > Simplify"
+expect = "The triangle count drops and the shape still looks the same."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Set it as the reference mesh"
+body = "Make the mesh the reference that all fitting and analysis tools work on."
+menu_path = "Mesh > Set as reference"
+expect = "The mesh is shown as the reference mesh in the model tree."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Save the project"
+body = "Save so the prepared reference mesh is kept."
+menu_path = "File > Save"
+expect = "A project file is written."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "Why simplify a scan before modelling?"
+choices = ["To make tools faster while keeping the shape", "To change the units", "To colour it"]
+answer = 0
+
+[[quiz]]
+q = "Fitting and analysis tools work on..."
+choices = ["Any mesh in the tree", "The reference mesh", "The last exported file"]
+answer = 1

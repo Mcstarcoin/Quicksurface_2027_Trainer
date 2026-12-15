@@ -1,0 +1,81 @@
+slug = "get-started-lesson-2"
+title = "Get started - Lesson 2"
+module = "quickstart"
+site_group = "Quickstart guide"
+order = 2
+minutes = 0
+difficulty = "beginner"
+summary = "The easiest reverse engineering: load, press a button and get a result with automatic surfacing."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-2"
+video = { youtube_id = "J6wAHjMxChg" }
+tools = ["Auto Surface", "Deviation analysis", "Export"]
+samples = []
+builtin_example = "Help > Examples > Y shape holder"
+prereqs = ["get-started-lesson-1"]
+status = "draft"
+
+[[steps]]
+title = "Load the Y shape holder"
+body = "Open the Y shape holder example."
+menu_path = "Help > Examples > Y shape holder"
+expect = "The organic Y-shaped scan appears in the view."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Check the reference mesh"
+body = "Make sure the scan is set as the reference mesh so surfacing tools use it."
+menu_path = ""
+expect = "The mesh is listed as the reference mesh in the model tree."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Start automatic surfacing"
+body = "Open the Auto Surface command."
+menu_path = "Surface > Auto Surface"
+expect = "A panel opens with settings for patch count and accuracy."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Choose the settings"
+body = "Keep the defaults for a first try, or raise the number of patches for more detail."
+menu_path = ""
+expect = "The settings are ready to run."
+tip = "More patches follow the scan more closely but make a heavier model."
+video_at = ""
+
+[[steps]]
+title = "Run it"
+body = "Press the button to build the surfaces and wait for the result."
+menu_path = ""
+expect = "A closed set of NURBS patches covers the whole scan."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Check the deviation"
+body = "Turn on the deviation colour map to see how far the surfaces are from the scan."
+menu_path = ""
+expect = "Mostly green colours mean the surface is close to the scan."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Export the result"
+body = "Export the surfaced body as STEP."
+menu_path = "File > Export"
+expect = "A STEP file is saved that a CAD program can open as a solid."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "What does Auto Surface do?"
+choices = ["Draws sketches for you", "Covers the whole scan with surface patches in one go", "Aligns the scan to the axes"]
+answer = 1
+
+[[quiz]]
+q = "What does raising the patch count usually give?"
+choices = ["A closer fit but a heavier model", "A smaller file", "No change"]
+answer = 0

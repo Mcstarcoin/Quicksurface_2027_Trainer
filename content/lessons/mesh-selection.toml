@@ -1,0 +1,73 @@
+slug = "mesh-selection"
+title = "Mesh Selection"
+module = "basics"
+site_group = "Basics"
+order = 16
+minutes = 10
+difficulty = "beginner"
+summary = "Use brush tools to select areas of interest on the reference mesh."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-selection"
+video = { youtube_id = "bxA_NgoXNyc" }
+tools = ["Mesh selection", "Brush", "Smart selection"]
+samples = ["basic_part_STL"]
+builtin_example = ""
+prereqs = ["importing-meshes"]
+status = "draft"
+
+[[steps]]
+title = "Import the sample"
+body = "Import the basic part STL downloaded for this lesson."
+menu_path = "File > Import"
+expect = "The part scan appears."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Brush select"
+body = "Paint over an area with the brush."
+menu_path = ""
+expect = "Painted triangles turn the selection colour."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Change brush size"
+body = "Make the brush bigger or smaller."
+menu_path = ""
+expect = "The circle around the cursor changes size."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Deselect"
+body = "Paint again with the deselect option to remove triangles."
+menu_path = ""
+expect = "Those triangles return to normal colour."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Smart selection"
+body = "Use the curvature-aware selection to grow over one face up to its edges."
+menu_path = ""
+expect = "The selection stops at sharp edges."
+tip = "Great for clean primitive extraction."
+video_at = ""
+
+[[steps]]
+title = "Clear"
+body = "Clear the whole selection."
+menu_path = ""
+expect = "No triangles are selected."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "Why stop a selection at sharp edges?"
+choices = ["To get clean primitive fits", "To make the file smaller", "To change colours"]
+answer = 0
+
+[[quiz]]
+q = "How do you remove triangles from a selection?"
+choices = ["Paint with deselect", "Delete the mesh", "Restart the software"]
+answer = 0

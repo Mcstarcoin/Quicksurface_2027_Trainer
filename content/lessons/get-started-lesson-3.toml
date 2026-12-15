@@ -1,0 +1,89 @@
+slug = "get-started-lesson-3"
+title = "Get started - Lesson 3"
+module = "quickstart"
+site_group = "Quickstart guide"
+order = 3
+minutes = 0
+difficulty = "beginner"
+summary = "Cross sections, revolve and extrude shapes, complete the full project."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-3"
+video = { youtube_id = "vsT4MOloAiI" }
+tools = ["Extract primitives", "Cross section", "2D Sketch", "Revolve", "Extrude", "Boolean"]
+samples = []
+builtin_example = "Help > Examples > Basic part"
+prereqs = ["get-started-lesson-1"]
+status = "draft"
+
+[[steps]]
+title = "Load the Basic part"
+body = "Open the Basic part example."
+menu_path = "Help > Examples > Basic part"
+expect = "A mechanical part scan appears in the view."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Find the main references"
+body = "Extract the base plane and the main cylinder axis so you have something to sketch on."
+menu_path = "Primitives > Plane; Primitives > Cylinder"
+expect = "A plane and a cylinder with its axis appear in the model tree."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Cut a cross section"
+body = "Start a 2D sketch on a plane through the cylinder axis and show the mesh cross section."
+menu_path = "Sketch > 2D Sketch"
+expect = "A section line of the scan is drawn on the sketch plane."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Draw the profile"
+body = "Trace half of the turned profile with lines and arcs, snapping to the section."
+menu_path = ""
+expect = "A closed half profile that ends on the axis."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Revolve"
+body = "Revolve the profile around the cylinder axis."
+menu_path = "Feature > Revolve"
+expect = "A round solid that matches the turned part of the scan."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Extrude the other shapes"
+body = "Sketch the remaining flat features on their planes and extrude or cut them."
+menu_path = "Feature > Extrude"
+expect = "The remaining bosses or cut-outs are added to the body."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Join the bodies"
+body = "Unite the bodies into one solid."
+menu_path = "Feature > Boolean"
+expect = "One solid body is listed in the model tree."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Check and export"
+body = "Check the deviation, then export the solid as STEP."
+menu_path = "File > Export"
+expect = "A finished CAD model of the full project."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "Which feature turns a half profile into a round part?"
+choices = ["Extrude", "Revolve", "Fit Surface"]
+answer = 1
+
+[[quiz]]
+q = "What is the cross section used for?"
+choices = ["To trace the profile in the sketch", "To delete triangles", "To export the mesh"]
+answer = 0

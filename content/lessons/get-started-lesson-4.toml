@@ -1,0 +1,81 @@
+slug = "get-started-lesson-4"
+title = "Get started - Lesson 4"
+module = "quickstart"
+site_group = "Quickstart guide"
+order = 4
+minutes = 0
+difficulty = "intermediate"
+summary = "Model complex shapes with the free form modelling tools."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-4"
+video = { youtube_id = "ckTPK_mIFcg" }
+tools = ["Free form", "Symmetry plane", "Deviation analysis"]
+samples = []
+builtin_example = "Help > Examples > Aerosol knob"
+prereqs = ["get-started-lesson-2"]
+status = "draft"
+
+[[steps]]
+title = "Load the Aerosol knob"
+body = "Open the Aerosol knob example."
+menu_path = "Help > Examples > Aerosol knob"
+expect = "The knob scan appears in the view."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Set up symmetry"
+body = "Create a symmetry plane so you only model one half."
+menu_path = "Primitives > Symmetry plane"
+expect = "A plane appears through the middle of the knob."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Start a free form body"
+body = "Create a new free form shape and place its control cage over the scan."
+menu_path = "Free form > Create"
+expect = "A coarse quad cage appears that snaps to the scan."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Shape the cage"
+body = "Move vertices and add or split faces so the cage follows the main areas of the knob."
+menu_path = ""
+expect = "The smooth surface under the cage starts to follow the scan."
+tip = "Keep the cage simple first, then add detail where the curvature changes."
+video_at = ""
+
+[[steps]]
+title = "Fit to the scan"
+body = "Run the fit so the surface snaps onto the scan."
+menu_path = ""
+expect = "The deviation colours turn mostly green."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Mirror and close"
+body = "Mirror the body across the symmetry plane and close it into a solid."
+menu_path = ""
+expect = "One symmetric solid that covers the whole knob."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Export"
+body = "Export the free form body as STEP."
+menu_path = "File > Export"
+expect = "A STEP file of the knob is saved."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "Why create a symmetry plane first?"
+choices = ["So you only model half and mirror it", "To make the file smaller", "To align the scan to the screen"]
+answer = 0
+
+[[quiz]]
+q = "When shaping the free form cage you should..."
+choices = ["Start with many faces", "Start simple and add detail where needed", "Never move vertices"]
+answer = 1

@@ -1,0 +1,65 @@
+slug = "clipping-box"
+title = "Clipping Box"
+module = "basics"
+site_group = "Basics"
+order = 17
+minutes = 4
+difficulty = "beginner"
+summary = "Use the clipping box to filter scan data."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=clipping-box"
+video = { youtube_id = "GEcPNi_551Q" }
+tools = ["Clipping box"]
+samples = []
+builtin_example = ""
+prereqs = ["importing-meshes"]
+status = "draft"
+
+[[steps]]
+title = "Load a scan"
+body = "Open any example scan."
+menu_path = "Help > Examples"
+expect = "A scan appears."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Turn on the clipping box"
+body = "Start the clipping box tool."
+menu_path = "View > Clipping box"
+expect = "A box with handles appears around the object."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Drag the handles"
+body = "Pull a face of the box inwards."
+menu_path = ""
+expect = "Everything outside the box is hidden."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Look inside"
+body = "Rotate to see internal details through the cut."
+menu_path = ""
+expect = "You can see the inner walls."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Turn it off"
+body = "Close the tool."
+menu_path = ""
+expect = "The full scan is shown again."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "Does the clipping box delete scan data?"
+choices = ["No, it only hides it", "Yes", "Only when exporting"]
+answer = 0
+
+[[quiz]]
+q = "When is it useful?"
+choices = ["To see and work on inner details", "To activate the licence", "To save a file"]
+answer = 0

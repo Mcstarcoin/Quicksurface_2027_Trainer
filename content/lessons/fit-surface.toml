@@ -1,0 +1,73 @@
+slug = "fit-surface"
+title = "Fit Surface"
+module = "basics"
+site_group = "Basics"
+order = 14
+minutes = 5
+difficulty = "beginner"
+summary = "Create a smooth surface that approximates the reference mesh."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fit-surface"
+video = { youtube_id = "yWB7zbiqSAQ" }
+tools = ["Fit Surface", "Mesh selection", "Deviation analysis"]
+samples = []
+builtin_example = "Help > Examples > Impeller"
+prereqs = ["extract-primitives"]
+status = "draft"
+
+[[steps]]
+title = "Load the Impeller"
+body = "Open the Impeller example."
+menu_path = "Help > Examples > Impeller"
+expect = "The impeller scan appears."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Select an area"
+body = "Brush over one blade face."
+menu_path = ""
+expect = "The selected triangles are highlighted."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Fit a surface"
+body = "Start Fit Surface on the selection."
+menu_path = "Surface > Fit Surface"
+expect = "A smooth surface covers the selected area."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Tune smoothness"
+body = "Change the control point count or smoothness and watch the fit."
+menu_path = ""
+expect = "More control points follow the scan more closely."
+tip = "Too many control points pick up scan noise."
+video_at = ""
+
+[[steps]]
+title = "Check deviation"
+body = "Show the deviation of the surface to the scan."
+menu_path = ""
+expect = "Colours show where the surface is above or below the scan."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Accept"
+body = "Confirm the surface."
+menu_path = ""
+expect = "The surface is listed in the model tree."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "What does Fit Surface make?"
+choices = ["A smooth surface that approximates the mesh", "A plane", "A sketch"]
+answer = 0
+
+[[quiz]]
+q = "What happens with too many control points?"
+choices = ["The surface follows scan noise", "Nothing", "The mesh is deleted"]
+answer = 0

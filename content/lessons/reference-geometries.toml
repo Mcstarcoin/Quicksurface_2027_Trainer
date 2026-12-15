@@ -1,0 +1,65 @@
+slug = "reference-geometries"
+title = "Reference geometries"
+module = "basics"
+site_group = "Basics"
+order = 15
+minutes = 6
+difficulty = "beginner"
+summary = "Create reference lines and points for use in alignment."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reference-geometries"
+video = { youtube_id = "7vQKmMHtUxk" }
+tools = ["Reference line", "Reference point"]
+samples = []
+builtin_example = ""
+prereqs = ["extract-primitives"]
+status = "draft"
+
+[[steps]]
+title = "Prepare primitives"
+body = "Load a part and extract two planes and a cylinder."
+menu_path = "Help > Examples > Basic part"
+expect = "Primitives are listed in the model tree."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Create a reference line"
+body = "Make a line from the intersection of two planes."
+menu_path = "Primitives > Line"
+expect = "A line appears where the planes meet."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Line from a cylinder"
+body = "Make a line from a cylinder axis."
+menu_path = "Primitives > Line"
+expect = "A line along the cylinder axis."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Create a reference point"
+body = "Make a point from a line meeting a plane, or a sphere centre."
+menu_path = "Primitives > Point"
+expect = "A point is listed."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Keep them for alignment"
+body = "These lines and points can drive alignment in the next module."
+menu_path = ""
+expect = "You have reference geometry ready."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "Two planes that meet give you..."
+choices = ["A line", "A sphere", "A mesh"]
+answer = 0
+
+[[quiz]]
+q = "What are reference lines and points used for here?"
+choices = ["Alignment", "Colouring", "Licensing"]
+answer = 0

@@ -1,0 +1,65 @@
+slug = "symmetry-plane"
+title = "Symmetry Plane"
+module = "basics"
+site_group = "Basics"
+order = 13
+minutes = 3
+difficulty = "beginner"
+summary = "Create a symmetry plane."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=symmetry-plane"
+video = { youtube_id = "_iK8S8m7t2s" }
+tools = ["Symmetry plane"]
+samples = []
+builtin_example = "Help > Examples > Aerosol knob"
+prereqs = ["extract-primitives"]
+status = "draft"
+
+[[steps]]
+title = "Load the Aerosol knob"
+body = "Open the Aerosol knob example."
+menu_path = "Help > Examples > Aerosol knob"
+expect = "The knob scan appears."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Start the symmetry plane"
+body = "Open the symmetry plane command."
+menu_path = "Primitives > Symmetry plane"
+expect = "The command panel opens."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Give a first guess"
+body = "Pick a starting plane or points roughly through the middle."
+menu_path = ""
+expect = "A rough plane is shown."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Compute"
+body = "Let the software find the best symmetry plane."
+menu_path = ""
+expect = "The plane moves to the true middle of the part."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Use it"
+body = "Keep the plane for alignment or for mirroring features later."
+menu_path = ""
+expect = "The symmetry plane is listed in the model tree."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "What is a symmetry plane used for?"
+choices = ["Mirroring and aligning", "Colouring the mesh", "Saving files"]
+answer = 0
+
+[[quiz]]
+q = "The first guess plane should be..."
+choices = ["Roughly through the middle", "Far outside the part", "Exactly right before you start"]
+answer = 0

@@ -1,0 +1,65 @@
+slug = "rotate-object"
+title = "Rotate Object"
+module = "basics"
+site_group = "Basics"
+order = 8
+minutes = 6
+difficulty = "beginner"
+summary = "Rotate the object on screen in two different ways."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=rotate-object"
+video = { youtube_id = "eSm0auYFcq0" }
+tools = ["Navigation", "Rotation centre"]
+samples = []
+builtin_example = ""
+prereqs = ["environment"]
+status = "draft"
+
+[[steps]]
+title = "Load an example"
+body = "Open any example mesh."
+menu_path = "Help > Examples"
+expect = "A scan is shown in the view."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Free rotation"
+body = "Drag with the rotate mouse button to turn the object freely."
+menu_path = ""
+expect = "The object tumbles in every direction as you drag."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Set a rotation centre"
+body = "Pick a point on the object to rotate around, so a small detail stays on screen."
+menu_path = ""
+expect = "The object now turns around the point you picked."
+tip = "Handy when zoomed in close to a feature."
+video_at = ""
+
+[[steps]]
+title = "Rotate around a screen axis"
+body = "Use the second rotation method to turn the view around one axis only."
+menu_path = ""
+expect = "The object spins in the screen plane without tumbling."
+tip = ""
+video_at = ""
+
+[[steps]]
+title = "Reset the view"
+body = "Go back to a standard view and fit all."
+menu_path = ""
+expect = "The whole object is centred again."
+tip = ""
+video_at = ""
+
+[[quiz]]
+q = "Why set a rotation centre on the part?"
+choices = ["To keep a small detail on screen while rotating", "To delete triangles", "To export faster"]
+answer = 0
+
+[[quiz]]
+q = "How many rotation methods does this lesson show?"
+choices = ["One", "Two", "Five"]
+answer = 1
