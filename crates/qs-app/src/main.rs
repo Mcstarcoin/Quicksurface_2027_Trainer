@@ -8,6 +8,8 @@
 // output to the terminal when it is run from one.
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
+mod download;
+
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -53,6 +55,21 @@ enum Command {
         /// The lesson slug, as shown by `list`.
         slug: String,
     },
+    /// Download sample files: `all`, a module id, a lesson slug or a sample id.
+    Download {
+        /// What to download, for example `all`, `basics`, `fillet` or `turbine`.
+        #[arg(required = true)]
+        targets: Vec<String>,
+        /// Use only files already on disk; never touch the network.
+        #[arg(long)]
+        offline: bool,
+        /// Data folder (default: the OS data folder, or $QS_TRAINER_DATA).
+        #[arg(long, value_name = "DIR")]
+        data_dir: Option<PathBuf>,
+        /// Afterwards, print sha256 and size_bytes for content/samples.toml.
+        #[arg(long)]
+        print_hashes: bool,
+    },
     /// Check all lesson content and report problems.
     Validate {
         /// Fail on warnings too.
@@ -82,11 +99,16 @@ fn parse_status(s: &str) -> Result<LessonStatus, String> {
 mod console {
     /// Send output to the console of the terminal that started us, if any.
     pub fn attach() {
-        use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
-        // SAFETY: plain Win32 call with no pointers; failure (no parent
-        // console, or one already attached) is fine and ignored.
+        use windows_sys::Win32::System::Console::{
+            AttachConsole, GetStdHandle, ATTACH_PARENT_PROCESS, STD_OUTPUT_HANDLE,
+        };
+        // SAFETY: plain Win32 calls with no pointers. If output is already
+        // going somewhere (redirected to a file or pipe) leave it alone;
+        // failure to attach (no parent console) is fine and ignored.
         unsafe {
-            AttachConsole(ATTACH_PARENT_PROCESS);
+            if GetStdHandle(STD_OUTPUT_HANDLE).is_null() {
+                AttachConsole(ATTACH_PARENT_PROCESS);
+            }
         }
     }
 }
@@ -128,6 +150,20 @@ fn main() -> ExitCode {
         }) => list(&catalog, module, status, path, &query.join(" ")),
         Some(Command::Show { slug }) => show(&catalog, &slug),
         Some(Command::Validate { strict }) => validate(&catalog, strict),
+        Some(Command::Download {
+            targets,
+            offline,
+            data_dir,
+            print_hashes,
+        }) => download::run(
+            &catalog,
+            &targets,
+            download::Options {
+                offline,
+                data: data_dir,
+                print_hashes,
+            },
+        ),
         Some(Command::Progress { data_dir, action }) => {
             progress::run(&catalog, data_dir.as_deref(), action)
         }

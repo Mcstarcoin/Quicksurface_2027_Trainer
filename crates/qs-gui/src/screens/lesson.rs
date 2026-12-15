@@ -185,9 +185,6 @@ fn steps(app: &mut TrainerApp, ui: &mut Ui, l: &Lesson) {
                 .weak(),
             );
         }
-        if app.course.demo_lesson.as_deref() == Some(l.slug.as_str()) {
-            widgets::chip(ui, "demo steps", widgets::WARN);
-        }
     });
 
     if l.steps.is_empty() {
