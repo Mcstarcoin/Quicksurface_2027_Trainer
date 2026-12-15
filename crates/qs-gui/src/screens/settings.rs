@@ -107,10 +107,14 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
             if ui.button("Import from box below").clicked() {
                 let text = app.ui.transfer_text.clone();
                 match app.progress.import_json(&text) {
-                    Ok(()) => {
-                        let _ = app.progress.save();
-                        app.record(crate::backend::Event::SessionTick { seconds: 0 });
-                        app.flash("Progress imported and merged.", true);
+                    Ok(rewards) => {
+                        if let Err(e) = app.progress.save() {
+                            app.flash(format!("Imported, but saving failed: {e}"), false);
+                        } else {
+                            app.flash("Progress imported and merged.", true);
+                        }
+                        app.celebrate.handle(&rewards);
+                        app.refresh_summary();
                     }
                     Err(e) => app.flash(format!("Import failed: {e}"), false),
                 }

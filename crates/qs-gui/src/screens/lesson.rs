@@ -285,7 +285,7 @@ fn quiz(app: &mut TrainerApp, ui: &mut Ui, l: &Lesson) {
     ui.label(
         RichText::new(format!(
             "+{} XP per correct answer",
-            crate::stub::progress::XP_QUIZ
+            qs_progress::event::XP_QUIZ
         ))
         .weak(),
     );

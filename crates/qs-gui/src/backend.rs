@@ -1,9 +1,10 @@
 //! The seam between the window and the three engine crates.
 //!
 //! The window only talks to the types and traits in this file. Course content
-//! comes from `qs-catalog` (see [`crate::catalog`]). Downloads and progress use
-//! the stubs in [`crate::stub`] until `qs-fetch` and `qs-progress` merge; then
-//! small adapters implement the same traits and nothing in `screens/` changes.
+//! comes from `qs-catalog` (see [`crate::catalog`]) and progress from
+//! `qs-progress` (see [`crate::progress`]). Downloads use the stub in
+//! [`crate::stub`] until `qs-fetch` merges; then a small adapter implements
+//! [`Downloader`] and nothing in `screens/` changes.
 //!
 //! The shapes follow the content contract in the software plan.
 
@@ -243,10 +244,20 @@ pub enum Event {
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Reward {
-    Xp { amount: i32, reason: String },
-    LevelUp { level: u32, title: String },
+    Xp {
+        amount: i32,
+        reason: String,
+    },
+    LevelUp {
+        level: u32,
+        title: String,
+    },
     Badge(BadgeInfo),
-    Streak { days: u32 },
+    Streak {
+        days: u32,
+    },
+    /// Anything else worth a toast (module finished, streak freeze used…).
+    Note(String),
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -283,6 +294,8 @@ pub struct Summary {
     pub lessons_completed: usize,
     pub minutes_in_app: u32,
     pub videos_opened: u32,
+    /// Stated video minutes of completed lessons.
+    pub video_minutes_done: u32,
     pub badges: Vec<BadgeState>,
     pub study_days: BTreeSet<NaiveDate>,
     pub xp_by_day: BTreeMap<NaiveDate, u32>,
@@ -306,5 +319,6 @@ pub trait ProgressEngine {
     /// Persist to disk. Errors are reported, not fatal.
     fn save(&mut self) -> Result<(), String>;
     fn export_json(&self) -> String;
-    fn import_json(&mut self, json: &str) -> Result<(), String>;
+    /// Merge exported progress; returns rewards the merge earns.
+    fn import_json(&mut self, json: &str) -> Result<Vec<Reward>, String>;
 }

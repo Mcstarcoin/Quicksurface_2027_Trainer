@@ -1,4 +1,3 @@
-//! Stub backends used until `qs-fetch` and `qs-progress` merge.
+//! Stub downloader used until `qs-fetch` merges.
 
 pub mod fetch;
-pub mod progress;

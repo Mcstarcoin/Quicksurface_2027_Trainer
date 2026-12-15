@@ -122,7 +122,7 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
         ui.label(RichText::new("Badges").strong());
         ui.horizontal_wrapped(|ui| {
             for b in recent {
-                ui.label(RichText::new(&b.info.icon).size(26.0))
+                ui.label(RichText::new(widgets::icon_or_medal(ui, &b.info.icon)).size(26.0))
                     .on_hover_text(format!("{}: {}", b.info.title, b.info.description));
             }
         });

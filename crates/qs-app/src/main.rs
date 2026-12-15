@@ -89,11 +89,7 @@ fn main() -> ExitCode {
     match cli.command {
         None => {
             // No subcommand: open the desktop window.
-            let mut course = qs_gui::catalog::from_catalog(&catalog);
-            if std::env::var_os("QS_GUI_DEMO").is_some() {
-                qs_gui::catalog::add_demo(&mut course);
-            }
-            match qs_gui::run_with(course) {
+            match qs_gui::run_with(catalog.clone()) {
                 Ok(()) => ExitCode::SUCCESS,
                 Err(e) => {
                     // No display (for example over SSH): show the overview instead.

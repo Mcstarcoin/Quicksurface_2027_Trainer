@@ -112,6 +112,10 @@ impl Celebrations {
                     });
                 }
                 Reward::Streak { .. } => {}
+                Reward::Note(text) => self.toasts.push(Toast {
+                    text: text.clone(),
+                    age: 0.0,
+                }),
             }
         }
         if xp != 0 {
@@ -205,7 +209,9 @@ impl Celebrations {
             egui::Modal::new(Id::unique("celebration-card")).show(ctx, |ui| {
                 ui.set_width(320.0);
                 ui.vertical_centered(|ui| {
-                    ui.label(RichText::new(&card.icon).size(56.0));
+                    ui.label(
+                        RichText::new(crate::widgets::icon_or_medal(ui, &card.icon)).size(56.0),
+                    );
                     ui.add_space(4.0);
                     ui.heading(RichText::new(&card.title).strong());
                     ui.label(&card.subtitle);

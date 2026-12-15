@@ -18,7 +18,7 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
                 ui.set_opacity(0.4);
             }
             ui.vertical_centered(|ui| {
-                ui.label(RichText::new(&b.info.icon).size(40.0));
+                ui.label(RichText::new(widgets::icon_or_medal(ui, &b.info.icon)).size(40.0));
                 ui.label(RichText::new(&b.info.title).strong());
                 ui.label(RichText::new(&b.info.description).small());
                 match b.earned_on {

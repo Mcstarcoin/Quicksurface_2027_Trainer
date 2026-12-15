@@ -26,14 +26,7 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
             "Lessons done",
             format!("{} / {}", s.lessons_completed, app.course.lessons.len()),
         );
-        let watched: u32 = app
-            .course
-            .lessons
-            .iter()
-            .filter(|l| app.progress.lesson(&l.slug).completed)
-            .map(|l| l.minutes)
-            .sum();
-        tile(ui, "Video minutes done", watched.to_string());
+        tile(ui, "Video minutes done", s.video_minutes_done.to_string());
         tile(
             ui,
             "Time in app",

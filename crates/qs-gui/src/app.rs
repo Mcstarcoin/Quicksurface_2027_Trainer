@@ -228,6 +228,11 @@ impl TrainerApp {
         self.summary = self.progress.summary();
     }
 
+    /// Re-read the summary after the progress changed outside `record`.
+    pub fn refresh_summary(&mut self) {
+        self.summary = self.progress.summary();
+    }
+
     pub fn complete_lesson(&mut self, slug: &str) {
         if self.progress.lesson(slug).completed {
             return;

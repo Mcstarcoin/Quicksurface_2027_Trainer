@@ -8,6 +8,7 @@ pub mod app;
 pub mod backend;
 pub mod catalog;
 pub mod celebrate;
+pub mod progress;
 pub mod screens;
 pub mod stub;
 pub mod widgets;
@@ -17,42 +18,29 @@ use std::time::Duration;
 
 pub use app::{Screen, Settings, TrainerApp};
 
-/// Default folder for progress, notes and samples.
+/// Default folder for progress, notes and samples (shared with `qs-progress`).
 pub fn default_data_dir() -> PathBuf {
-    directories::ProjectDirs::from("com", "qs-trainer", "qs-trainer")
-        .map(|d| d.data_dir().to_path_buf())
-        .unwrap_or_else(|| PathBuf::from("qs-trainer-data"))
+    qs_progress::default_data_dir().unwrap_or_else(|| PathBuf::from("qs-trainer-data"))
 }
 
-/// Build the app: real course content, stub downloads and progress.
-pub fn build_app(course: backend::Course, settings: Settings, data_dir: PathBuf) -> TrainerApp {
-    let downloads =
-        stub::fetch::StubDownloader::new(data_dir.join("samples"), Duration::from_secs(3));
-    let progress =
-        stub::progress::StubProgress::open(&course, Some(data_dir.join("progress-preview.json")));
-    TrainerApp::new(
-        course,
-        Box::new(downloads),
-        Box::new(progress),
-        settings,
-        data_dir,
-    )
-}
-
-/// Open the trainer window and block until it closes.
+/// Open the trainer window with the built-in lesson content and block until
+/// it closes.
 ///
 /// Set `QS_GUI_DEMO=1` to give the first lesson placeholder demo steps.
 pub fn run() -> eframe::Result {
-    let demo = std::env::var_os("QS_GUI_DEMO").is_some();
-    let course = catalog::load_embedded(demo).map_err(|e| {
+    let cat = qs_catalog::Catalog::load_embedded().map_err(|e| {
         eframe::Error::AppCreation(format!("Could not load lesson content: {e}").into())
     })?;
-    run_with(course)
+    run_with(cat)
 }
 
-/// Open the window for a given course (for example one loaded with
+/// Open the window for a catalog (for example one loaded with
 /// `qs-trainer --content DIR`).
-pub fn run_with(course: backend::Course) -> eframe::Result {
+pub fn run_with(cat: qs_catalog::Catalog) -> eframe::Result {
+    let mut course = catalog::from_catalog(&cat);
+    if std::env::var_os("QS_GUI_DEMO").is_some() {
+        catalog::add_demo(&mut course);
+    }
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("QS Trainer — QUICKSURFACE course")
@@ -64,7 +52,7 @@ pub fn run_with(course: backend::Course) -> eframe::Result {
     eframe::run_native(
         "qs-trainer",
         options,
-        Box::new(|cc| {
+        Box::new(move |cc| {
             let settings: Settings = cc
                 .storage
                 .and_then(|s| eframe::get_value(s, app::SETTINGS_KEY))
@@ -74,7 +62,16 @@ pub fn run_with(course: backend::Course) -> eframe::Result {
             } else {
                 PathBuf::from(settings.data_dir.trim())
             };
-            let mut app = build_app(course, settings, data_dir);
+            let engine = progress::StoreEngine::open_in(&data_dir, &cat)?;
+            let downloads =
+                stub::fetch::StubDownloader::new(data_dir.join("samples"), Duration::from_secs(3));
+            let mut app = TrainerApp::new(
+                course,
+                Box::new(downloads),
+                Box::new(engine),
+                settings,
+                data_dir,
+            );
             if let Ok(start) = std::env::var("QS_GUI_START") {
                 app.screen = parse_start_screen(&start);
             }
@@ -82,7 +79,7 @@ pub fn run_with(course: backend::Course) -> eframe::Result {
                 // Demo hook for screenshots: show a level-up card and confetti.
                 app.celebrate.handle(&[backend::Reward::LevelUp {
                     level: 3,
-                    title: stub::progress::level_title(3).into(),
+                    title: qs_progress::levels::title_for_level(3).into(),
                 }]);
             }
             Ok(Box::new(app))

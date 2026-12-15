@@ -6,13 +6,14 @@ use std::time::Duration;
 use egui::{Event as InputEvent, Key, Modifiers, RawInput};
 use qs_gui::backend::Event;
 use qs_gui::catalog;
-use qs_gui::stub::{fetch::StubDownloader, progress::StubProgress};
+use qs_gui::progress::StoreEngine;
+use qs_gui::stub::fetch::StubDownloader;
 use qs_gui::{Screen, Settings, TrainerApp};
 
 fn app(dir: &std::path::Path) -> TrainerApp {
     let course = catalog::load_course();
     let dl = StubDownloader::new(dir.join("samples"), Duration::from_millis(1));
-    let progress = StubProgress::open(&course, None);
+    let progress = StoreEngine::in_memory(&qs_catalog::Catalog::load_embedded().unwrap());
     let mut a = TrainerApp::new(
         course,
         Box::new(dl),
@@ -113,12 +114,19 @@ fn learner_journey_pick_download_tick_finish() {
     });
     assert_eq!(a.summary().xp, 10);
     assert!(
-        !a.celebrate.cards.is_empty(),
-        "first step earns a badge card"
+        a.celebrate.toasts.iter().any(|t| t.text == "+10 XP"),
+        "ticking a step shows an XP toast"
     );
     a.complete_lesson(catalog::DEMO_LESSON);
     assert!(a.progress.lesson(catalog::DEMO_LESSON).completed);
     assert_eq!(a.summary().xp, 60);
+    assert!(
+        a.celebrate
+            .cards
+            .iter()
+            .any(|c| c.title.contains("First Import")),
+        "finishing a lesson shows a badge card"
+    );
     assert!(a
         .summary()
         .badges

@@ -12,6 +12,20 @@ pub const WARN: Color32 = Color32::from_rgb(0xFF, 0xB0, 0x20);
 pub const BAD: Color32 = Color32::from_rgb(0xF2, 0x55, 0x55);
 pub const FLAME: Color32 = Color32::from_rgb(0xFF, 0x7A, 0x1A);
 
+/// The badge icon if the bundled fonts can draw it, else a medal.
+pub fn icon_or_medal(ui: &Ui, icon: &str) -> String {
+    let icon: String = icon.chars().filter(|c| *c != '\u{FE0F}').collect();
+    let ok = !icon.is_empty()
+        && ui
+            .ctx()
+            .fonts_mut(|f| f.has_glyphs(&egui::FontId::proportional(20.0), &icon));
+    if ok {
+        icon
+    } else {
+        "🏅".into()
+    }
+}
+
 /// A circular progress ring with text in the middle.
 pub fn progress_ring(ui: &mut Ui, fraction: f32, diameter: f32, center_text: &str) -> Response {
     let (rect, resp) = ui.allocate_exact_size(Vec2::splat(diameter), Sense::hover());
