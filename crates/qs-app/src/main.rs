@@ -3,6 +3,11 @@
 //! With no subcommand it opens the desktop window (`qs-gui`); the
 //! subcommands list and check lesson content from the command line.
 
+// Release builds on Windows are GUI programs, so double-clicking the
+// installed app opens no console window. `console::attach` reconnects
+// output to the terminal when it is run from one.
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
+
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -73,7 +78,22 @@ fn parse_status(s: &str) -> Result<LessonStatus, String> {
     }
 }
 
+#[cfg(windows)]
+mod console {
+    /// Send output to the console of the terminal that started us, if any.
+    pub fn attach() {
+        use windows_sys::Win32::System::Console::{AttachConsole, ATTACH_PARENT_PROCESS};
+        // SAFETY: plain Win32 call with no pointers; failure (no parent
+        // console, or one already attached) is fine and ignored.
+        unsafe {
+            AttachConsole(ATTACH_PARENT_PROCESS);
+        }
+    }
+}
+
 fn main() -> ExitCode {
+    #[cfg(windows)]
+    console::attach();
     let cli = Cli::parse();
     let loaded = match &cli.content {
         Some(dir) => Catalog::load_dir(dir),
