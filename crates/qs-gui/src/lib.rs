@@ -6,6 +6,7 @@
 pub mod actions;
 pub mod app;
 pub mod backend;
+pub mod catalog;
 pub mod celebrate;
 pub mod screens;
 pub mod stub;
@@ -23,9 +24,8 @@ pub fn default_data_dir() -> PathBuf {
         .unwrap_or_else(|| PathBuf::from("qs-trainer-data"))
 }
 
-/// Build the app with the stub backends.
-pub fn build_stub_app(settings: Settings, data_dir: PathBuf) -> TrainerApp {
-    let course = stub::catalog::load_course();
+/// Build the app: real course content, stub downloads and progress.
+pub fn build_app(course: backend::Course, settings: Settings, data_dir: PathBuf) -> TrainerApp {
     let downloads =
         stub::fetch::StubDownloader::new(data_dir.join("samples"), Duration::from_secs(3));
     let progress =
@@ -40,7 +40,19 @@ pub fn build_stub_app(settings: Settings, data_dir: PathBuf) -> TrainerApp {
 }
 
 /// Open the trainer window and block until it closes.
+///
+/// Set `QS_GUI_DEMO=1` to give the first lesson placeholder demo steps.
 pub fn run() -> eframe::Result {
+    let demo = std::env::var_os("QS_GUI_DEMO").is_some();
+    let course = catalog::load_embedded(demo).map_err(|e| {
+        eframe::Error::AppCreation(format!("Could not load lesson content: {e}").into())
+    })?;
+    run_with(course)
+}
+
+/// Open the window for a given course (for example one loaded with
+/// `qs-trainer --content DIR`).
+pub fn run_with(course: backend::Course) -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("QS Trainer — QUICKSURFACE course")
@@ -62,7 +74,7 @@ pub fn run() -> eframe::Result {
             } else {
                 PathBuf::from(settings.data_dir.trim())
             };
-            let mut app = build_stub_app(settings, data_dir);
+            let mut app = build_app(course, settings, data_dir);
             if let Ok(start) = std::env::var("QS_GUI_START") {
                 app.screen = parse_start_screen(&start);
             }

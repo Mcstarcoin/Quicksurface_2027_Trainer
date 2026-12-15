@@ -80,14 +80,13 @@ fn before_you_start(app: &mut TrainerApp, ui: &mut Ui, l: &Lesson) {
     widgets::card(ui, |ui| {
         ui.set_width(ui.available_width());
         ui.label(RichText::new("Before you start").strong().size(16.0));
-        ui.label(
-            RichText::new(
-                "Videos were recorded in earlier QUICKSURFACE releases. If a menu has moved in \
-                 2027, look for the same tool name.",
-            )
-            .weak()
-            .small(),
-        );
+        let note = if l.version_note.is_empty() {
+            "Videos were recorded in earlier QUICKSURFACE releases. If a menu has moved in \
+             2027, look for the same tool name."
+        } else {
+            l.version_note.as_str()
+        };
+        ui.label(RichText::new(note).weak().small());
         ui.add_space(4.0);
 
         if !l.builtin_example.is_empty() {
@@ -186,7 +185,7 @@ fn steps(app: &mut TrainerApp, ui: &mut Ui, l: &Lesson) {
                 .weak(),
             );
         }
-        if l.slug == crate::stub::catalog::DEMO_LESSON {
+        if app.course.demo_lesson.as_deref() == Some(l.slug.as_str()) {
             widgets::chip(ui, "demo steps", widgets::WARN);
         }
     });

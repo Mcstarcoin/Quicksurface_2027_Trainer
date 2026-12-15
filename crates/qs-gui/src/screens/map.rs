@@ -89,59 +89,57 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
     let card_w = 205.0;
     let modules = app.course.modules.clone();
     widgets::card_rows(ui, &modules, card_w, |ui, m| {
-        {
-            let (done, total) = app.module_progress(&m.id);
-            let minutes = app.course.module_minutes(&m.id);
-            let samples: std::collections::BTreeSet<String> = app
-                .course
-                .lessons_in(&m.id)
-                .flat_map(|l| l.samples.iter().cloned())
-                .collect();
-            let on_path = app
-                .course
-                .lessons_in(&m.id)
-                .any(|l| path_lessons.contains(&l.slug));
-            let resp = widgets::card(ui, |ui| {
-                ui.set_width(card_w);
-                ui.set_min_height(84.0);
-                if !on_path {
-                    ui.set_opacity(0.55);
-                }
-                ui.horizontal(|ui| {
-                    let frac = if total == 0 {
-                        0.0
-                    } else {
-                        done as f32 / total as f32
-                    };
-                    widgets::progress_ring(ui, frac, 64.0, &format!("{done}/{total}"));
-                    ui.vertical(|ui| {
-                        ui.label(RichText::new(format!("Module {}", m.number)).small().weak());
-                        ui.label(RichText::new(&m.title).strong().size(15.0));
-                        ui.label(
-                            RichText::new(format!(
-                                "{total} lessons · {}",
-                                if minutes == 0 {
-                                    "length varies".to_string()
-                                } else {
-                                    widgets::minutes_label(minutes)
-                                }
-                            ))
-                            .small(),
-                        );
-                        if !samples.is_empty() {
-                            ui.label(
-                                RichText::new(format!("📦 {} sample files", samples.len())).small(),
-                            );
-                        }
-                    });
-                });
-            })
-            .response
-            .interact(Sense::click())
-            .on_hover_cursor(egui::CursorIcon::PointingHand);
-            if resp.clicked() {
-                app.go(Screen::Module(m.id.clone()));
+        let (done, total) = app.module_progress(&m.id);
+        let minutes = app.course.module_minutes(&m.id);
+        let samples: std::collections::BTreeSet<String> = app
+            .course
+            .lessons_in(&m.id)
+            .flat_map(|l| l.samples.iter().cloned())
+            .collect();
+        let on_path = app
+            .course
+            .lessons_in(&m.id)
+            .any(|l| path_lessons.contains(&l.slug));
+        let resp = widgets::card(ui, |ui| {
+            ui.set_width(card_w);
+            ui.set_min_height(84.0);
+            if !on_path {
+                ui.set_opacity(0.55);
             }
+            ui.horizontal(|ui| {
+                let frac = if total == 0 {
+                    0.0
+                } else {
+                    done as f32 / total as f32
+                };
+                widgets::progress_ring(ui, frac, 64.0, &format!("{done}/{total}"));
+                ui.vertical(|ui| {
+                    ui.label(RichText::new(format!("Module {}", m.number)).small().weak());
+                    ui.label(RichText::new(&m.title).strong().size(15.0));
+                    ui.label(
+                        RichText::new(format!(
+                            "{total} lessons · {}",
+                            if minutes == 0 {
+                                "length varies".to_string()
+                            } else {
+                                widgets::minutes_label(minutes)
+                            }
+                        ))
+                        .small(),
+                    );
+                    if !samples.is_empty() {
+                        ui.label(
+                            RichText::new(format!("📦 {} sample files", samples.len())).small(),
+                        );
+                    }
+                });
+            });
+        })
+        .response
+        .interact(Sense::click())
+        .on_hover_cursor(egui::CursorIcon::PointingHand);
+        if resp.clicked() {
+            app.go(Screen::Module(m.id.clone()));
         }
     });
 }

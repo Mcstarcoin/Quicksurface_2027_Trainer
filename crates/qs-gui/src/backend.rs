@@ -1,9 +1,9 @@
 //! The seam between the window and the three engine crates.
 //!
-//! The window only talks to the types and traits in this file. Today they are
-//! backed by the stubs in [`crate::stub`]; once `qs-catalog`, `qs-fetch` and
-//! `qs-progress` merge, small adapters implement the same traits on top of
-//! them and nothing in `screens/` has to change.
+//! The window only talks to the types and traits in this file. Course content
+//! comes from `qs-catalog` (see [`crate::catalog`]). Downloads and progress use
+//! the stubs in [`crate::stub`] until `qs-fetch` and `qs-progress` merge; then
+//! small adapters implement the same traits and nothing in `screens/` changes.
 //!
 //! The shapes follow the content contract in the software plan.
 
@@ -77,6 +77,8 @@ pub struct Lesson {
     pub builtin_example: String,
     pub prereqs: Vec<String>,
     pub status: ContentStatus,
+    /// Note about QUICKSURFACE versions, empty if none.
+    pub version_note: String,
     pub steps: Vec<Step>,
     pub quiz: Vec<QuizQuestion>,
 }
@@ -86,6 +88,7 @@ pub struct Module {
     pub id: String,
     pub title: String,
     pub number: usize,
+    pub description: String,
 }
 
 #[derive(Clone, Debug)]
@@ -109,6 +112,8 @@ pub struct Course {
     pub lessons: Vec<Lesson>,
     pub samples: Vec<Sample>,
     pub paths: Vec<LearningPath>,
+    /// Lesson that carries placeholder demo steps, if demo mode is on.
+    pub demo_lesson: Option<String>,
 }
 
 impl Course {

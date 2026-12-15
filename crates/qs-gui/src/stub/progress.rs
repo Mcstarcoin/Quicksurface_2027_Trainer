@@ -446,7 +446,7 @@ impl ProgressEngine for StubProgress {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::stub::catalog::load_course;
+    use crate::catalog::load_course;
     use std::cell::Cell;
     use std::rc::Rc;
 

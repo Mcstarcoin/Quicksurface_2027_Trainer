@@ -1,7 +1,7 @@
 //! `qs-trainer`: a guided training course for QUICKSURFACE.
 //!
-//! For now this is the command-line front end, so lesson content can be
-//! listed and checked before the desktop window exists.
+//! With no subcommand it opens the desktop window (`qs-gui`); the
+//! subcommands list and check lesson content from the command line.
 
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -88,9 +88,21 @@ fn main() -> ExitCode {
     };
     match cli.command {
         None => {
-            print_modules(&catalog);
-            println!("\nRun `qs-trainer --help` for commands.");
-            ExitCode::SUCCESS
+            // No subcommand: open the desktop window.
+            let mut course = qs_gui::catalog::from_catalog(&catalog);
+            if std::env::var_os("QS_GUI_DEMO").is_some() {
+                qs_gui::catalog::add_demo(&mut course);
+            }
+            match qs_gui::run_with(course) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(e) => {
+                    // No display (for example over SSH): show the overview instead.
+                    eprintln!("Could not open the window: {e}\n");
+                    print_modules(&catalog);
+                    println!("\nRun `qs-trainer --help` for commands.");
+                    ExitCode::FAILURE
+                }
+            }
         }
         Some(Command::List {
             module,

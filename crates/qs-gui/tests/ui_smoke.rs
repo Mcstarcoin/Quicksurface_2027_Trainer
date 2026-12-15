@@ -5,7 +5,8 @@ use std::time::Duration;
 
 use egui::{Event as InputEvent, Key, Modifiers, RawInput};
 use qs_gui::backend::Event;
-use qs_gui::stub::{catalog, fetch::StubDownloader, progress::StubProgress};
+use qs_gui::catalog;
+use qs_gui::stub::{fetch::StubDownloader, progress::StubProgress};
 use qs_gui::{Screen, Settings, TrainerApp};
 
 fn app(dir: &std::path::Path) -> TrainerApp {
@@ -170,7 +171,8 @@ fn video_and_folder_buttons_queue_os_actions() {
 fn notes_persist_to_disk() {
     let dir = tempfile::tempdir().unwrap();
     let mut a = app(dir.path());
-    a.notes_mut("fit-surface").push_str("remember the brush size");
+    a.notes_mut("fit-surface")
+        .push_str("remember the brush size");
     a.save_notes("fit-surface");
     let mut b = app(dir.path());
     assert_eq!(b.notes_mut("fit-surface"), "remember the brush size");
@@ -184,6 +186,9 @@ fn rewards_reach_the_celebration_queue() {
         a.complete_lesson(&l.slug);
     }
     let titles: Vec<String> = a.celebrate.cards.iter().map(|c| c.title.clone()).collect();
-    assert!(titles.iter().any(|t| t.contains("Alignment Ace")), "{titles:?}");
+    assert!(
+        titles.iter().any(|t| t.contains("Alignment Ace")),
+        "{titles:?}"
+    );
     assert!(titles.iter().any(|t| t.starts_with("Level")), "{titles:?}");
 }
