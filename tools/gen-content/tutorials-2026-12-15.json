@@ -1,0 +1,2300 @@
+{
+  "captured": "2026-12-15",
+  "source": "https://www.quicksurface.com/?p=quicksurface8_tutorials",
+  "notes": "Summaries are short paraphrases of the official pages. Minutes null = not stated on the page. builtin_example = file shipped with QUICKSURFACE (Help > Examples).",
+  "modules": [
+    {
+      "id": "quickstart",
+      "title": "Quickstart",
+      "lessons": 5
+    },
+    {
+      "id": "basics",
+      "title": "Basics",
+      "lessons": 13
+    },
+    {
+      "id": "alignment",
+      "title": "Aligning objects in space",
+      "lessons": 5
+    },
+    {
+      "id": "mesh-editing",
+      "title": "Mesh editing",
+      "lessons": 10
+    },
+    {
+      "id": "sketch-2d",
+      "title": "2D sketch",
+      "lessons": 14
+    },
+    {
+      "id": "cad-features",
+      "title": "CAD features",
+      "lessons": 14
+    },
+    {
+      "id": "surfacing",
+      "title": "Surfacing",
+      "lessons": 7
+    },
+    {
+      "id": "freeform",
+      "title": "Free form modelling",
+      "lessons": 10
+    },
+    {
+      "id": "tools-analysis-export",
+      "title": "Tools, analysis and export",
+      "lessons": 9
+    },
+    {
+      "id": "ai-troubleshooting",
+      "title": "QUICKSURFACE AI and troubleshooting",
+      "lessons": 4
+    },
+    {
+      "id": "tips",
+      "title": "Tips and tricks",
+      "lessons": 11
+    },
+    {
+      "id": "workshops",
+      "title": "Workshops",
+      "lessons": 11
+    },
+    {
+      "id": "academy",
+      "title": "QUICKSURFACE Academy projects",
+      "lessons": 33
+    }
+  ],
+  "samples": [
+    {
+      "id": "examplesfiles",
+      "urls": [
+        "https://www.quicksurface3d.com/samples/examplesfiles.zip"
+      ],
+      "used_by": [
+        "example-files"
+      ]
+    },
+    {
+      "id": "basic_part_STL",
+      "urls": [
+        "http://www.mesh2surface.com/samples/basic_part_STL.zip"
+      ],
+      "used_by": [
+        "mesh-selection",
+        "align-with-primitives"
+      ]
+    },
+    {
+      "id": "aerosol_knob",
+      "urls": [
+        "https://www.mesh2surface.com/samples/aerosol_knob.zip"
+      ],
+      "used_by": [
+        "interactive-alignment",
+        "show-mirrored-points",
+        "free-form-basics",
+        "snap-mode"
+      ]
+    },
+    {
+      "id": "npointsalign",
+      "urls": [
+        "https://www.mesh2surface.com/samples/npointsalign.zip"
+      ],
+      "used_by": [
+        "n-points-alignment"
+      ]
+    },
+    {
+      "id": "mill_turn_QSF",
+      "urls": [
+        "http://www.mesh2surface.com/samples/mill_turn_QSF.zip"
+      ],
+      "used_by": [
+        "fillet",
+        "circular-pattern"
+      ]
+    },
+    {
+      "id": "watch_QSF",
+      "urls": [
+        "http://www.mesh2surface.com/samples/watch_QSF.zip"
+      ],
+      "used_by": [
+        "mirror-surfaces"
+      ]
+    },
+    {
+      "id": "thread_tutorial",
+      "urls": [
+        "http://www.quicksurface3d.com/samples/thread_tutorial.zip"
+      ],
+      "used_by": [
+        "helix-curve"
+      ]
+    },
+    {
+      "id": "mechanicalpart",
+      "urls": [
+        "https://www.mesh2surface.com/samples/mechanicalpart.zip"
+      ],
+      "used_by": [
+        "intermediate-course-2"
+      ]
+    },
+    {
+      "id": "plasticcap2",
+      "urls": [
+        "https://www.quicksurface.com/samples/plasticcap2.zip"
+      ],
+      "used_by": [
+        "reverse-engineering-of-plastic-cap"
+      ]
+    },
+    {
+      "id": "cardoor",
+      "urls": [
+        "https://www.quicksurface.com/samples/cardoor.zip"
+      ],
+      "used_by": [
+        "car-door-decal"
+      ]
+    },
+    {
+      "id": "turbine",
+      "urls": [
+        "https://www.mesh2surface.com/samples/turbine.zip"
+      ],
+      "used_by": [
+        "reverse-engineering-of-turbine"
+      ]
+    },
+    {
+      "id": "Z900_Cowl",
+      "urls": [
+        "https://www.quicksurface.com/samples/Z900_Cowl.zip"
+      ],
+      "used_by": [
+        "winglet"
+      ]
+    },
+    {
+      "id": "HubCap_Wheel_Truck",
+      "urls": [
+        "https://www.quicksurface.com/samples/HubCap_Wheel_Truck.zip"
+      ],
+      "used_by": [
+        "truck-wheel-cap"
+      ]
+    },
+    {
+      "id": "radio_panel",
+      "urls": [
+        "https://www.quicksurface.com/samples/radio_panel.zip"
+      ],
+      "used_by": [
+        "radio-panel-part1",
+        "radio-panel-part2"
+      ]
+    },
+    {
+      "id": "shifter_knob_mesh",
+      "urls": [
+        "https://www.quicksurface.com/samples/shifter_knob_mesh.zip"
+      ],
+      "used_by": [
+        "gearbox-shifter-knob"
+      ]
+    },
+    {
+      "id": "nozzle_prototype",
+      "urls": [
+        "https://www.quicksurface.com/samples/nozzle_prototype.zip"
+      ],
+      "used_by": [
+        "nozzle-prototype"
+      ]
+    },
+    {
+      "id": "MotorCasing",
+      "urls": [
+        "https://www.quicksurface.com/samples/MotorCasing.zip"
+      ],
+      "used_by": [
+        "motor-casing"
+      ]
+    },
+    {
+      "id": "bosch_battery",
+      "urls": [
+        "https://www.quicksurface.com/samples/bosch_battery.zip"
+      ],
+      "used_by": [
+        "bosch-drill"
+      ]
+    },
+    {
+      "id": "rim_insert",
+      "urls": [
+        "https://www.quicksurface.com/samples/rim_insert.zip"
+      ],
+      "used_by": [
+        "diablo-wheel"
+      ]
+    },
+    {
+      "id": "variable_thread",
+      "urls": [
+        "https://www.quicksurface.com/samples/variable_thread.zip"
+      ],
+      "used_by": [
+        "variable-pitch-thread"
+      ]
+    },
+    {
+      "id": "spindle",
+      "urls": [
+        "https://www.quicksurface.com/samples/spindle.zip"
+      ],
+      "used_by": [
+        "hybrid-modelling"
+      ]
+    },
+    {
+      "id": "coolant_outlet_flange",
+      "urls": [
+        "https://www.quicksurface.com/samples/coolant_outlet_flange.zip"
+      ],
+      "used_by": [
+        "reverse-engineering-of-coolant-outlet-flange-with-QUICKSURFACE"
+      ]
+    },
+    {
+      "id": "bmw_steering_wheel",
+      "urls": [
+        "https://www.quicksurface.com/samples/bmw_steering_wheel.zip"
+      ],
+      "used_by": [
+        "designing-custom-insert-for-steering-wheel"
+      ]
+    },
+    {
+      "id": "hydraulic_fitting",
+      "urls": [
+        "https://www.quicksurface.com/samples/hydraulic_fitting.zip"
+      ],
+      "used_by": [
+        "hydraulic_component"
+      ]
+    },
+    {
+      "id": "carmirrorbracket",
+      "urls": [
+        "https://www.quicksurface3d.com/samples/carmirrorbracket.zip"
+      ],
+      "used_by": [
+        "car-mirror-bracket"
+      ]
+    },
+    {
+      "id": "bumper_insert",
+      "urls": [
+        "https://www.quicksurface.com/samples/bumper_insert.zip"
+      ],
+      "used_by": [
+        "reverse-engineering-bumper-insert"
+      ]
+    },
+    {
+      "id": "Impellerv2_mesh",
+      "urls": [
+        "https://www.quicksurface.com/samples/Impellerv2_mesh.zip"
+      ],
+      "used_by": [
+        "turbine-impeller"
+      ]
+    },
+    {
+      "id": "Bracket2",
+      "urls": [
+        "https://www.quicksurface.com/samples/Bracket2.zip"
+      ],
+      "used_by": [
+        "bracket"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "order": 1,
+      "module": "quickstart",
+      "site_group": "Quickstart guide",
+      "slug": "get-started-lesson-1",
+      "title": "Get started - Lesson 1",
+      "minutes": null,
+      "summary": "Get familiar with the environment, how to import and navigate scan data and make your first reverse engineering project, from scan to complete CAD model.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-1",
+      "youtube_id": "jeZB-PZDdmg",
+      "samples": [],
+      "builtin_example": "Help > Examples > Lego block"
+    },
+    {
+      "order": 2,
+      "module": "quickstart",
+      "site_group": "Quickstart guide",
+      "slug": "get-started-lesson-2",
+      "title": "Get started - Lesson 2",
+      "minutes": null,
+      "summary": "The easiest reverse engineering: load, press a button and get a result with automatic surfacing.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-2",
+      "youtube_id": "J6wAHjMxChg",
+      "samples": [],
+      "builtin_example": "Help > Examples > Y shape holder"
+    },
+    {
+      "order": 3,
+      "module": "quickstart",
+      "site_group": "Quickstart guide",
+      "slug": "get-started-lesson-3",
+      "title": "Get started - Lesson 3",
+      "minutes": null,
+      "summary": "Cross sections, revolve and extrude shapes, complete the full project.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-3",
+      "youtube_id": "vsT4MOloAiI",
+      "samples": [],
+      "builtin_example": "Help > Examples > Basic part"
+    },
+    {
+      "order": 4,
+      "module": "quickstart",
+      "site_group": "Quickstart guide",
+      "slug": "get-started-lesson-4",
+      "title": "Get started - Lesson 4",
+      "minutes": null,
+      "summary": "Model complex shapes with the free form modelling tools.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-4",
+      "youtube_id": "ckTPK_mIFcg",
+      "samples": [],
+      "builtin_example": "Help > Examples > Aerosol knob"
+    },
+    {
+      "order": 5,
+      "module": "quickstart",
+      "site_group": "Quickstart guide",
+      "slug": "get-started-lesson-5",
+      "title": "Get started - Lesson 5",
+      "minutes": null,
+      "summary": "Combine autosurfacing and mechanical design to make a first hybrid model.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-5",
+      "youtube_id": "iyZqPIlqWlA",
+      "samples": [],
+      "builtin_example": "Help > Examples > Tool"
+    },
+    {
+      "order": 6,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "environment",
+      "title": "Environment",
+      "minutes": 4,
+      "summary": "How to start and activate the software, customise colours and navigate objects on screen.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=environment",
+      "youtube_id": "WHrNhG8kJzI",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 7,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "example-files",
+      "title": "Example files",
+      "minutes": 1,
+      "summary": "Example mesh files delivered with the QUICKSURFACE installation (also downloadable as a bundle).",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=example-files",
+      "youtube_id": "fDIsVjucTSQ",
+      "samples": [
+        "examplesfiles"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 8,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "rotate-object",
+      "title": "Rotate Object",
+      "minutes": 6,
+      "summary": "Rotate the object on screen in two different ways.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=rotate-object",
+      "youtube_id": "eSm0auYFcq0",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 9,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "importing-meshes",
+      "title": "Importing meshes",
+      "minutes": 6,
+      "summary": "Import meshes from a 3D scanner, simplify the mesh and prepare it as a reference mesh.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=importing-meshes",
+      "youtube_id": "-AVFknSks_4",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 10,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "extract-primitives",
+      "title": "Extract primitives",
+      "minutes": 6,
+      "summary": "Create basic primitives like planes, cylinders and spheres.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extract-primitives",
+      "youtube_id": "AO-PfFuymxg",
+      "samples": [],
+      "builtin_example": "Help > Examples > Basic part"
+    },
+    {
+      "order": 11,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "auto-constrain-primitives",
+      "title": "Auto constrain primitives",
+      "minutes": 2,
+      "summary": "Constrain extracted primitives for correct design intent.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=auto-constrain-primitives",
+      "youtube_id": "DFbI9UJvLo8",
+      "samples": [],
+      "builtin_example": "Help > Examples > Basic part"
+    },
+    {
+      "order": 12,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "edit-and-construct-primitives",
+      "title": "Edit and construct primitives",
+      "minutes": 8,
+      "summary": "Edit and construct planes, cylinders and spheres.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=edit-and-construct-primitives",
+      "youtube_id": "epncIW8wprI",
+      "samples": [],
+      "builtin_example": "Help > Examples > Basic part"
+    },
+    {
+      "order": 13,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "symmetry-plane",
+      "title": "Symmetry Plane",
+      "minutes": 3,
+      "summary": "Create a symmetry plane.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=symmetry-plane",
+      "youtube_id": "_iK8S8m7t2s",
+      "samples": [],
+      "builtin_example": "Help > Examples > Aerosol knob"
+    },
+    {
+      "order": 14,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "fit-surface",
+      "title": "Fit Surface",
+      "minutes": 5,
+      "summary": "Create a smooth surface that approximates the reference mesh.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fit-surface",
+      "youtube_id": "yWB7zbiqSAQ",
+      "samples": [],
+      "builtin_example": "Help > Examples > Impeller"
+    },
+    {
+      "order": 15,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "reference-geometries",
+      "title": "Reference geometries",
+      "minutes": 6,
+      "summary": "Create reference lines and points for use in alignment.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reference-geometries",
+      "youtube_id": "7vQKmMHtUxk",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 16,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "mesh-selection",
+      "title": "Mesh Selection",
+      "minutes": 10,
+      "summary": "Use brush tools to select areas of interest on the reference mesh.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-selection",
+      "youtube_id": "bxA_NgoXNyc",
+      "samples": [
+        "basic_part_STL"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 17,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "clipping-box",
+      "title": "Clipping Box",
+      "minutes": 4,
+      "summary": "Use the clipping box to filter scan data.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=clipping-box",
+      "youtube_id": "GEcPNi_551Q",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 18,
+      "module": "basics",
+      "site_group": "Basics",
+      "slug": "your-first-reverse-engineering-project",
+      "title": "Your first reverse engineering project",
+      "minutes": 15,
+      "summary": "Step-by-step basic course: load an STL mesh and convert it to a final CAD model.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=your-first-reverse-engineering-project",
+      "youtube_id": "YhuHJNchdHk",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 19,
+      "module": "alignment",
+      "site_group": "Aligning object in space",
+      "slug": "align-with-primitives",
+      "title": "Align with primitives",
+      "minutes": 7,
+      "summary": "Position the reference mesh in the world coordinate system using primary, secondary and tertiary features.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=align-with-primitives",
+      "youtube_id": "D6Wnr3tvaas",
+      "samples": [
+        "basic_part_STL"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 20,
+      "module": "alignment",
+      "site_group": "Aligning object in space",
+      "slug": "interactive-alignment",
+      "title": "Interactive alignment",
+      "minutes": 3,
+      "summary": "Position the reference mesh interactively with screen controls.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=interactive-alignment",
+      "youtube_id": "XOKb6P90ANk",
+      "samples": [
+        "aerosol_knob"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 21,
+      "module": "alignment",
+      "site_group": "Aligning object in space",
+      "slug": "show-mirrored-points",
+      "title": "Show Mirrored Points",
+      "minutes": 2,
+      "summary": "Display mirrored points while aligning a mesh manually.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=show-mirrored-points",
+      "youtube_id": "F3Nk64OeMiU",
+      "samples": [
+        "aerosol_knob"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 22,
+      "module": "alignment",
+      "site_group": "Aligning object in space",
+      "slug": "n-points-alignment",
+      "title": "N Points alignment",
+      "minutes": 12,
+      "summary": "Align scan data to a CAD model, or two scans to each other.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=n-points-alignment",
+      "youtube_id": "JaKijy4iJAA",
+      "samples": [
+        "npointsalign"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 23,
+      "module": "alignment",
+      "site_group": "Aligning object in space",
+      "slug": "fine-alignment-of-reference-mesh",
+      "title": "Fine alignment of reference mesh",
+      "minutes": 5,
+      "summary": "Finalise the mesh position at the end of a project for best results.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fine-alignment-of-reference-mesh",
+      "youtube_id": "RC4xVJQnXIE",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 24,
+      "module": "mesh-editing",
+      "site_group": "Mesh Editing",
+      "slug": "polygon-reduction",
+      "title": "Polygon reduction",
+      "minutes": 4,
+      "summary": "Reduce polygon count of imported meshes for better performance.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=polygon-reduction",
+      "youtube_id": "jWHzv-AHzb8",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 25,
+      "module": "mesh-editing",
+      "site_group": "Mesh Editing",
+      "slug": "edit-individual-meshes",
+      "title": "Edit individual meshes",
+      "minutes": 7,
+      "summary": "Select and delete unwanted triangles and reduce noise on a mesh.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=edit-individual-meshes",
+      "youtube_id": "3630NErVasg",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 26,
+      "module": "mesh-editing",
+      "site_group": "Mesh Editing",
+      "slug": "remove-floating-outliers-from-the-mesh",
+      "title": "Remove floating outliers from the mesh",
+      "minutes": 5,
+      "summary": "Remove outliers and produce a single mesh for printing or surfacing.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=remove-floating-outliers-from-the-mesh",
+      "youtube_id": "TP5-B7m_yaw",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 27,
+      "module": "mesh-editing",
+      "site_group": "Mesh Editing",
+      "slug": "fill-mesh-holes",
+      "title": "Fill mesh holes",
+      "minutes": 12,
+      "summary": "Fill holes in the mesh.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fill-mesh-holes",
+      "youtube_id": "_ZFGkAfAQpo",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 28,
+      "module": "mesh-editing",
+      "site_group": "Mesh Editing",
+      "slug": "split-mesh",
+      "title": "Split mesh",
+      "minutes": 9,
+      "summary": "Split the mesh with primitives and do boolean operations on solid meshes.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=split-mesh",
+      "youtube_id": "NMjB6p5T5aQ",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 29,
+      "module": "mesh-editing",
+      "site_group": "Mesh Editing",
+      "slug": "split-mesh-3dsketch",
+      "title": "Split mesh with 3D sketch",
+      "minutes": 8,
+      "summary": "Split the mesh with a 3D sketch.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=split-mesh-3dsketch",
+      "youtube_id": "2NTG7WzRr04",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 30,
+      "module": "mesh-editing",
+      "site_group": "Mesh Editing",
+      "slug": "boundary-edit",
+      "title": "Boundary edit",
+      "minutes": 11,
+      "summary": "Smooth and zip mesh boundaries.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=boundary-edit",
+      "youtube_id": "ishEEaGDgDk",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 31,
+      "module": "mesh-editing",
+      "site_group": "Mesh Editing",
+      "slug": "working-with-multiple-meshes",
+      "title": "Working with multiple meshes",
+      "minutes": 4,
+      "summary": "Import and manipulate several meshes and create assemblies.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=working-with-multiple-meshes",
+      "youtube_id": "XXPwZLT5MLs",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 32,
+      "module": "mesh-editing",
+      "site_group": "Mesh Editing",
+      "slug": "alignment-of-scans-of-the-same-part-taken-from-different-positions",
+      "title": "Alignment of scans of the same part taken from different positions",
+      "minutes": 6,
+      "summary": "Align scans of one part taken from different orientations into a complete part.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=alignment-of-scans-of-the-same-part-taken-from-different-positions",
+      "youtube_id": "Wp3Fy5_uJa8",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 33,
+      "module": "mesh-editing",
+      "site_group": "Mesh Editing",
+      "slug": "merge-global-align-and-re-polygonize",
+      "title": "Merge, Global align and Re-polygonize",
+      "minutes": 8,
+      "summary": "Create a single mesh from raw aligned scans.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=merge-global-align-and-re-polygonize",
+      "youtube_id": "OOcL-hVrH0Y",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 34,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "mesh-section",
+      "title": "Mesh section",
+      "minutes": 10,
+      "summary": "Create cross sections from the reference mesh for 2D sketching.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-section",
+      "youtube_id": "OIpr0sGNBRo",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 35,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "stacked-sections",
+      "title": "Stacked Sections",
+      "minutes": 3,
+      "summary": "Create multi-sections for more accurate 2D sketches.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=stacked-sections",
+      "youtube_id": "WH7Z0K8Bp-E",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 36,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "2d-sketching-revolved-and-extruded-surfaces",
+      "title": "2D Sketching, Revolved and Extruded surfaces",
+      "minutes": 26,
+      "summary": "Sketch with lines, arcs and curves, then build revolved and extruded surfaces.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=2d-sketching-revolved-and-extruded-surfaces",
+      "youtube_id": "1dGqnUftV4M",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 37,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "fit-primitives-in-2D-sketch-mode",
+      "title": "Fit primitives in 2D Sketch mode",
+      "minutes": 10,
+      "summary": "Create lines, arcs and curves from selected reference points; use the Auto Sketcher.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fit-primitives-in-2D-sketch-mode",
+      "youtube_id": "YpTJ2dHkpFI",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 38,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "corner-trim",
+      "title": "Corner Trim",
+      "minutes": 10,
+      "summary": "Create fillets quickly in a 2D sketch.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=corner-trim",
+      "youtube_id": "tiKHc_riEKw",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 39,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "auto-fillet",
+      "title": "Auto Fillet",
+      "minutes": 8,
+      "summary": "Fit primitives and close them with fillets automatically.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=auto-fillet",
+      "youtube_id": "kOcuXkHdvmw",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 40,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "trimming-in-2D-sketch",
+      "title": "Trimming in 2D Sketch",
+      "minutes": 4,
+      "summary": "Use trimming and corner trimming to sketch efficiently.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=trimming-in-2D-sketch",
+      "youtube_id": "RLvBUmnnlIQ",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 41,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "constraints-and-dimensions-in-2D-sketch",
+      "title": "Constraints and Dimensions in 2D Sketch",
+      "minutes": 13,
+      "summary": "Use exact dimensions and constraints in the 2D sketch.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=constraints-and-dimensions-in-2D-sketch",
+      "youtube_id": "xjUTMzJ2R_w",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 42,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "project-other-sketches",
+      "title": "Project other sketches",
+      "minutes": 2,
+      "summary": "Bring curves from other sketches into the current sketch.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=project-other-sketches",
+      "youtube_id": "8ydLlhEy95A",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 43,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "offset-in-2D-sketch",
+      "title": "Offset in 2D Sketch",
+      "minutes": 3,
+      "summary": "Thicken a sketch by offsetting selected elements.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=offset-in-2D-sketch",
+      "youtube_id": "lRKu_O8mcc8",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 44,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "mirror-in-2D-sketch",
+      "title": "Mirror in 2D Sketch",
+      "minutes": 3,
+      "summary": "Save time on symmetrical areas of a sketch.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mirror-in-2D-sketch",
+      "youtube_id": "h-jJBIuYFJE",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 45,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "linear-and-circular-patterns",
+      "title": "Linear and Circular patterns",
+      "minutes": 5,
+      "summary": "Duplicate sketch elements in arrays.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=linear-and-circular-patterns",
+      "youtube_id": "-QunnxE7QnA",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 46,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "mesh-outline",
+      "title": "Mesh Outline",
+      "minutes": 3,
+      "summary": "Create a 2D sketch by outlining the reference mesh.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-outline",
+      "youtube_id": "Lbc3Xphjev0",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 47,
+      "module": "sketch-2d",
+      "site_group": "2D Sketch",
+      "slug": "individual-sketches",
+      "title": "Individual Sketches",
+      "minutes": 5,
+      "summary": "Create only 2D sketches and export them to other packages.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=individual-sketches",
+      "youtube_id": "S-SRBb0JDpo",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 48,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "extruded-feature",
+      "title": "Extruded feature",
+      "minutes": 8,
+      "summary": "Adjust the extruded feature for reverse engineering.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extruded-feature",
+      "youtube_id": "PFKRAqoptdQ",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 49,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "tapered-extruded-surface",
+      "title": "Tapered Extruded Surface",
+      "minutes": 3,
+      "summary": "Create an extruded surface with draft.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=tapered-extruded-surface",
+      "youtube_id": "UnH9gZe3xFg",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 50,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "revolved-feature",
+      "title": "Revolved feature",
+      "minutes": 13,
+      "summary": "Create and adjust the revolved feature for reverse engineering.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=revolved-feature",
+      "youtube_id": "slYwa49rpbI",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 51,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "move-face",
+      "title": "Move Face",
+      "minutes": 5,
+      "summary": "The Move Face command on a CAD model.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=move-face",
+      "youtube_id": "YIvJUJt1ksU",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 52,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "trimming",
+      "title": "Trimming",
+      "minutes": 10,
+      "summary": "Use trimming to create solid models.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=trimming",
+      "youtube_id": "QDLznL1TF9Q",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 53,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "automatic-trimming",
+      "title": "Automatic Trimming",
+      "minutes": 7,
+      "summary": "Save time with auto trimming.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=automatic-trimming",
+      "youtube_id": "CEvJ0gHwyUM",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 54,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "fillet",
+      "title": "Fillet",
+      "minutes": 7,
+      "summary": "Round CAD model edges with the fillet command.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fillet",
+      "youtube_id": "iOypcgntlWs",
+      "samples": [
+        "mill_turn_QSF"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 55,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "chamfer",
+      "title": "Chamfer",
+      "minutes": 1,
+      "summary": "Create chamfers on CAD model edges.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=chamfer",
+      "youtube_id": "oUVfjYRb5Zk",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 56,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "circular-pattern",
+      "title": "Circular pattern",
+      "minutes": 5,
+      "summary": "Circular pattern for repeated elements.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=circular-pattern",
+      "youtube_id": "pDZstDqBptk",
+      "samples": [
+        "mill_turn_QSF"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 57,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "linear-pattern",
+      "title": "Linear pattern",
+      "minutes": 5,
+      "summary": "Linear pattern for repeated elements.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=linear-pattern",
+      "youtube_id": "jxR7P4XcIOE",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 58,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "move-cad-body",
+      "title": "Move CAD body",
+      "minutes": null,
+      "summary": "Move an existing solid or surface body.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=move-cad-body",
+      "youtube_id": "9GvWszsIIUI",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 59,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "mirror-surfaces",
+      "title": "Mirror Surfaces",
+      "minutes": 2,
+      "summary": "Use the Mirror command.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mirror-surfaces",
+      "youtube_id": "NnsWWbidwe4",
+      "samples": [
+        "watch_QSF"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 60,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "cut-solids",
+      "title": "Cut solids",
+      "minutes": 7,
+      "summary": "Solid operations: Cut, Combine and Intersect.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=cut-solids",
+      "youtube_id": "7lWrkd38N7g",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 61,
+      "module": "cad-features",
+      "site_group": "CAD Features",
+      "slug": "helix-curve",
+      "title": "Helix Curve",
+      "minutes": 8,
+      "summary": "Make threads with a helix curve.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=helix-curve",
+      "youtube_id": "yinNEMutiec",
+      "samples": [
+        "thread_tutorial"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 62,
+      "module": "surfacing",
+      "site_group": "Surfacing",
+      "slug": "3D-sketch",
+      "title": "3D Sketch",
+      "minutes": 11,
+      "summary": "Create 3D sketches.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=3D-sketch",
+      "youtube_id": "R3ANnC_gD3E",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 63,
+      "module": "surfacing",
+      "site_group": "Surfacing",
+      "slug": "extrude-3D-sketch",
+      "title": "Extrude 3D Sketch",
+      "minutes": 3,
+      "summary": "Extrude a 3D sketch.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extrude-3D-sketch",
+      "youtube_id": "2itIGd1LVXc",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 64,
+      "module": "surfacing",
+      "site_group": "Surfacing",
+      "slug": "loft",
+      "title": "Loft",
+      "minutes": 6,
+      "summary": "Create a simple loft from 2D sketches.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=loft",
+      "youtube_id": "KqRt4-hKSUw",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 65,
+      "module": "surfacing",
+      "site_group": "Surfacing",
+      "slug": "pipe",
+      "title": "Pipe",
+      "minutes": 2,
+      "summary": "Create a pipe from curves and a radius.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=pipe",
+      "youtube_id": "1b-ZBS0hwOE",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 66,
+      "module": "surfacing",
+      "site_group": "Surfacing",
+      "slug": "extend-surface",
+      "title": "Extend surface",
+      "minutes": 4,
+      "summary": "Extend loft, sweep or pipe surfaces for trimming.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extend-surface",
+      "youtube_id": "qya4JC2tOC4",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 67,
+      "module": "surfacing",
+      "site_group": "Surfacing",
+      "slug": "fill-surface",
+      "title": "Fill Surface",
+      "minutes": 10,
+      "summary": "Create surfaces from 3D sketches.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fill-surface",
+      "youtube_id": "MK7pCmyMkvg",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 68,
+      "module": "surfacing",
+      "site_group": "Surfacing",
+      "slug": "flatten",
+      "title": "Flatten",
+      "minutes": 12,
+      "summary": "Flattening capabilities and the best workflow.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=flatten",
+      "youtube_id": "ddiaz4ua80c",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 69,
+      "module": "freeform",
+      "site_group": "Free form modelling",
+      "slug": "free-form-basics",
+      "title": "Free Form Basics",
+      "minutes": 15,
+      "summary": "Quad surface basics: manipulating the surface and main options.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=free-form-basics",
+      "youtube_id": "7RW172PjFJg",
+      "samples": [
+        "aerosol_knob"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 70,
+      "module": "freeform",
+      "site_group": "Free form modelling",
+      "slug": "snap-mode",
+      "title": "Snap Mode",
+      "minutes": 17,
+      "summary": "Build free form surfaces with quad surface snapping.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=snap-mode",
+      "youtube_id": "NgiR5Q-PDWI",
+      "samples": [
+        "aerosol_knob"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 71,
+      "module": "freeform",
+      "site_group": "Free form modelling",
+      "slug": "snap-mode-options",
+      "title": "Snap Mode Options",
+      "minutes": 5,
+      "summary": "Snapping options for complex cases, and when to use them.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=snap-mode-options",
+      "youtube_id": "sKpW7eZOdaQ",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 72,
+      "module": "freeform",
+      "site_group": "Free form modelling",
+      "slug": "crease-edges",
+      "title": "Crease edges",
+      "minutes": 3,
+      "summary": "Create sharp edges in free form modelling.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=crease-edges",
+      "youtube_id": "9tz4JTQF16E",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 73,
+      "module": "freeform",
+      "site_group": "Free form modelling",
+      "slug": "wrap-surface",
+      "title": "Wrap Surface",
+      "minutes": 3,
+      "summary": "The Wrap Surface command.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=wrap-surface",
+      "youtube_id": "21FBU7HicnI",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 74,
+      "module": "freeform",
+      "site_group": "Free form modelling",
+      "slug": "isolate-hide-show",
+      "title": "Isolate / Hide / Show",
+      "minutes": 3,
+      "summary": "Hide quad surface areas not being edited.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=isolate-hide-show",
+      "youtube_id": "Z1tCBevvfGc",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 75,
+      "module": "freeform",
+      "site_group": "Free form modelling",
+      "slug": "automatic-surfacing",
+      "title": "Automatic Surfacing",
+      "minutes": 20,
+      "summary": "Convert an organic free form surface into a CAD model with one button.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=automatic-surfacing",
+      "youtube_id": "f2Ld8ulfPWU",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 76,
+      "module": "freeform",
+      "site_group": "Free form modelling",
+      "slug": "merge-quad-surfaces",
+      "title": "Merge Quad Surfaces",
+      "minutes": 2,
+      "summary": "Merge several quad surfaces into one.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=merge-quad-surfaces",
+      "youtube_id": "A-kpzsZf5Ww",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 77,
+      "module": "freeform",
+      "site_group": "Free form modelling",
+      "slug": "1-creating-solid-shell-of-free-form-surfaces-with-QUICKSURFACE",
+      "title": "Creating solid shell of free form surfaces with QUICKSURFACE",
+      "minutes": null,
+      "summary": "Make correct thick solids from free form shapes for 3D printing.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=1-creating-solid-shell-of-free-form-surfaces-with-QUICKSURFACE",
+      "youtube_id": "6r-PE8TBEyQ",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 78,
+      "module": "freeform",
+      "site_group": "Free form modelling",
+      "slug": "slicing-free-form-surfaces",
+      "title": "Slicing free form surfaces",
+      "minutes": 6,
+      "summary": "Cut a free form surface with planes.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=slicing-free-form-surfaces",
+      "youtube_id": "-DZP0cDnUqo",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 79,
+      "module": "tools-analysis-export",
+      "site_group": "Tools",
+      "slug": "organising-objects-explorer",
+      "title": "Organising objects explorer",
+      "minutes": 2,
+      "summary": "Keep the history tree organised.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=organising-objects-explorer",
+      "youtube_id": "_jaGHYDdrOo",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 80,
+      "module": "tools-analysis-export",
+      "site_group": "Tools",
+      "slug": "enabling-disabling-features",
+      "title": "Enabling / Disabling Features",
+      "minutes": 3,
+      "summary": "Disable features in the object tree, and when this helps.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=enabling-disabling-features",
+      "youtube_id": "gfWJP1fHowQ",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 81,
+      "module": "tools-analysis-export",
+      "site_group": "Analysis and Export",
+      "slug": "inspecting-cad-model",
+      "title": "Inspecting CAD model",
+      "minutes": 8,
+      "summary": "Check results: deviation from the mesh, zebra analysis, draft angle.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=inspecting-cad-model",
+      "youtube_id": "d_AflZrLy2s",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 82,
+      "module": "tools-analysis-export",
+      "site_group": "Analysis and Export",
+      "slug": "straightness",
+      "title": "Straightness",
+      "minutes": 5,
+      "summary": "Check whether precision is good enough for manufacturing.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=straightness",
+      "youtube_id": "J2oltNeDp5k",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 83,
+      "module": "tools-analysis-export",
+      "site_group": "Analysis and Export",
+      "slug": "export-sketches-in-dxf-file-format",
+      "title": "Export sketches in DXF file format",
+      "minutes": 3,
+      "summary": "Export 2D or 3D sketches as DXF.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=export-sketches-in-dxf-file-format",
+      "youtube_id": "kTvna6N4DdU",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 84,
+      "module": "tools-analysis-export",
+      "site_group": "Analysis and Export",
+      "slug": "exporting-reconstructed-cad-model-for-use-in-other-packages",
+      "title": "Exporting reconstructed CAD model for use in other packages",
+      "minutes": 3,
+      "summary": "Export the CAD model to STEP and IGES for other CAD packages.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=exporting-reconstructed-cad-model-for-use-in-other-packages",
+      "youtube_id": "H5pzmDO6AgM",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 85,
+      "module": "tools-analysis-export",
+      "site_group": "Analysis and Export",
+      "slug": "qsconnect-for-autodesk-inventor",
+      "title": "QSConnect for Autodesk Inventor",
+      "minutes": 3,
+      "summary": "Export the parametric model and history tree to Autodesk Inventor.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=qsconnect-for-autodesk-inventor",
+      "youtube_id": "p6dpgjxfUIM",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 86,
+      "module": "tools-analysis-export",
+      "site_group": "Analysis and Export",
+      "slug": "transfer-sketches-to-SOLIDWORKS-with-IGES",
+      "title": "Transfer sketches to SOLIDWORKS with IGES",
+      "minutes": 7,
+      "summary": "Export sketches to IGES and import them in SOLIDWORKS.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=transfer-sketches-to-SOLIDWORKS-with-IGES",
+      "youtube_id": "q5-0FE7mQb0",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 87,
+      "module": "tools-analysis-export",
+      "site_group": "Analysis and Export",
+      "slug": "compare-with-external-cad-models",
+      "title": "Compare with external CAD models",
+      "minutes": 7,
+      "summary": "Import CAD and scan data, align, and plot deviation in colour.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=compare-with-external-cad-models",
+      "youtube_id": "-aCmjPPKhn0",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 88,
+      "module": "ai-troubleshooting",
+      "site_group": "QUICKSURFACE AI",
+      "slug": "qsai-setup",
+      "title": "Setup QUICKSURFACE AI",
+      "minutes": 11,
+      "summary": "Set up and use QUICKSURFACE AI with the latest version.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=qsai-setup",
+      "youtube_id": "0nBxEOQKfQ8",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 89,
+      "module": "ai-troubleshooting",
+      "site_group": "Troubleshooting",
+      "slug": "solver-results-inconsistent",
+      "title": "Solver results inconsistent",
+      "minutes": null,
+      "summary": "Resolve an over-defined (inconsistent) sketch.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=solver-results-inconsistent",
+      "youtube_id": "xOvs5wkVnRA",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 90,
+      "module": "ai-troubleshooting",
+      "site_group": "Troubleshooting",
+      "slug": "selection-with-the-brush-is-not-correct",
+      "title": "Selection with the brush is not correct",
+      "minutes": null,
+      "summary": "Fix odd mesh brush selection results.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=selection-with-the-brush-is-not-correct",
+      "youtube_id": "RJ20lGFw2pE",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 91,
+      "module": "ai-troubleshooting",
+      "site_group": "Troubleshooting",
+      "slug": "autosurface-is-not-working",
+      "title": "Autosurface is not working",
+      "minutes": null,
+      "summary": "What to do first when autosurfacing errors.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=autosurface-is-not-working",
+      "youtube_id": "NfeYTpfWdZc",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 92,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "how-to-start",
+      "title": "How to start",
+      "minutes": null,
+      "summary": "You loaded a mesh; what next?",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=how-to-start",
+      "youtube_id": "2oW_GLeKxBY",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 93,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "extending-free-form-surface",
+      "title": "Extending free form surface",
+      "minutes": null,
+      "summary": "Use quad surfaces more efficiently for trimming.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extending-free-form-surface",
+      "youtube_id": "AHwl-CmJmlk",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 94,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "choosing-the-right-axis-for-Revolved-surface",
+      "title": "Choosing the right axis for Revolved surface",
+      "minutes": null,
+      "summary": "Pick the revolution axis carefully to avoid wrong results.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=choosing-the-right-axis-for-Revolved-surface",
+      "youtube_id": "z4ZibsvEQ5M",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 95,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "use-extruded-surface",
+      "title": "Use Extruded Surface",
+      "minutes": null,
+      "summary": "Use an extruded surface instead of planes and cylinders.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=use-extruded-surface",
+      "youtube_id": "d-huELNpPRg",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 96,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "diameter-or-radius",
+      "title": "Diameter or radius?",
+      "minutes": null,
+      "summary": "Choose diameter or radius dimensioning for cylinders, spheres and circles.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=diameter-or-radius",
+      "youtube_id": "EjSlDkv-fOQ",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 97,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "parametric-history-based-modelling",
+      "title": "Parametric History Based Modelling",
+      "minutes": null,
+      "summary": "A short explanation of parametric history-based modelling.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=parametric-history-based-modelling",
+      "youtube_id": "NCD_Q1DC5CI",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 98,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "offset-free-form-surface",
+      "title": "Offset free form surface",
+      "minutes": null,
+      "summary": "Create a solid from a free form surface.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=offset-free-form-surface",
+      "youtube_id": "fj-3mhXmSKA",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 99,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "offset-free-form-surface-by-other-primitives",
+      "title": "Offset free form surface by other primitives",
+      "minutes": null,
+      "summary": "Make a hybrid model effectively.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=offset-free-form-surface-by-other-primitives",
+      "youtube_id": "ehbGLf2fQ2Y",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 100,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "2-creating-solid-shell-of-free-form-surfaces-with-QUICKSURFACE",
+      "title": "Creating solid shell of free form surfaces with QUICKSURFACE",
+      "minutes": null,
+      "summary": "Same video as the Free form lesson of this name; make thick solids for 3D printing.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=2-creating-solid-shell-of-free-form-surfaces-with-QUICKSURFACE",
+      "youtube_id": "6r-PE8TBEyQ",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 101,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "optimised-position-of-the-end-planar-surfaces-of-extruded-surface",
+      "title": "Optimised position of the end planar surfaces of extruded surface",
+      "minutes": null,
+      "summary": "Place the end planes of an extrusion in the most accurate position.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=optimised-position-of-the-end-planar-surfaces-of-extruded-surface",
+      "youtube_id": "yyWcCB0YAGI",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 102,
+      "module": "tips",
+      "site_group": "Tips and Tricks",
+      "slug": "create-tangent-arc-between-two-non-intersecting-circles",
+      "title": "Create tangent arc between two non-intersecting circles",
+      "minutes": null,
+      "summary": "",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=create-tangent-arc-between-two-non-intersecting-circles",
+      "youtube_id": "QD5xzgJgleE",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 103,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "reverse-engineering-threads",
+      "title": "Reverse Engineering of Threads",
+      "minutes": null,
+      "summary": "Live workshop: full reverse engineering workflow for threads, with tips and Q&A.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-threads",
+      "youtube_id": "Mg6HiCPAvic",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 104,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "automotive-light-lens",
+      "title": "Reverse Engineering an Automotive Light Lens",
+      "minutes": null,
+      "summary": "Live workshop: surfaces, advanced extrusion, solid trimming.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=automotive-light-lens",
+      "youtube_id": "20UmU_MiL9I",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 105,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "warped-part",
+      "title": "Reverse Engineering Warped Plastic Parts",
+      "minutes": null,
+      "summary": "Live workshop: align scans, compensate for deformation, rebuild editable CAD.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=warped-part",
+      "youtube_id": "LUiHnGKpObY",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 106,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "parametric-freeform-surfacing",
+      "title": "Parametric & Freeform Surfacing",
+      "minutes": null,
+      "summary": "Upper-intermediate live session on production scan-to-CAD workflows.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=parametric-freeform-surfacing",
+      "youtube_id": "Ogi3bupRccE",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 107,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "reverse-engineering-of-an-industrial-part",
+      "title": "Reverse Engineering of an Industrial Part",
+      "minutes": null,
+      "summary": "Beginner-friendly live workshop: import, evaluate and rebuild an industrial part.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-an-industrial-part",
+      "youtube_id": "-K8nULkfOHM",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 108,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "reverse-engineering-a-metal-frame",
+      "title": "Reverse Engineering a Metal Frame",
+      "minutes": null,
+      "summary": "Live workshop: modelling a metal frame from scan data.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-a-metal-frame",
+      "youtube_id": "c67kSi3F2ug",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 109,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "reverse-engineering-complex-freeform-surfaces",
+      "title": "Reverse Engineering Complex Freeform Surfaces",
+      "minutes": null,
+      "summary": "Live workshop: challenging freeform scan data and accurate surface reconstruction.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-complex-freeform-surfaces",
+      "youtube_id": "ARnycA4A_P0",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 110,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "fan-base-reconstruction",
+      "title": "Fan Base reconstruction",
+      "minutes": null,
+      "summary": "Surfacing and fillet control.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fan-base-reconstruction",
+      "youtube_id": "pQ2E8ZD6aXg",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 111,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "reverse-engineering-a-deformed-part-with-QUICKSURFACE",
+      "title": "Reverse Engineering a deformed part with QUICKSURFACE",
+      "minutes": null,
+      "summary": "Live workshop: rebuild accurate CAD from scans of deformed parts.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-a-deformed-part-with-QUICKSURFACE",
+      "youtube_id": "trNCtTfbXjk",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 112,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "how-to-do-hybrid-modelling-with-QUICKSURFACE",
+      "title": "How to do Hybrid Modelling with QUICKSURFACE",
+      "minutes": null,
+      "summary": "Live workshop: alignment, switching between parametric and freeform tools, full hybrid workflow.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=how-to-do-hybrid-modelling-with-QUICKSURFACE",
+      "youtube_id": "1QutnLkd560",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 113,
+      "module": "workshops",
+      "site_group": "Workshops",
+      "slug": "how-to-use-roll-unroll-feature-in-QUICKSURFACE",
+      "title": "How to use Roll-Unroll feature in QUICKSURFACE",
+      "minutes": null,
+      "summary": "",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=how-to-use-roll-unroll-feature-in-QUICKSURFACE",
+      "youtube_id": "jlnnvFkOmx8",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 114,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "beginner-course-1",
+      "title": "Mechanical part",
+      "minutes": 24,
+      "summary": "Your first reverse engineering project from start to end.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=beginner-course-1",
+      "youtube_id": "Cb_TW6o0plw",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 115,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "intermediate-course-2",
+      "title": "Mechanical part 2",
+      "minutes": 23,
+      "summary": "More advanced techniques on a mechanical part.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=intermediate-course-2",
+      "youtube_id": "BIl7TU4yTSU",
+      "samples": [
+        "mechanicalpart"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 116,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "reverse-engineering-of-plastic-cap",
+      "title": "Reverse engineering of plastic cap",
+      "minutes": 55,
+      "summary": "Plastic cap project.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-plastic-cap",
+      "youtube_id": "jRUqmwagOoo",
+      "samples": [
+        "plasticcap2"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 117,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "car-door-decal",
+      "title": "Creating decals on a car door",
+      "minutes": 10,
+      "summary": "Create a decal on a car door and export it for printing.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=car-door-decal",
+      "youtube_id": "q-pkNtcjACY",
+      "samples": [
+        "cardoor"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 118,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "reverse-engineering-of-turbine",
+      "title": "Turbine",
+      "minutes": 22,
+      "summary": "Step-by-step reconstruction of a turbine.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-turbine",
+      "youtube_id": "hnRLSB6b_z4",
+      "samples": [
+        "turbine"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 119,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "winglet",
+      "title": "Motorcycle fairing",
+      "minutes": 80,
+      "summary": "Reverse engineer a complex motorcycle plastic part from a 3D scan.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=winglet",
+      "youtube_id": "atlXnNk6GVk",
+      "samples": [
+        "Z900_Cowl"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 120,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "truck-wheel-cap",
+      "title": "Truck Wheel Cap",
+      "minutes": 65,
+      "summary": "Truck wheel cap from warped scan data to clean CAD.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=truck-wheel-cap",
+      "youtube_id": "sRGduVmFzFo",
+      "samples": [
+        "HubCap_Wheel_Truck"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 121,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "radio-panel-part1",
+      "title": "Radio Panel (PART1)",
+      "minutes": null,
+      "summary": "Radio panel insert from scan data to editable CAD, part 1.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=radio-panel-part1",
+      "youtube_id": "FqcRCmPKMag",
+      "samples": [
+        "radio_panel"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 122,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "radio-panel-part2",
+      "title": "Radio Panel (PART2)",
+      "minutes": 32,
+      "summary": "Radio panel insert from scan data to editable CAD, part 2.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=radio-panel-part2",
+      "youtube_id": "rYf14UrFdkE",
+      "samples": [
+        "radio_panel"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 123,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "gearbox-shifter-knob",
+      "title": "Gearbox Shifter Knob",
+      "minutes": 52,
+      "summary": "Gearbox shifter knob from low-quality scan data to CAD surfaces.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=gearbox-shifter-knob",
+      "youtube_id": "g1VC9sa1PEI",
+      "samples": [
+        "shifter_knob_mesh"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 124,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "nozzle-prototype",
+      "title": "Nozzle Prototype",
+      "minutes": 14,
+      "summary": "Rebuild a welded pipe prototype: reference geometry, base fitting, curved nozzle path, export.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=nozzle-prototype",
+      "youtube_id": "SPmpuzSdcJ0",
+      "samples": [
+        "nozzle_prototype"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 125,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "reverse-engineering-of-impeller",
+      "title": "Impeller remodelling from incomplete data",
+      "minutes": 15,
+      "summary": "Rebuild an impeller from incomplete data.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-impeller",
+      "youtube_id": "SgLY5HED_ls",
+      "samples": [],
+      "builtin_example": "Help > Examples > Impeller"
+    },
+    {
+      "order": 126,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "motor-casing",
+      "title": "Motor casing",
+      "minutes": 22,
+      "summary": "Motor casing project showing QUICKSURFACE 2025 features.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=motor-casing",
+      "youtube_id": "jpSonla2OQA",
+      "samples": [
+        "MotorCasing"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 127,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "bosch-drill",
+      "title": "Battery Foot",
+      "minutes": 37,
+      "summary": "Consumer product: drill battery foot.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=bosch-drill",
+      "youtube_id": "jcGsDuY7DUA",
+      "samples": [
+        "bosch_battery"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 128,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "diablo-wheel",
+      "title": "Wheel Insert",
+      "minutes": 108,
+      "summary": "Automotive: scan to CAD of a wheel insert.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=diablo-wheel",
+      "youtube_id": "_qnBSeMupBs",
+      "samples": [
+        "rim_insert"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 129,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "variable-pitch-thread",
+      "title": "Variable pitch thread",
+      "minutes": 15,
+      "summary": "Roll / unroll, 2D sketch curves, sweep and variable pitch.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=variable-pitch-thread",
+      "youtube_id": "IOUXruUKusU",
+      "samples": [
+        "variable_thread"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 130,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "hybrid-modelling",
+      "title": "Hybrid modelling",
+      "minutes": 28,
+      "summary": "Advanced hybrid modelling exercise.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=hybrid-modelling",
+      "youtube_id": "brzY28_w6ic",
+      "samples": [
+        "spindle"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 131,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "reverse-engineering-of-coolant-outlet-flange-with-QUICKSURFACE",
+      "title": "Coolant Outlet Flange",
+      "minutes": 30,
+      "summary": "Coolant outlet flange project.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-coolant-outlet-flange-with-QUICKSURFACE",
+      "youtube_id": "Xp9CGjrJfYA",
+      "samples": [
+        "coolant_outlet_flange"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 132,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "designing-custom-insert-for-steering-wheel",
+      "title": "Designing custom insert for steering wheel",
+      "minutes": 12,
+      "summary": "Design a custom steering wheel insert.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=designing-custom-insert-for-steering-wheel",
+      "youtube_id": "gMepRiogM9k",
+      "samples": [
+        "bmw_steering_wheel"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 133,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "wheel-cap",
+      "title": "Wheel cap",
+      "minutes": 14,
+      "summary": "Wheel cap project.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=wheel-cap",
+      "youtube_id": "2JSqNVJR7So",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 134,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "hydraulic_component",
+      "title": "Hydraulic component",
+      "minutes": 24,
+      "summary": "Hydraulic fitting project.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=hydraulic_component",
+      "youtube_id": "iMGXIR9Yxbg",
+      "samples": [
+        "hydraulic_fitting"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 135,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "car-mirror-bracket",
+      "title": "Mirror bracket (hybrid modeling)",
+      "minutes": 12,
+      "summary": "Hybrid modelling of a car mirror bracket.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=car-mirror-bracket",
+      "youtube_id": "9F-IIE--EwI",
+      "samples": [
+        "carmirrorbracket"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 136,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "game-controller",
+      "title": "Quest controller",
+      "minutes": null,
+      "summary": "Advanced freeform modelling exercise.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=game-controller",
+      "youtube_id": "YhnoikZOdTI",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 137,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "reverse-engineering-bumper-insert",
+      "title": "Bumper insert",
+      "minutes": null,
+      "summary": "Bumper insert project.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-bumper-insert",
+      "youtube_id": "IkVpK-lEbmU",
+      "samples": [
+        "bumper_insert"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 138,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "turbine-impeller",
+      "title": "Turbine impeller",
+      "minutes": 52,
+      "summary": "Turbine impeller project.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=turbine-impeller",
+      "youtube_id": "rCDabCChODw",
+      "samples": [
+        "Impellerv2_mesh"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 139,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "bracket",
+      "title": "Bracket",
+      "minutes": 12,
+      "summary": "Bracket project.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=bracket",
+      "youtube_id": "8gz4U2Z12gk",
+      "samples": [
+        "Bracket2"
+      ],
+      "builtin_example": null
+    },
+    {
+      "order": 140,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "reverse-engineering-a-complex-thread-with-QUICKSURFACE",
+      "title": "Complex Thread",
+      "minutes": 25,
+      "summary": "Complex thread project.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-a-complex-thread-with-QUICKSURFACE",
+      "youtube_id": "nqYrZkQf0Po",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 141,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "align-two-incomplete-scans-of-one-liner-part",
+      "title": "Align two incomplete scans of one liner part",
+      "minutes": 10,
+      "summary": "Align two incomplete scans of a liner part.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=align-two-incomplete-scans-of-one-liner-part",
+      "youtube_id": "lsOGizKHhjA",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 142,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "compare-scan-data-wit-CAD",
+      "title": "Compare scan data with CAD",
+      "minutes": 8,
+      "summary": "Compare scan data with CAD (same video as the Analysis lesson).",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=compare-scan-data-wit-CAD",
+      "youtube_id": "-aCmjPPKhn0",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 143,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "replacement-panels-for-race-cars",
+      "title": "Replacement Panels for Race Cars",
+      "minutes": 3,
+      "summary": "Race car replacement panels.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=replacement-panels-for-race-cars",
+      "youtube_id": "4_MQ9ugVtuc",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 144,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "reconstruction-of-broken-part",
+      "title": "Reconstruction of a broken part",
+      "minutes": 50,
+      "summary": "Real-life project: mesh processing, alignment and reconstruction of a broken part.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reconstruction-of-broken-part",
+      "youtube_id": "tUMtCvB5a68",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 145,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "outline-3d-mesh",
+      "title": "Outline 3D mesh",
+      "minutes": null,
+      "summary": "",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=outline-3d-mesh",
+      "youtube_id": "uEJqQAAyVTY",
+      "samples": [],
+      "builtin_example": null
+    },
+    {
+      "order": 146,
+      "module": "academy",
+      "site_group": "QUICKSURFACE Academy",
+      "slug": "reverse-engineering-of-impeller-better3dlab",
+      "title": "Another impeller reverse engineering (demo only)",
+      "minutes": 24,
+      "summary": "Partner video (Better3DLab), watch only; data not available.",
+      "official_url": "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-impeller-better3dlab",
+      "youtube_id": "qoUruzPhgPE",
+      "samples": [],
+      "builtin_example": null
+    }
+  ]
+}

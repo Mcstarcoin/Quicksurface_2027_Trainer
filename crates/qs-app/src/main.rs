@@ -1,0 +1,323 @@
+//! `qs-trainer`: a guided training course for QUICKSURFACE.
+//!
+//! For now this is the command-line front end, so lesson content can be
+//! listed and checked before the desktop window exists.
+
+use std::path::PathBuf;
+use std::process::ExitCode;
+
+use clap::{Parser, Subcommand};
+use qs_catalog::{Catalog, Filter, Lesson, LessonStatus};
+
+#[derive(Parser)]
+#[command(
+    name = "qs-trainer",
+    version,
+    about = "A guided training course for QUICKSURFACE"
+)]
+struct Cli {
+    /// Read lesson content from this folder instead of the built-in copy
+    /// (a folder laid out like the repository's content/).
+    #[arg(long, global = true, value_name = "DIR")]
+    content: Option<PathBuf>,
+
+    #[command(subcommand)]
+    command: Option<Command>,
+}
+
+#[derive(Subcommand)]
+enum Command {
+    /// List modules, or the lessons of one module or of the search results.
+    List {
+        /// Only lessons of this module (see `qs-trainer list` for ids).
+        #[arg(long, short)]
+        module: Option<String>,
+        /// Only lessons with this status: stub, draft or verified.
+        #[arg(long, value_parser = parse_status)]
+        status: Option<LessonStatus>,
+        /// Only lessons of this learning path: beginner, full or workshops.
+        #[arg(long, short)]
+        path: Option<String>,
+        /// Keywords to search for in titles, tools and summaries.
+        query: Vec<String>,
+    },
+    /// Show one lesson with its files, steps and quiz.
+    Show {
+        /// The lesson slug, as shown by `list`.
+        slug: String,
+    },
+    /// Check all lesson content and report problems.
+    Validate {
+        /// Fail on warnings too.
+        #[arg(long)]
+        strict: bool,
+    },
+}
+
+fn parse_status(s: &str) -> Result<LessonStatus, String> {
+    match s {
+        "stub" => Ok(LessonStatus::Stub),
+        "draft" => Ok(LessonStatus::Draft),
+        "verified" => Ok(LessonStatus::Verified),
+        _ => Err(format!("unknown status \"{s}\" (stub, draft or verified)")),
+    }
+}
+
+fn main() -> ExitCode {
+    let cli = Cli::parse();
+    let loaded = match &cli.content {
+        Some(dir) => Catalog::load_dir(dir),
+        None => Catalog::load_embedded(),
+    };
+    let catalog = match loaded {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("error: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
+    match cli.command {
+        None => {
+            print_modules(&catalog);
+            println!("\nRun `qs-trainer --help` for commands.");
+            ExitCode::SUCCESS
+        }
+        Some(Command::List {
+            module,
+            status,
+            path,
+            query,
+        }) => list(&catalog, module, status, path, &query.join(" ")),
+        Some(Command::Show { slug }) => show(&catalog, &slug),
+        Some(Command::Validate { strict }) => validate(&catalog, strict),
+    }
+}
+
+fn minutes(m: u32) -> String {
+    if m == 0 {
+        "  ?".to_string()
+    } else {
+        format!("{m:>3}")
+    }
+}
+
+fn print_modules(catalog: &Catalog) {
+    println!(
+        "QUICKSURFACE course: {} lessons in {} modules\n",
+        catalog.lessons().len(),
+        catalog.modules().len()
+    );
+    println!(
+        " #  {:<24} {:<40} {:>7} {:>7}",
+        "id", "module", "lessons", "minutes"
+    );
+    for m in catalog.modules() {
+        let count = catalog.lessons_in_module(&m.id).count();
+        println!(
+            "{:>2}  {:<24} {:<40} {:>7} {:>7}",
+            m.order,
+            m.id,
+            m.title,
+            count,
+            catalog.module_minutes(&m.id)
+        );
+    }
+    println!("\nLearning paths:");
+    for p in catalog.paths() {
+        println!(
+            "  {:<10} {} ({} lessons)",
+            p.id,
+            p.title,
+            catalog.lessons_in_path(&p.id).len()
+        );
+    }
+}
+
+fn list(
+    catalog: &Catalog,
+    module: Option<String>,
+    status: Option<LessonStatus>,
+    path: Option<String>,
+    query: &str,
+) -> ExitCode {
+    if let Some(m) = &module {
+        if catalog.module(m).is_none() {
+            eprintln!("error: no module \"{m}\"; run `qs-trainer list` to see module ids");
+            return ExitCode::FAILURE;
+        }
+    }
+    if module.is_none() && status.is_none() && path.is_none() && query.is_empty() {
+        print_modules(catalog);
+        return ExitCode::SUCCESS;
+    }
+    let filter = Filter {
+        module,
+        status,
+        ..Default::default()
+    };
+    let mut lessons: Vec<&Lesson> = catalog.search(query, &filter);
+    if let Some(p) = &path {
+        if catalog.path(p).is_none() {
+            eprintln!("error: no learning path \"{p}\"");
+            return ExitCode::FAILURE;
+        }
+        let in_path = catalog.lessons_in_path(p);
+        if query.is_empty() {
+            // Keep the path's own study order.
+            lessons = in_path.into_iter().filter(|l| filter.matches(l)).collect();
+        } else {
+            lessons.retain(|l| in_path.iter().any(|x| x.slug == l.slug));
+        }
+    }
+    for l in &lessons {
+        let files = if !l.samples.is_empty() {
+            "zip"
+        } else if !l.builtin_example.is_empty() {
+            "ex"
+        } else {
+            ""
+        };
+        println!(
+            "{:<62} {:<22} {} min  {:<8} {:<3}  {}",
+            l.slug,
+            l.module,
+            minutes(l.minutes),
+            l.status.as_str(),
+            files,
+            l.title
+        );
+    }
+    eprintln!("{} lessons", lessons.len());
+    ExitCode::SUCCESS
+}
+
+fn show(catalog: &Catalog, slug: &str) -> ExitCode {
+    let Some(l) = catalog.lesson(slug) else {
+        let close = catalog.search(&slug.replace(['-', '_'], " "), &Filter::default());
+        eprintln!("error: no lesson \"{slug}\"");
+        if let Some(best) = close.first() {
+            eprintln!("did you mean \"{}\"?", best.slug);
+        }
+        return ExitCode::FAILURE;
+    };
+    let module = catalog
+        .module(&l.module)
+        .map_or(l.module.as_str(), |m| m.title.as_str());
+    println!("{}", l.title);
+    println!("{}", "=".repeat(l.title.chars().count()));
+    println!("Module:     {module}");
+    if l.minutes > 0 {
+        println!("Length:     about {} minutes", l.minutes);
+    }
+    println!("Difficulty: {}", l.difficulty.as_str());
+    println!("Status:     {}", l.status.as_str());
+    if !l.tools.is_empty() {
+        println!("Tools:      {}", l.tools.join(", "));
+    }
+    println!("Official:   {}", l.official_url);
+    println!("Video:      {}", l.video_url(None));
+    if !l.summary.is_empty() {
+        println!("\n{}", l.summary);
+    }
+    if !l.version_note.is_empty() {
+        println!("\nVersion note: {}", l.version_note);
+    }
+
+    println!("\nBefore you start");
+    if !l.builtin_example.is_empty() {
+        println!("  Open the built-in example: {}", l.builtin_example);
+    }
+    for id in &l.samples {
+        match catalog.sample(id) {
+            Some(s) => println!("  Sample file {id}: {}", s.urls.join(" or ")),
+            None => println!("  Sample file {id}: (not in samples.toml)"),
+        }
+    }
+    if !l.has_files() {
+        println!("  No sample file: use your own scan or the result of an earlier lesson.");
+    }
+    if !l.prereqs.is_empty() {
+        let names: Vec<String> = l
+            .prereqs
+            .iter()
+            .map(|p| {
+                catalog
+                    .lesson(p)
+                    .map_or(p.clone(), |x| format!("{} ({p})", x.title))
+            })
+            .collect();
+        println!("  Recommended first: {}", names.join(", "));
+    }
+
+    println!("\nSteps");
+    if l.steps.is_empty() {
+        println!("  The written steps for this lesson are not ready yet.");
+        println!("  Watch the video and follow along: {}", l.video_url(None));
+    }
+    for (i, s) in l.steps.iter().enumerate() {
+        println!("  {}. {}", i + 1, s.title);
+        if !s.menu_path.is_empty() {
+            println!("     Menu: {}", s.menu_path);
+        }
+        if !s.body.is_empty() {
+            println!("     {}", s.body);
+        }
+        if !s.expect.is_empty() {
+            println!("     You should see: {}", s.expect);
+        }
+        if !s.tip.is_empty() {
+            println!("     Tip: {}", s.tip);
+        }
+        if !s.video_at.is_empty() {
+            println!(
+                "     Video at {}: {}",
+                s.video_at,
+                l.video_url(Some(&s.video_at))
+            );
+        }
+    }
+
+    if !l.quiz.is_empty() {
+        println!("\nCheck yourself");
+        for (i, q) in l.quiz.iter().enumerate() {
+            println!("  {}. {}", i + 1, q.q);
+            for (j, c) in q.choices.iter().enumerate() {
+                println!("     {}) {c}", (b'a' + j as u8) as char);
+            }
+        }
+    }
+
+    let (prev, next) = catalog.neighbours(slug);
+    println!();
+    if let Some(p) = prev {
+        println!("Previous: {} ({})", p.title, p.slug);
+    }
+    if let Some(n) = next {
+        println!("Next:     {} ({})", n.title, n.slug);
+    }
+    ExitCode::SUCCESS
+}
+
+fn validate(catalog: &Catalog, strict: bool) -> ExitCode {
+    let report = catalog.validate();
+    for issue in &report.issues {
+        eprintln!("{issue}");
+    }
+    let errors = report.errors().count();
+    let warnings = report.warnings().count();
+    let count = |s: LessonStatus| catalog.lessons().iter().filter(|l| l.status == s).count();
+    println!(
+        "{} modules, {} lessons ({} stub, {} draft, {} verified), {} samples: {errors} errors, {warnings} warnings",
+        catalog.modules().len(),
+        catalog.lessons().len(),
+        count(LessonStatus::Stub),
+        count(LessonStatus::Draft),
+        count(LessonStatus::Verified),
+        catalog.samples().len(),
+    );
+    if errors > 0 || (strict && warnings > 0) {
+        ExitCode::FAILURE
+    } else {
+        ExitCode::SUCCESS
+    }
+}
