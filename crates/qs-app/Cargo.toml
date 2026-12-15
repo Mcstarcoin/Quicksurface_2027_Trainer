@@ -13,4 +13,5 @@ path = "src/main.rs"
 
 [dependencies]
 qs-catalog.workspace = true
+qs-progress.workspace = true
 clap.workspace = true

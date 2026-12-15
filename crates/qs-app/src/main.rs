@@ -9,6 +9,8 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 use qs_catalog::{Catalog, Filter, Lesson, LessonStatus};
 
+mod progress;
+
 #[derive(Parser)]
 #[command(
     name = "qs-trainer",
@@ -52,6 +54,14 @@ enum Command {
         #[arg(long)]
         strict: bool,
     },
+    /// Show your level, XP, streak and badges, or update your progress.
+    Progress {
+        /// Keep progress.json in this folder instead of the app's data folder.
+        #[arg(long, value_name = "DIR")]
+        data_dir: Option<PathBuf>,
+        #[command(subcommand)]
+        action: Option<progress::Action>,
+    },
 }
 
 fn parse_status(s: &str) -> Result<LessonStatus, String> {
@@ -90,6 +100,9 @@ fn main() -> ExitCode {
         }) => list(&catalog, module, status, path, &query.join(" ")),
         Some(Command::Show { slug }) => show(&catalog, &slug),
         Some(Command::Validate { strict }) => validate(&catalog, strict),
+        Some(Command::Progress { data_dir, action }) => {
+            progress::run(&catalog, data_dir.as_deref(), action)
+        }
     }
 }
 

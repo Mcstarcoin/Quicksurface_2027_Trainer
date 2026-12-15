@@ -4,6 +4,7 @@ resolver = "2"
 members = [
     "crates/qs-catalog",
     "crates/qs-app",
+    "crates/qs-progress",
 ]
 
 [workspace.package]
@@ -15,6 +16,7 @@ rust-version = "1.85"
 
 [workspace.dependencies]
 qs-catalog = { path = "crates/qs-catalog" }
+qs-progress = { path = "crates/qs-progress" }
 serde = { version = "1", features = ["derive"] }
 toml = "1"
 thiserror = "2"
