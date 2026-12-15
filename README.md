@@ -4,23 +4,36 @@ A guided course for [QUICKSURFACE](https://www.quicksurface.com/?p=quicksurface8
 
 > Unofficial learning aid, not affiliated with QUICKSURFACE. Videos and sample files belong to their owners. The trainer downloads them from the official sites when you need them and never bundles them.
 
-## Status
+## Install on Windows
 
-Early development. `qs-trainer` is a command-line tool today. The desktop window and the Windows installer are in review.
+1. Open the [latest release](https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/releases/latest).
+2. Under **Assets**, download `qs-app-x86_64-pc-windows-msvc.msi`.
+3. Run it. Windows may show "Windows protected your PC" because the installer is not code-signed yet: click **More info**, then **Run anyway**. Installing needs administrator rights.
+4. Start **QS Trainer** from the Start menu or the desktop shortcut.
 
-## Quick start
+The installer puts `qs-trainer.exe` in `C:\Program Files\QS Trainer\bin` and adds that folder to `PATH`, so `qs-trainer list` and the other commands below also work in a new terminal. Uninstall it from **Settings > Apps** like any other program.
 
-Install [Rust](https://rustup.rs) (stable), then run from the repository folder:
+**Updating.** The trainer checks GitHub for a newer release when it starts (you can turn this off in Settings). When one is out, an **Update** button appears at the top right. Download the new `.msi` and run it; it replaces the old version and keeps your progress, notes and sample files, which live in `%APPDATA%\qs-trainer`.
 
-```sh
-cargo run -p qs-app --bin qs-trainer -- --help
-```
+## Using the trainer
 
-The examples below use `qs-trainer` for short; with Cargo, put `cargo run -p qs-app --bin qs-trainer --` in front.
+| | |
+| --- | --- |
+| ![Home](crates/qs-gui/screenshots/home.png) | **Home** shows your level, XP, streak and the next lesson. Press **Continue** to pick up where you left off. |
+| ![Course map](crates/qs-gui/screenshots/map.png) | **Course** lists the 13 modules. Choose a learning path (Beginner, Full course or Workshops) and open a module. |
+| ![Lesson steps](crates/qs-gui/screenshots/lesson-steps.png) | A **lesson** has the video, the sample files and numbered steps. Tick each step as you do it in QUICKSURFACE, then take the short quiz. |
+| ![Sample files](crates/qs-gui/screenshots/lesson-sample-file.png) | **Sample files** download from the official site when you open the lesson. **Open in QUICKSURFACE** starts the program with the file loaded (set the program path once in Settings). |
+| ![Stats](crates/qs-gui/screenshots/stats.png) | **Stats** and **Badges** track time spent, lessons per module and your streak. |
+| ![Settings](crates/qs-gui/screenshots/settings.png) | **Settings** holds the theme, the QUICKSURFACE path, the data folder, progress export and the update check. |
+
+Keyboard: Ctrl+1 to Ctrl+5 switch screens, Ctrl+F searches, Ctrl+Right and Ctrl+Left move between lessons, Ctrl+Enter marks a lesson complete.
+
+## Command line
+
+Every feature also works from a terminal. With no command, `qs-trainer` opens the window (or prints the course overview when there is no display).
 
 | Command | What it does |
 | --- | --- |
-| `qs-trainer` | Course overview: modules and learning paths |
 | `qs-trainer list -m basics` | Lessons in one module |
 | `qs-trainer list -p beginner` | Lessons in a learning path (`beginner`, `full`, `workshops`) |
 | `qs-trainer list fillet` | Search titles, tools and summaries |
@@ -33,11 +46,21 @@ The examples below use `qs-trainer` for short; with Cargo, put `cargo run -p qs-
 
 Sample files and progress live in your OS data folder (`%APPDATA%\qs-trainer\data` on Windows). Pass `--data-dir DIR` to `download` or `progress` to use another folder.
 
+## Build from source
+
+Install [Rust](https://rustup.rs) (stable), then run from the repository folder:
+
+```sh
+cargo run -p qs-app --bin qs-trainer              # open the window
+cargo run -p qs-app --bin qs-trainer -- --help    # list the commands
+```
+
 ## Repository layout
 
 | Path | What it is |
 | --- | --- |
-| `crates/qs-app` | The `qs-trainer` binary |
+| `crates/qs-app` | The `qs-trainer` binary: window launcher and command line |
+| `crates/qs-gui` | The desktop window (egui) and lesson player |
 | `crates/qs-catalog` | Course model: modules, lessons, steps, quizzes, samples; loading, validation and search |
 | `crates/qs-fetch` | Sample downloader: mirrors, resume, checksums, unzip |
 | `crates/qs-progress` | Progress tracker: XP, levels, streaks, badges (`badges.toml`) and stats |
@@ -46,6 +69,8 @@ Sample files and progress live in your OS data folder (`%APPDATA%\qs-trainer\dat
 | `content/lessons/<slug>.toml` | One file per lesson |
 | `tools/gen-content` | Makes lesson stubs from a captured site catalog |
 | `tools/sync-catalog` | Crawls the tutorials site and reports what changed |
+| `assets/`, `tools/make-icon` | App icon and the script that draws it |
+| `dist-workspace.toml`, `crates/qs-app/wix` | Windows installer and release settings |
 
 ## Writing a lesson
 
@@ -82,6 +107,16 @@ cargo fmt --all
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
 ```
+
+## Releasing
+
+Releases are built by [dist](https://github.com/axodotdev/cargo-dist) (`dist-workspace.toml`, `.github/workflows/release.yml`). The first release targets Windows only.
+
+1. Set the new `version` in the root `Cargo.toml` (`[workspace.package]`) and commit it to `main`.
+2. Tag and push: `git tag v0.1.0 && git push origin v0.1.0`.
+3. The **Release** workflow builds `qs-trainer.exe`, the `.msi` and a `.zip`, and publishes them as a GitHub release with checksums.
+
+Every pull request also builds the installer; download it from the workflow run's **Artifacts** to try a change before it ships. The MSI layout (name, shortcuts, icon) is hand-edited in `crates/qs-app/wix/main.wxs`; keep `upgrade-guid` in `crates/qs-app/Cargo.toml` unchanged or upgrades will install side by side. The icon is drawn by `tools/make-icon/make_icon.py` into `assets/`; copy `assets/icon.ico` to `crates/qs-app/wix/Product.ico` after changing it. Run `dist plan` after changing the dist config, and `dist generate` after upgrading dist.
 
 ## Licence
 

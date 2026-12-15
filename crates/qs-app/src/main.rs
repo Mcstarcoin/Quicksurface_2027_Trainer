@@ -1,7 +1,12 @@
 //! `qs-trainer`: a guided training course for QUICKSURFACE.
 //!
-//! For now this is the command-line front end, so lesson content can be
-//! listed and checked before the desktop window exists.
+//! With no subcommand it opens the desktop window (`qs-gui`); the
+//! subcommands list and check lesson content from the command line.
+
+// Release builds on Windows are GUI programs, so double-clicking the
+// installed app opens no console window. `console::attach` reconnects
+// output to the terminal when it is run from one.
+#![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 
 mod download;
 
@@ -90,7 +95,27 @@ fn parse_status(s: &str) -> Result<LessonStatus, String> {
     }
 }
 
+#[cfg(windows)]
+mod console {
+    /// Send output to the console of the terminal that started us, if any.
+    pub fn attach() {
+        use windows_sys::Win32::System::Console::{
+            AttachConsole, GetStdHandle, ATTACH_PARENT_PROCESS, STD_OUTPUT_HANDLE,
+        };
+        // SAFETY: plain Win32 calls with no pointers. If output is already
+        // going somewhere (redirected to a file or pipe) leave it alone;
+        // failure to attach (no parent console) is fine and ignored.
+        unsafe {
+            if GetStdHandle(STD_OUTPUT_HANDLE).is_null() {
+                AttachConsole(ATTACH_PARENT_PROCESS);
+            }
+        }
+    }
+}
+
 fn main() -> ExitCode {
+    #[cfg(windows)]
+    console::attach();
     let cli = Cli::parse();
     let loaded = match &cli.content {
         Some(dir) => Catalog::load_dir(dir),
@@ -105,9 +130,17 @@ fn main() -> ExitCode {
     };
     match cli.command {
         None => {
-            print_modules(&catalog);
-            println!("\nRun `qs-trainer --help` for commands.");
-            ExitCode::SUCCESS
+            // No subcommand: open the desktop window.
+            match qs_gui::run_with(catalog.clone()) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(e) => {
+                    // No display (for example over SSH): show the overview instead.
+                    eprintln!("Could not open the window: {e}\n");
+                    print_modules(&catalog);
+                    println!("\nRun `qs-trainer --help` for commands.");
+                    ExitCode::FAILURE
+                }
+            }
         }
         Some(Command::List {
             module,
