@@ -4,6 +4,8 @@ resolver = "2"
 members = [
     "crates/qs-catalog",
     "crates/qs-app",
+    "crates/qs-fetch",
+    "tools/sync-catalog",
     "crates/qs-progress",
 ]
 
@@ -16,6 +18,7 @@ rust-version = "1.85"
 
 [workspace.dependencies]
 qs-catalog = { path = "crates/qs-catalog" }
+qs-fetch = { path = "crates/qs-fetch" }
 qs-progress = { path = "crates/qs-progress" }
 serde = { version = "1", features = ["derive"] }
 toml = "1"
