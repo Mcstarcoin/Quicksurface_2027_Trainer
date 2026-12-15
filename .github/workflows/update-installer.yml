@@ -1,0 +1,49 @@
+# After a tagged release is published, copy its Windows installer into
+# installer/ on main, so the README's download link always gets the latest.
+name: Update installer on main
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to copy (for example v0.1.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Copy the release's MSI into installer/
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.event.workflow_run.head_branch }}
+        run: |
+          set -euo pipefail
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern 'qs-app-x86_64-pc-windows-msvc.msi' --dir /tmp/rel --clobber
+          mkdir -p installer
+          cp /tmp/rel/qs-app-x86_64-pc-windows-msvc.msi installer/QS-Trainer-Setup.msi
+          (cd installer && sha256sum QS-Trainer-Setup.msi > QS-Trainer-Setup.msi.sha256)
+          echo "${TAG#v}" > installer/VERSION
+          if git diff --quiet -- installer; then
+            echo "installer/ already matches $TAG"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add installer
+          git commit -m "Update installer to $TAG"
+          git push origin HEAD:main
