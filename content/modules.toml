@@ -1,0 +1,101 @@
+# Course modules and learning paths.
+# Generated from the catalog captured on 2026-12-15 by tools/gen-content/gen_content.py.
+
+[[module]]
+id = "quickstart"
+title = "Quickstart"
+order = 1
+description = "Five short lessons that take you from installing QUICKSURFACE to your first finished CAD model, using the examples built into the program."
+
+[[module]]
+id = "basics"
+title = "Basics"
+order = 2
+description = "The core workflow: importing scans, navigating, selecting mesh regions and fitting your first primitives and surfaces."
+
+[[module]]
+id = "alignment"
+title = "Aligning objects in space"
+order = 3
+description = "Put a scan into a sensible coordinate system with interactive, primitive-based and N-point alignment."
+
+[[module]]
+id = "mesh-editing"
+title = "Mesh editing"
+order = 4
+description = "Clean up, repair, decimate and edit scan meshes before you model on them."
+
+[[module]]
+id = "sketch-2d"
+title = "2D sketch"
+order = 5
+description = "Cross sections, constraints and 2D sketch tools that drive extrudes and revolves."
+
+[[module]]
+id = "cad-features"
+title = "CAD features"
+order = 6
+description = "Extrude, revolve, fillet, pattern, mirror and the other features that build a solid CAD model."
+
+[[module]]
+id = "surfacing"
+title = "Surfacing"
+order = 7
+description = "Primitive and analytic surfaces, trimming and stitching surfaces into a closed model."
+
+[[module]]
+id = "freeform"
+title = "Free form modelling"
+order = 8
+description = "Free form surfaces with control cages, snapping and thickening for organic shapes."
+
+[[module]]
+id = "tools-analysis-export"
+title = "Tools, analysis and export"
+order = 9
+description = "Organise and inspect your model, check deviation against the scan and export to other CAD packages."
+
+[[module]]
+id = "ai-troubleshooting"
+title = "QUICKSURFACE AI and troubleshooting"
+order = 10
+description = "Set up QUICKSURFACE AI and fix the most common problems with the solver, brush selection and autosurfacing."
+
+[[module]]
+id = "tips"
+title = "Tips and tricks"
+order = 11
+description = "Short tips and tricks that save time on everyday modelling tasks."
+
+[[module]]
+id = "workshops"
+title = "Workshops"
+order = 12
+description = "Recorded live workshops that work through real parts from start to end."
+
+[[module]]
+id = "academy"
+title = "QUICKSURFACE Academy projects"
+order = 13
+description = "Full scan-to-CAD projects, from 10 minutes to almost two hours, that combine everything from the earlier modules."
+
+[[path]]
+id = "beginner"
+title = "Beginner path"
+description = "Start here: the quickstart, the basics and alignment, then your first two complete projects."
+modules = ["quickstart", "basics", "alignment"]
+lessons = ["beginner-course-1", "intermediate-course-2"]
+
+[[path]]
+id = "full"
+title = "Full course"
+description = "Every module in order, from the quickstart to the Academy projects."
+modules = ["quickstart", "basics", "alignment", "mesh-editing", "sketch-2d", "cad-features", "surfacing", "freeform", "tools-analysis-export", "ai-troubleshooting", "tips", "workshops", "academy"]
+lessons = []
+
+[[path]]
+id = "workshops"
+title = "Workshop track"
+description = "Project-based lessons only: the recorded workshops and the Academy projects."
+modules = ["workshops", "academy"]
+lessons = []
