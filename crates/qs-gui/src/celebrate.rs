@@ -6,13 +6,17 @@ use egui::{Color32, Id, LayerId, Order, Pos2, Rect, RichText, Vec2};
 
 use crate::backend::Reward;
 
-const COLORS: [Color32; 6] = [
-    Color32::from_rgb(0xF2, 0x55, 0x55),
-    Color32::from_rgb(0xFF, 0xB0, 0x20),
-    Color32::from_rgb(0x3D, 0xC1, 0x6B),
-    Color32::from_rgb(0x2E, 0x8B, 0xF0),
-    Color32::from_rgb(0xA6, 0x5C, 0xF0),
-    Color32::from_rgb(0xFF, 0x6F, 0xC8),
+use crate::theme::{self, manim};
+
+/// Confetti in the Manim palette.
+const COLORS: [Color32; 7] = [
+    manim::BLUE_C,
+    manim::TEAL_C,
+    manim::GREEN_C,
+    manim::YELLOW_C,
+    manim::GOLD_C,
+    manim::RED_C,
+    manim::PURPLE_C,
 ];
 
 struct Particle {
@@ -42,6 +46,13 @@ pub struct Toast {
     pub age: f32,
 }
 
+/// "+10 XP" text that drifts up from where you clicked.
+pub struct Floater {
+    pub pos: Pos2,
+    pub text: String,
+    pub age: f32,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub struct Card {
     pub icon: String,
@@ -53,6 +64,7 @@ pub struct Celebrations {
     particles: Vec<Particle>,
     rng: Lcg,
     pub toasts: Vec<Toast>,
+    pub floaters: Vec<Floater>,
     pub cards: VecDeque<Card>,
     pub enabled: bool,
     /// Burst requested; placed at the top of the screen on the next frame.
@@ -65,6 +77,7 @@ impl Default for Celebrations {
             particles: Vec::new(),
             rng: Lcg(0x5EED),
             toasts: Vec::new(),
+            floaters: Vec::new(),
             cards: VecDeque::new(),
             enabled: true,
             pending_burst: 0,
@@ -74,7 +87,28 @@ impl Default for Celebrations {
 
 impl Celebrations {
     pub fn is_active(&self) -> bool {
-        !self.particles.is_empty() || !self.toasts.is_empty() || self.pending_burst > 0
+        !self.particles.is_empty()
+            || !self.toasts.is_empty()
+            || !self.floaters.is_empty()
+            || self.pending_burst > 0
+    }
+
+    pub fn toast(&mut self, text: impl Into<String>) {
+        self.toasts.push(Toast {
+            text: text.into(),
+            age: 0.0,
+        });
+    }
+
+    /// Float a short text up from a point on screen.
+    pub fn float(&mut self, pos: Pos2, text: impl Into<String>) {
+        if self.enabled {
+            self.floaters.push(Floater {
+                pos,
+                text: text.into(),
+                age: 0.0,
+            });
+        }
     }
 
     pub fn burst(&mut self, count: usize) {
@@ -88,12 +122,29 @@ impl Celebrations {
         let mut xp = 0;
         for r in rewards {
             match r {
+                Reward::Xp { amount, reason } if reason == crate::progress::REASON_PERFECT => {
+                    self.toast(format!("💎 Flawless lesson! +{amount} XP"));
+                    self.burst(60);
+                }
+                Reward::Xp { amount, reason } if reason == crate::progress::REASON_DAILY_GOAL => {
+                    self.toast(format!("🎯 Daily goal reached! +{amount} XP"));
+                    self.burst(80);
+                }
                 Reward::Xp { amount, .. } => xp += amount,
                 Reward::LevelUp { level, title } => {
+                    let mut subtitle = format!("You are now a {title}.");
+                    for a in theme::Accent::ALL {
+                        if a.unlock_level() == *level {
+                            subtitle.push_str(&format!(
+                                " New accent colour unlocked: {} (Settings → Look).",
+                                a.name()
+                            ));
+                        }
+                    }
                     self.cards.push_back(Card {
                         icon: "⬆".into(),
                         title: format!("Level {level}!"),
-                        subtitle: format!("You are now a {title}."),
+                        subtitle,
                     });
                     self.burst(160);
                 }
@@ -161,6 +212,10 @@ impl Celebrations {
             t.age += dt;
         }
         self.toasts.retain(|t| t.age < 2.5);
+        for f in &mut self.floaters {
+            f.age += dt;
+        }
+        self.floaters.retain(|f| f.age < 1.2);
     }
 
     /// Paint confetti and toasts over everything, and show the front card.
@@ -183,25 +238,46 @@ impl Celebrations {
             ));
         }
 
+        for f in &self.floaters {
+            let k = f.age / 1.2;
+            let alpha = ((1.0 - k).min(0.6) / 0.6 * 255.0) as u8;
+            let pos = f.pos + Vec2::new(14.0, -20.0 - 50.0 * (1.0 - (1.0 - k).powi(2)));
+            let c = theme::gold();
+            painter.text(
+                pos,
+                egui::Align2::LEFT_BOTTOM,
+                &f.text,
+                theme::serif_font(ctx, 20.0),
+                Color32::from_rgba_unmultiplied(c.r(), c.g(), c.b(), alpha),
+            );
+        }
+
         for (i, t) in self.toasts.iter().enumerate() {
             let alpha = ((2.5 - t.age).min(0.5) / 0.5 * 255.0) as u8;
             let pos =
                 screen.right_bottom() + Vec2::new(-24.0, -24.0 - i as f32 * 36.0 - t.age * 12.0);
+            let fg = theme::accent();
             let galley = painter.layout_no_wrap(
                 t.text.clone(),
-                egui::FontId::proportional(18.0),
-                Color32::from_rgba_unmultiplied(255, 255, 255, alpha),
+                egui::FontId::proportional(17.0),
+                Color32::from_rgba_unmultiplied(fg.r(), fg.g(), fg.b(), alpha),
             );
             let rect = Rect::from_min_size(
-                pos - galley.size() - Vec2::splat(10.0),
-                galley.size() + Vec2::splat(20.0),
+                pos - galley.size() - Vec2::new(16.0, 10.0),
+                galley.size() + Vec2::new(32.0, 20.0),
             );
-            painter.rect_filled(
+            let bg = theme::card_fill();
+            painter.rect(
                 rect,
-                10.0,
-                Color32::from_rgba_unmultiplied(0x2E, 0x8B, 0xF0, alpha),
+                12.0,
+                Color32::from_rgba_unmultiplied(bg.r(), bg.g(), bg.b(), alpha),
+                egui::Stroke::new(
+                    1.5,
+                    Color32::from_rgba_unmultiplied(fg.r(), fg.g(), fg.b(), alpha),
+                ),
+                egui::StrokeKind::Inside,
             );
-            painter.galley(rect.min + Vec2::splat(10.0), galley, Color32::WHITE);
+            painter.galley(rect.min + Vec2::new(16.0, 10.0), galley, fg);
         }
 
         if let Some(card) = self.cards.front().cloned() {
@@ -213,13 +289,10 @@ impl Celebrations {
                         RichText::new(crate::widgets::icon_or_medal(ui, &card.icon)).size(56.0),
                     );
                     ui.add_space(4.0);
-                    ui.heading(RichText::new(&card.title).strong());
-                    ui.label(&card.subtitle);
-                    ui.add_space(12.0);
-                    let b = ui.add(
-                        egui::Button::new(RichText::new("Nice!").size(16.0))
-                            .min_size(Vec2::new(120.0, 32.0)),
-                    );
+                    ui.label(theme::title(ui, card.title.clone(), 26.0));
+                    ui.label(theme::aside(ui, card.subtitle.clone(), 16.0));
+                    ui.add_space(14.0);
+                    let b = ui.add(crate::widgets::primary_button("Nice!", theme::accent()));
                     if b.clicked()
                         || ui.input(|i| {
                             i.key_pressed(egui::Key::Enter) || i.key_pressed(egui::Key::Escape)

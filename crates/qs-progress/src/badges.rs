@@ -50,6 +50,12 @@ pub enum BadgeRule {
     DaysStudied {
         count: u32,
     },
+    PerfectLessons {
+        count: u32,
+    },
+    DailyGoals {
+        count: u32,
+    },
     /// Hours in local time; `to_hour` is excluded and the window may wrap past midnight.
     LessonCompletedBetween {
         from_hour: u32,
@@ -131,6 +137,8 @@ impl BadgeRule {
             }
             BadgeRule::VideosOpened { count } => d.videos_opened() >= u64::from(*count),
             BadgeRule::DaysStudied { count } => d.study_days().count() >= *count as usize,
+            BadgeRule::PerfectLessons { count } => d.perfect_lessons() >= *count as usize,
+            BadgeRule::DailyGoals { count } => d.daily_goals_met() >= *count as usize,
             BadgeRule::LessonCompletedBetween { from_hour, to_hour } => match cx.event {
                 Some((Event::LessonCompleted { .. }, at)) => {
                     hour_in(at.hour(), *from_hour, *to_hour)

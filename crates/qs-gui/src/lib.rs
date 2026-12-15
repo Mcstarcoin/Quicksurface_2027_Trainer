@@ -11,7 +11,9 @@ pub mod celebrate;
 pub mod fetch;
 pub mod progress;
 pub mod screens;
+pub mod sound;
 pub mod stub;
+pub mod theme;
 pub mod update;
 pub mod widgets;
 
@@ -52,10 +54,11 @@ pub fn run_with(cat: qs_catalog::Catalog) -> eframe::Result {
         "qs-trainer",
         options,
         Box::new(move |cc| {
-            let settings: Settings = cc
+            let mut settings: Settings = cc
                 .storage
                 .and_then(|s| eframe::get_value(s, app::SETTINGS_KEY))
                 .unwrap_or_default();
+            settings.migrate();
             let data_dir = if settings.data_dir.trim().is_empty() {
                 default_data_dir()
             } else {
@@ -75,6 +78,9 @@ pub fn run_with(cat: qs_catalog::Catalog) -> eframe::Result {
                     )
                 };
             let mut app = TrainerApp::new(course, downloads, Box::new(engine), settings, data_dir);
+            if std::env::var_os("QS_NO_SOUND").is_none() {
+                app.sound.start();
+            }
             if app.settings.check_updates && std::env::var_os("QS_NO_UPDATE_CHECK").is_none() {
                 app.updates.start();
             }

@@ -1,7 +1,7 @@
 //! The saved progress (`progress.json`).
 
 use crate::course::CourseInfo;
-use crate::event::{XP_LESSON, XP_MODULE, XP_QUIZ, XP_STEP};
+use crate::event::{XP_DAILY_GOAL, XP_LESSON, XP_MODULE, XP_PERFECT, XP_QUIZ, XP_STEP};
 use crate::streak::Streak;
 use chrono::{DateTime, FixedOffset, NaiveDate};
 use serde::{Deserialize, Serialize};
@@ -55,6 +55,9 @@ pub struct LessonProgress {
     pub quiz: BTreeMap<u32, QuizRecord>,
     #[serde(default)]
     pub video_opens: u32,
+    /// Finished flawlessly (bonus XP given once).
+    #[serde(default)]
+    pub perfect: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -74,6 +77,9 @@ pub struct DayStats {
     /// Counted towards the streak.
     #[serde(default)]
     pub studied: bool,
+    /// The daily XP goal was reached (bonus XP given once per day).
+    #[serde(default)]
+    pub goal_met: bool,
 }
 
 impl ProgressData {
@@ -140,6 +146,14 @@ impl ProgressData {
             .sum()
     }
 
+    pub fn perfect_lessons(&self) -> usize {
+        self.lessons.values().filter(|l| l.perfect).count()
+    }
+
+    pub fn daily_goals_met(&self) -> usize {
+        self.days.values().filter(|d| d.goal_met).count()
+    }
+
     pub fn seconds_studied(&self) -> u64 {
         self.days.values().map(|d| d.seconds).sum()
     }
@@ -159,6 +173,8 @@ impl ProgressData {
             + self.completed_lessons(course).len() as u64 * XP_LESSON
             + self.quiz_correct() as u64 * XP_QUIZ
             + self.modules_completed.len() as u64 * XP_MODULE
+            + self.perfect_lessons() as u64 * XP_PERFECT
+            + self.daily_goals_met() as u64 * XP_DAILY_GOAL
     }
 
     /// Fold another progress file into this one. Nothing already done is lost:
@@ -177,6 +193,7 @@ impl ProgressData {
                 m.correct |= rec.correct;
             }
             mine.video_opens = mine.video_opens.max(theirs.video_opens);
+            mine.perfect |= theirs.perfect;
         }
         merge_dates(&mut self.modules_completed, &other.modules_completed);
         merge_dates(&mut self.badges, &other.badges);
@@ -186,6 +203,7 @@ impl ProgressData {
             mine.seconds = mine.seconds.max(theirs.seconds);
             mine.events = mine.events.max(theirs.events);
             mine.studied |= theirs.studied;
+            mine.goal_met |= theirs.goal_met;
         }
         let best = self.streak.best.max(other.streak.best);
         self.streak = Streak::replay(self.study_days().collect::<Vec<_>>());

@@ -1,34 +1,146 @@
 use egui::{RichText, Ui};
 
 use crate::actions::{detect_quicksurface, OsAction};
-use crate::app::{ThemeChoice, TrainerApp, SHORTCUTS};
+use crate::app::{LessonView, ThemeChoice, TrainerApp, MAX_ZOOM, MIN_ZOOM, SHORTCUTS};
+use crate::sound::Sfx;
+use crate::theme::Accent;
 use crate::update::{self, UpdateStatus};
 use crate::widgets;
 
 pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
     ui.add_space(8.0);
-    ui.heading(RichText::new("Settings").size(24.0).strong());
+    ui.label(crate::theme::title(ui, "Settings", 34.0));
     ui.add_space(8.0);
 
     widgets::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(RichText::new("Look").strong());
+        ui.label(crate::theme::title(ui, "Look", 20.0));
         ui.horizontal(|ui| {
             ui.label("Theme");
-            ui.selectable_value(&mut app.settings.theme, ThemeChoice::System, "System");
-            ui.selectable_value(&mut app.settings.theme, ThemeChoice::Light, "Light");
-            ui.selectable_value(&mut app.settings.theme, ThemeChoice::Dark, "Dark");
+            ui.selectable_value(
+                &mut app.settings.theme,
+                ThemeChoice::Dark,
+                "Chalkboard (dark)",
+            );
+            ui.selectable_value(&mut app.settings.theme, ThemeChoice::Light, "Paper (light)");
+            ui.selectable_value(
+                &mut app.settings.theme,
+                ThemeChoice::System,
+                "Follow Windows",
+            );
         });
+        ui.horizontal_wrapped(|ui| {
+            ui.label("Accent");
+            for a in Accent::ALL {
+                let unlocked = app.accent_unlocked(a);
+                let col = a.color(crate::theme::is_dark());
+                let selected = app.settings.accent == a;
+                let text = if unlocked {
+                    RichText::new(a.name()).color(col).strong()
+                } else {
+                    RichText::new(format!("🔒 {} · Lv {}", a.name(), a.unlock_level()))
+                        .color(widgets::muted())
+                };
+                let resp = ui.add_enabled(unlocked, egui::Button::selectable(selected, text));
+                let resp = if unlocked {
+                    resp
+                } else {
+                    resp.on_disabled_hover_text(format!(
+                        "Reach level {} to unlock",
+                        a.unlock_level()
+                    ))
+                };
+                if resp.clicked() {
+                    app.settings.accent = a;
+                }
+            }
+        });
+        ui.add_space(4.0);
+        ui.horizontal(|ui| {
+            ui.label("Text and UI size");
+            let mut pct = (app.settings.ui_scale * 100.0).round();
+            let min = MIN_ZOOM * 100.0;
+            let max = MAX_ZOOM * 100.0;
+            if ui
+                .add(
+                    egui::Slider::new(&mut pct, min..=max)
+                        .step_by(5.0)
+                        .suffix("%"),
+                )
+                .changed()
+            {
+                app.settings.ui_scale = pct / 100.0;
+            }
+            for p in [100, 125, 150, 175, 200] {
+                let sel = (app.settings.ui_scale * 100.0).round() as i32 == p;
+                if ui.selectable_label(sel, format!("{p}%")).clicked() {
+                    app.settings.ui_scale = p as f32 / 100.0;
+                }
+            }
+        });
+        ui.label(
+            RichText::new(
+                "On top of Windows' own display scaling. Shortcuts: Ctrl + / Ctrl − / Ctrl+0, \
+                 or hold Ctrl and turn the mouse wheel.",
+            )
+            .small()
+            .color(widgets::muted()),
+        );
+        ui.add_space(4.0);
         ui.checkbox(
             &mut app.settings.celebrations,
-            "Confetti and celebration effects",
+            "Confetti, floating XP and celebration effects",
         );
+        ui.horizontal(|ui| {
+            ui.label("Lessons open in");
+            ui.selectable_value(
+                &mut app.settings.lesson_view,
+                LessonView::Guided,
+                "▶ Guided (one step at a time)",
+            );
+            ui.selectable_value(
+                &mut app.settings.lesson_view,
+                LessonView::Checklist,
+                "☰ Checklist",
+            );
+        });
     });
 
     ui.add_space(8.0);
     widgets::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(RichText::new("QUICKSURFACE").strong());
+        ui.label(crate::theme::title(ui, "Sound", 20.0));
+        ui.checkbox(&mut app.settings.sound, "Sound effects");
+        ui.add_enabled_ui(app.settings.sound, |ui| {
+            ui.horizontal(|ui| {
+                ui.label("Volume");
+                let mut v = (app.settings.volume * 100.0).round();
+                if ui
+                    .add(egui::Slider::new(&mut v, 0.0..=100.0).suffix("%"))
+                    .changed()
+                {
+                    app.settings.volume = v / 100.0;
+                }
+                if ui.button("▶ Try it").clicked() {
+                    app.sound.enabled = true;
+                    app.sound.volume = app.settings.volume;
+                    app.sound.play(Sfx::LessonDone);
+                }
+            });
+        });
+        if !app.sound.is_live() {
+            ui.label(
+                RichText::new("No sound device was found, so sounds are off on this computer.")
+                    .small()
+                    .color(widgets::muted()),
+            );
+        }
+    });
+
+    ui.add_space(8.0);
+    widgets::card(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.label(crate::theme::title(ui, "QUICKSURFACE", 20.0));
         ui.horizontal(|ui| {
             ui.label("Program");
             ui.add(
@@ -59,7 +171,7 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
     ui.add_space(8.0);
     widgets::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(RichText::new("Sample files").strong());
+        ui.label(crate::theme::title(ui, "Sample files", 20.0));
         ui.checkbox(
             &mut app.settings.auto_download,
             "Download a lesson's sample files when I open it",
@@ -88,7 +200,11 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
     ui.add_space(8.0);
     widgets::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(RichText::new("Move progress to another computer").strong());
+        ui.label(crate::theme::title(
+            ui,
+            "Move progress to another computer",
+            20.0,
+        ));
         ui.horizontal(|ui| {
             if ui
                 .button("Export")
@@ -133,7 +249,7 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
     ui.add_space(8.0);
     widgets::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(RichText::new("Version and updates").strong());
+        ui.label(crate::theme::title(ui, "Version and updates", 20.0));
         ui.horizontal(|ui| {
             ui.label(format!("You have version {}.", update::CURRENT));
             let checking = app.updates.status == UpdateStatus::Checking;
@@ -150,10 +266,10 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
                     ui.label("Checking…");
                 }
                 UpdateStatus::UpToDate => {
-                    ui.colored_label(widgets::GOOD, "✔ This is the latest version.");
+                    ui.colored_label(widgets::good(), "✔ This is the latest version.");
                 }
                 UpdateStatus::Available { version, url } => {
-                    ui.colored_label(widgets::GOOD, format!("Version {version} is out."));
+                    ui.colored_label(widgets::good(), format!("Version {version} is out."));
                     if ui.button("⬇ Get the installer").clicked() {
                         app.os(OsAction::OpenUrl(url));
                     }
@@ -184,7 +300,7 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
     ui.add_space(8.0);
     widgets::card(ui, |ui| {
         ui.set_width(ui.available_width());
-        ui.label(RichText::new("Keyboard").strong());
+        ui.label(crate::theme::title(ui, "Keyboard", 20.0));
         egui::Grid::new("shortcuts").num_columns(2).show(ui, |ui| {
             for (k, what) in SHORTCUTS {
                 ui.label(RichText::new(*k).monospace());

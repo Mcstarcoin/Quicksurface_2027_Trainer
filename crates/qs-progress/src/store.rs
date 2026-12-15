@@ -4,7 +4,8 @@ use crate::badges::{self, BadgeDef, Ctx};
 use crate::course::CourseInfo;
 use crate::data::{LessonProgress, ProgressData};
 use crate::event::{
-    Event, Reward, XpReason, STUDY_DAY_SECONDS, XP_LESSON, XP_MODULE, XP_QUIZ, XP_STEP,
+    Event, Reward, XpReason, DAILY_GOAL_XP, STUDY_DAY_SECONDS, XP_DAILY_GOAL, XP_LESSON, XP_MODULE,
+    XP_PERFECT, XP_QUIZ, XP_STEP,
 };
 use crate::levels::{level_for_xp, title_for_level};
 use crate::streak::StreakOutcome;
@@ -196,10 +197,32 @@ impl ProgressStore {
                     .or_default()
                     .video_opens += 1;
             }
+            Event::PerfectLesson { lesson } => {
+                if let Some(lp) = self.data.lessons.get_mut(lesson) {
+                    if lp.completed_at.is_some() && !lp.perfect {
+                        lp.perfect = true;
+                        gained += XP_PERFECT;
+                        rewards.push(Reward::XpGained {
+                            amount: XP_PERFECT,
+                            reason: XpReason::Perfect {
+                                lesson: lesson.clone(),
+                            },
+                        });
+                    }
+                }
+            }
         }
 
         let ds = self.data.days.entry(day).or_default();
         ds.xp += gained;
+        if !ds.goal_met && ds.xp >= DAILY_GOAL_XP {
+            ds.goal_met = true;
+            ds.xp += XP_DAILY_GOAL;
+            rewards.push(Reward::XpGained {
+                amount: XP_DAILY_GOAL,
+                reason: XpReason::DailyGoal { day },
+            });
+        }
         if !matches!(event, Event::SessionTick { .. }) {
             ds.events += 1;
         }
