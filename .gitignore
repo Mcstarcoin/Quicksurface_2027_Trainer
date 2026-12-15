@@ -5,3 +5,6 @@ __pycache__/
 *.swp
 .idea/
 .vscode/
+
+# Local reports
+sync-report.md
