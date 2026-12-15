@@ -22,14 +22,19 @@ That's it. No other software is needed apart from QUICKSURFACE itself. More deta
 
 | | |
 | --- | --- |
-| ![Home](crates/qs-gui/screenshots/home.png) | **Home** shows your level, XP, streak and the next lesson. Press **Continue** to pick up where you left off. |
+| ![Home](crates/qs-gui/screenshots/home.png) | **Home** shows your level, today's XP goal, your streak and the next lesson, plus the rewards coming up. Press **Continue** to pick up where you left off. |
 | ![Course map](crates/qs-gui/screenshots/map.png) | **Course** lists the 13 modules. Choose a learning path (Beginner, Full course or Workshops) and open a module. |
-| ![Lesson steps](crates/qs-gui/screenshots/lesson-steps.png) | A **lesson** has the video, the sample files and numbered steps. Tick each step as you do it in QUICKSURFACE, then take the short quiz. |
+| ![Lesson steps](crates/qs-gui/screenshots/lesson-steps.png) | A **lesson** has the video, the sample files and its steps. The **Guided** view shows one step at a time: do it in QUICKSURFACE, press **Done, next step** (or Enter), then pass the quiz checkpoint and cross the finish line. Prefer a list? Switch to **Checklist**. |
 | ![Sample files](crates/qs-gui/screenshots/lesson-sample-file.png) | **Sample files** download from the official site when you open the lesson. **Open in QUICKSURFACE** starts the program with the file loaded (set the program path once in Settings). |
-| ![Stats](crates/qs-gui/screenshots/stats.png) | **Stats** and **Badges** track time spent, lessons per module and your streak. |
-| ![Settings](crates/qs-gui/screenshots/settings.png) | **Settings** holds the theme, the QUICKSURFACE path, the data folder, progress export and the update check. |
+| ![Celebration](crates/qs-gui/screenshots/celebration.png) | **Rewards**: XP for every step, combos for ticking steps back to back, a +30 XP bonus for reaching 100 XP in a day, a +25 XP bonus and ★★★ for a flawless lesson, badges, and new accent colours as you level up. Each has its own little sound. |
+| ![Stats](crates/qs-gui/screenshots/stats.png) | **Stats** and **Badges** track time spent, lessons per module, your streak and the reward track. |
+| ![Settings](crates/qs-gui/screenshots/settings.png) | **Settings** holds the look (dark chalkboard or light paper theme, accent colour, text size), sound and volume, the QUICKSURFACE path, the data folder, progress export and the update check. |
 
-Keyboard: Ctrl+1 to Ctrl+5 switch screens, Ctrl+F searches, Ctrl+Right and Ctrl+Left move between lessons, Ctrl+Enter marks a lesson complete.
+**Text size on high-DPI monitors:** the trainer follows Windows' display scaling, and you can make everything bigger or smaller on top of that with **A−** / **A+** in the top bar, Ctrl + / Ctrl − / Ctrl+0, or Ctrl + mouse wheel. The size is remembered.
+
+Keyboard: Ctrl+1 to Ctrl+5 switch screens, Ctrl+F searches, Ctrl+Right and Ctrl+Left move between lessons, Enter moves on in a guided lesson, Ctrl+Enter marks a lesson complete.
+
+The look follows the colour palette of the Manim animation library used for the 3Blue1Brown videos. Headings use CMU Serif (Computer Modern), under the SIL Open Font License: see [crates/qs-gui/assets/fonts/OFL-CMU.txt](crates/qs-gui/assets/fonts/OFL-CMU.txt). Sound effects are generated in code; there are no audio files.
 
 ## Command line
 

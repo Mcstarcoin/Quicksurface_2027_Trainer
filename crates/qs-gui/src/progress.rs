@@ -7,6 +7,10 @@ use crate::backend::{
     BadgeInfo, BadgeState, Event, LessonProgress, ProgressEngine, Reward, Summary,
 };
 
+/// Reward reasons the window gives a special toast and sound.
+pub const REASON_PERFECT: &str = "Flawless lesson";
+pub const REASON_DAILY_GOAL: &str = "Daily goal reached";
+
 pub struct StoreEngine {
     store: ProgressStore,
 }
@@ -57,6 +61,7 @@ fn to_store_event(e: Event) -> qs_progress::Event {
         },
         Event::SessionTick { seconds } => E::SessionTick { seconds },
         Event::VideoOpened { lesson } => E::VideoOpened { lesson },
+        Event::PerfectLesson { lesson } => E::PerfectLesson { lesson },
     }
 }
 
@@ -73,6 +78,8 @@ pub fn to_rewards(rewards: Vec<qs_progress::Reward>) -> Vec<Reward> {
                     XpReason::Lesson { .. } => "Lesson complete",
                     XpReason::Quiz { .. } => "Correct answer",
                     XpReason::Module { .. } => "Module finished",
+                    XpReason::Perfect { .. } => REASON_PERFECT,
+                    XpReason::DailyGoal { .. } => REASON_DAILY_GOAL,
                 }
                 .into(),
             }),
@@ -160,6 +167,12 @@ impl ProgressEngine for StoreEngine {
                     .iter()
                     .map(|(q, r)| (*q as usize, r.correct))
                     .collect(),
+                quiz_attempts: l
+                    .quiz
+                    .iter()
+                    .map(|(q, r)| (*q as usize, r.attempts))
+                    .collect(),
+                perfect: l.perfect,
             })
             .unwrap_or_default()
     }

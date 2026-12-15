@@ -28,6 +28,11 @@ directories = "6"
 open = "5"
 ureq = { version = "3", features = ["platform-verifier"] }
 
+# Sound effects. Windows and macOS need no system libraries; on Linux cpal
+# needs the ALSA headers, so sound is off there (the first release is Windows).
+[target.'cfg(any(windows, target_os = "macos"))'.dependencies]
+cpal = "0.18"
+
 [dev-dependencies]
 tempfile = "3"
 

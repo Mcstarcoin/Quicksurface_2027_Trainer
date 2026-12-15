@@ -1,5 +1,5 @@
 use chrono::{DateTime, FixedOffset, NaiveDate, TimeZone};
-use qs_progress::event::{XP_LESSON, XP_MODULE, XP_QUIZ, XP_STEP};
+use qs_progress::event::{XP_DAILY_GOAL, XP_LESSON, XP_MODULE, XP_PERFECT, XP_QUIZ, XP_STEP};
 use qs_progress::*;
 
 fn course() -> CourseInfo {
@@ -120,7 +120,8 @@ fn lesson_and_module_completion() {
     );
 
     let r = s.apply(&done("qs-2"), noon(14));
-    assert_eq!(xp(&r), XP_LESSON + XP_MODULE);
+    // The module bonus also crosses the daily goal.
+    assert_eq!(xp(&r), XP_LESSON + XP_MODULE + XP_DAILY_GOAL);
     assert!(r
         .iter()
         .any(|x| matches!(x, Reward::ModuleCompleted { module, .. } if module == "quickstart")));
@@ -128,7 +129,7 @@ fn lesson_and_module_completion() {
 
     let r = s.apply(&done("align-1"), noon(14));
     assert!(has_badge(&r, "alignment-ace"));
-    assert_eq!(s.total_xp(), 3 * XP_LESSON + 2 * XP_MODULE);
+    assert_eq!(s.total_xp(), 3 * XP_LESSON + 2 * XP_MODULE + XP_DAILY_GOAL);
 }
 
 #[test]
@@ -137,7 +138,7 @@ fn shared_video_counts_once_and_completes_both_modules() {
     s.apply(&done("ff-2"), noon(14));
     let r = s.apply(&done("shell-b"), noon(14));
     // shell-b finishes Tips; its twin shell-a finishes Free form modelling.
-    assert_eq!(xp(&r), XP_LESSON + 2 * XP_MODULE);
+    assert_eq!(xp(&r), XP_LESSON + 2 * XP_MODULE + XP_DAILY_GOAL);
     assert!(s.data().is_completed("shell-a"));
     assert!(has_badge(&r, "freeform-wizard"));
     assert_eq!(xp(&s.apply(&done("shell-a"), noon(14))), 0);
@@ -458,4 +459,38 @@ fn real_catalog_course() {
         badges::validate(&badges::builtin(), &course),
         Vec::<String>::new()
     );
+}
+
+#[test]
+fn daily_goal_bonus_once_per_day() {
+    let mut s = ProgressStore::in_memory(course());
+    assert_eq!(xp(&s.apply(&done("qs-1"), noon(14))), XP_LESSON);
+    let step = |n| Event::StepChecked {
+        lesson: "qs-2".into(),
+        step: n,
+    };
+    for n in 0..4 {
+        assert_eq!(xp(&s.apply(&step(n), noon(14))), XP_STEP);
+    }
+    // 50 + 5 × 10 = 100 XP reaches the goal.
+    let r = s.apply(&step(4), noon(14));
+    assert_eq!(xp(&r), XP_STEP + XP_DAILY_GOAL);
+    assert!(has_badge(&r, "goal-getter"));
+    assert_eq!(xp(&s.apply(&step(5), noon(14))), XP_STEP, "one bonus a day");
+    assert_eq!(s.data().daily_goals_met(), 1);
+}
+
+#[test]
+fn perfect_lesson_bonus_needs_completion_and_is_given_once() {
+    let mut s = ProgressStore::in_memory(course());
+    let perfect = Event::PerfectLesson {
+        lesson: "qs-1".into(),
+    };
+    assert_eq!(xp(&s.apply(&perfect, noon(14))), 0, "not finished yet");
+    s.apply(&done("qs-1"), noon(14));
+    let r = s.apply(&perfect, noon(14));
+    assert_eq!(xp(&r), XP_PERFECT);
+    assert!(has_badge(&r, "flawless"));
+    assert_eq!(xp(&s.apply(&perfect, noon(14))), 0);
+    assert_eq!(s.total_xp(), XP_LESSON + XP_PERFECT);
 }

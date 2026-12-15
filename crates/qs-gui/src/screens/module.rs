@@ -22,7 +22,7 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui, id: &str) {
         widgets::progress_ring(ui, frac, 72.0, &format!("{:.0}%", frac * 100.0));
         ui.vertical(|ui| {
             ui.label(RichText::new(format!("Module {}", m.number)).weak());
-            ui.heading(RichText::new(&m.title).size(24.0).strong());
+            ui.label(crate::theme::title(ui, m.title.clone(), 32.0));
             ui.label(format!(
                 "{done} of {total} lessons done · {}",
                 widgets::minutes_label(app.course.module_minutes(id))
@@ -82,15 +82,16 @@ pub fn lesson_row(app: &mut TrainerApp, ui: &mut Ui, slug: &str, show_module: bo
         .unwrap_or_default();
     let resp = egui::Frame::new()
         .inner_margin(egui::Margin::symmetric(8, 6))
-        .corner_radius(6.0)
-        .fill(ui.visuals().faint_bg_color)
+        .corner_radius(10.0)
+        .fill(crate::theme::card_fill())
+        .stroke(egui::Stroke::new(1.0, crate::theme::card_edge()))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
             ui.horizontal(|ui| {
                 let (icon, col) = if p.completed {
-                    ("✔", widgets::GOOD)
+                    ("✔", widgets::good())
                 } else if !p.steps_checked.is_empty() {
-                    ("◑", widgets::ACCENT)
+                    ("◑", widgets::accent())
                 } else {
                     ("○", ui.visuals().weak_text_color())
                 };
@@ -108,10 +109,13 @@ pub fn lesson_row(app: &mut TrainerApp, ui: &mut Ui, slug: &str, show_module: bo
                         );
                         ui.label(RichText::new(l.difficulty.label()).small().weak());
                         widgets::status_chip(ui, l.status);
+                        if p.completed {
+                            widgets::stars(ui, p.stars(l.steps.len()), 13.0);
+                        }
                         if let Some(s) = &dl {
                             widgets::download_chip(ui, s);
                         } else if !l.builtin_example.is_empty() {
-                            widgets::chip(ui, "built-in example", widgets::ACCENT);
+                            widgets::chip(ui, "built-in example", widgets::accent());
                         }
                     });
                 });

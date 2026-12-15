@@ -11,6 +11,8 @@
 #   minutes_studied   { minutes }    spend this many minutes in the app
 #   videos_opened     { count }      open this many lesson videos
 #   days_studied      { count }      study on this many different days
+#   perfect_lessons   { count }      finish this many lessons flawlessly
+#   daily_goals       { count }      reach the daily XP goal on this many days
 #   lesson_completed_between { from_hour, to_hour }
 #                                    finish a lesson between these local hours
 #                                    (to_hour is excluded; wraps past midnight)
@@ -189,3 +191,31 @@ name = "Legend"
 description = "Reach level 12, Reverse Engineering Legend."
 icon = "👑"
 rule = { kind = "level", level = 12 }
+
+[[badge]]
+id = "flawless"
+name = "Flawless"
+description = "Finish a lesson with every step ticked and every quiz answer right first time."
+icon = "💎"
+rule = { kind = "perfect_lessons", count = 1 }
+
+[[badge]]
+id = "perfectionist"
+name = "Perfectionist"
+description = "Finish 10 lessons flawlessly."
+icon = "🌟"
+rule = { kind = "perfect_lessons", count = 10 }
+
+[[badge]]
+id = "goal-getter"
+name = "Goal Getter"
+description = "Reach your daily XP goal."
+icon = "📅"
+rule = { kind = "daily_goals", count = 1 }
+
+[[badge]]
+id = "goal-crusher"
+name = "Goal Crusher"
+description = "Reach your daily XP goal on 7 different days."
+icon = "🏆"
+rule = { kind = "daily_goals", count = 7 }

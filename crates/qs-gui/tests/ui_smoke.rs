@@ -82,8 +82,15 @@ fn every_screen_draws() {
     a.go(Screen::Map);
     a.ui.search = "align".into();
     draw(&ctx, &mut a, input());
-    a.settings.theme = qs_gui::app::ThemeChoice::Dark;
+    a.settings.theme = qs_gui::app::ThemeChoice::Light;
     draw(&ctx, &mut a, input());
+    // The checklist view of a lesson, in a bigger text size.
+    a.settings.lesson_view = qs_gui::app::LessonView::Checklist;
+    a.settings.ui_scale = 1.75;
+    a.go(Screen::Lesson("get-started-lesson-2".into()));
+    for _ in 0..3 {
+        draw(&ctx, &mut a, input());
+    }
 }
 
 #[test]
@@ -201,4 +208,146 @@ fn rewards_reach_the_celebration_queue() {
         "{titles:?}"
     );
     assert!(titles.iter().any(|t| t.starts_with("Level")), "{titles:?}");
+}
+
+#[test]
+fn guided_lesson_walks_steps_quiz_and_finish_with_enter() {
+    use qs_gui::sound::Sfx;
+    let dir = tempfile::tempdir().unwrap();
+    let mut a = app(dir.path());
+    let ctx = egui::Context::default();
+    let slug = "get-started-lesson-2";
+    let lesson = catalog::load_course().lesson(slug).unwrap().clone();
+    assert!(!lesson.steps.is_empty() && !lesson.quiz.is_empty());
+    a.go(Screen::Lesson(slug.into()));
+    draw(&ctx, &mut a, input());
+
+    // Enter ticks the step on show and moves on, building a combo.
+    for _ in 0..lesson.steps.len() {
+        draw(&ctx, &mut a, key(Key::Enter, Modifiers::NONE));
+    }
+    let p = a.progress.lesson(slug);
+    assert_eq!(p.steps_checked.len(), lesson.steps.len());
+    assert_eq!(a.combo.count as usize, lesson.steps.len());
+    let combos: Vec<u32> = a
+        .sound
+        .history
+        .iter()
+        .filter_map(|s| match s {
+            Sfx::Step { combo } => Some(*combo),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(combos.first(), Some(&1));
+    assert!(combos.windows(2).all(|w| w[1] == w[0] + 1), "{combos:?}");
+
+    // Now on the quiz checkpoint: answer everything right first time.
+    for (qi, q) in lesson.quiz.iter().enumerate() {
+        a.record(Event::QuizAnswered {
+            lesson: slug.into(),
+            question: qi,
+            correct: true,
+        });
+        let _ = q;
+    }
+    assert_eq!(a.sound.history.last(), Some(&Sfx::Correct));
+    // Enter first closes any level-up or badge cards, then moves on.
+    let mut guard = 0;
+    while !a.celebrate.cards.is_empty() && guard < 20 {
+        draw(&ctx, &mut a, key(Key::Enter, Modifiers::NONE));
+        guard += 1;
+    }
+    draw(&ctx, &mut a, key(Key::Enter, Modifiers::NONE)); // to the finish line
+    let xp_before = a.summary().xp;
+    draw(&ctx, &mut a, key(Key::Enter, Modifiers::NONE)); // finish
+    let p = a.progress.lesson(slug);
+    assert!(p.completed);
+    assert!(
+        p.perfect,
+        "every step and answer right first time is flawless"
+    );
+    assert_eq!(p.stars(lesson.steps.len()), 3);
+    assert!(a.summary().xp >= xp_before + 50 + 25);
+    assert!(a
+        .celebrate
+        .toasts
+        .iter()
+        .any(|t| t.text.contains("Flawless")));
+    // Steps + quiz pass the daily goal too.
+    assert!(a
+        .celebrate
+        .toasts
+        .iter()
+        .any(|t| t.text.contains("Daily goal")));
+    for _ in 0..3 {
+        draw(&ctx, &mut a, input());
+    }
+}
+
+#[test]
+fn wrong_quiz_answer_can_be_retried_but_is_not_flawless() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut a = app(dir.path());
+    let slug = "get-started-lesson-2";
+    let lesson = catalog::load_course().lesson(slug).unwrap().clone();
+    for i in 0..lesson.steps.len() {
+        a.record(Event::StepChecked {
+            lesson: slug.into(),
+            step: i,
+        });
+    }
+    for qi in 0..lesson.quiz.len() {
+        a.record(Event::QuizAnswered {
+            lesson: slug.into(),
+            question: qi,
+            correct: qi != 0,
+        });
+    }
+    a.record(Event::QuizAnswered {
+        lesson: slug.into(),
+        question: 0,
+        correct: true,
+    });
+    a.complete_lesson(slug);
+    let p = a.progress.lesson(slug);
+    assert!(p.completed && !p.perfect);
+    assert_eq!(p.stars(lesson.steps.len()), 2);
+}
+
+#[test]
+fn text_size_follows_settings_keys_and_is_clamped() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut a = app(dir.path());
+    let ctx = egui::Context::default();
+    a.settings.ui_scale = 1.5;
+    draw(&ctx, &mut a, input());
+    draw(&ctx, &mut a, input());
+    assert!((ctx.zoom_factor() - 1.5).abs() < 1e-3);
+
+    // egui's own Ctrl + shortcut is picked up and saved.
+    draw(&ctx, &mut a, key(Key::Plus, Modifiers::COMMAND));
+    draw(&ctx, &mut a, input());
+    assert!(a.settings.ui_scale > 1.5, "{}", a.settings.ui_scale);
+
+    a.zoom_by(100);
+    draw(&ctx, &mut a, input());
+    assert_eq!(a.settings.ui_scale, qs_gui::app::MAX_ZOOM);
+    a.zoom_by(-100);
+    draw(&ctx, &mut a, input());
+    assert_eq!(a.settings.ui_scale, qs_gui::app::MIN_ZOOM);
+}
+
+#[test]
+fn old_settings_move_to_the_new_look_once() {
+    let old: Settings =
+        serde_json::from_str(r#"{"theme":"System","celebrations":true,"ui_scale":0}"#).unwrap();
+    let mut s = old.clone();
+    s.migrate();
+    assert_eq!(s.theme, qs_gui::app::ThemeChoice::Dark);
+    assert_eq!(s.ui_scale, 1.0);
+    assert!(s.sound);
+    // After that the learner's own choice sticks.
+    s.theme = qs_gui::app::ThemeChoice::Light;
+    s.migrate();
+    assert_eq!(s.theme, qs_gui::app::ThemeChoice::Light);
 }

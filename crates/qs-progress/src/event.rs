@@ -6,6 +6,13 @@ pub const XP_STEP: u64 = 10;
 pub const XP_LESSON: u64 = 50;
 pub const XP_QUIZ: u64 = 20;
 pub const XP_MODULE: u64 = 200;
+/// Bonus for finishing a lesson with every step ticked and every quiz
+/// question right on the first try.
+pub const XP_PERFECT: u64 = 25;
+/// Bonus for reaching the daily XP goal.
+pub const XP_DAILY_GOAL: u64 = 30;
+/// XP in one local day that meets the daily goal.
+pub const DAILY_GOAL_XP: u64 = 100;
 
 /// Seconds of app time in one local day after which the day counts as a
 /// study day even without ticking anything.
@@ -38,6 +45,10 @@ pub enum Event {
     VideoOpened {
         lesson: String,
     },
+    /// The window saw a flawless run through a finished lesson.
+    PerfectLesson {
+        lesson: String,
+    },
 }
 
 /// Why XP was given.
@@ -48,6 +59,8 @@ pub enum XpReason {
     Lesson { lesson: String },
     Quiz { lesson: String, question: u32 },
     Module { module: String },
+    Perfect { lesson: String },
+    DailyGoal { day: chrono::NaiveDate },
 }
 
 /// Something worth celebrating in the window.

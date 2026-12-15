@@ -6,7 +6,7 @@ use crate::widgets;
 
 pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
     ui.add_space(8.0);
-    ui.heading(RichText::new("Course map").size(24.0).strong());
+    ui.label(crate::theme::title(ui, "Course map", 34.0));
     ui.label(
         RichText::new(format!(
             "{} lessons in {} modules. Pick a path, or jump into any module.",
@@ -115,7 +115,7 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
                 widgets::progress_ring(ui, frac, 64.0, &format!("{done}/{total}"));
                 ui.vertical(|ui| {
                     ui.label(RichText::new(format!("Module {}", m.number)).small().weak());
-                    ui.label(RichText::new(&m.title).strong().size(15.0));
+                    ui.label(crate::theme::title(ui, m.title.clone(), 17.0));
                     ui.label(
                         RichText::new(format!(
                             "{total} lessons · {}",

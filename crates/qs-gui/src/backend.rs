@@ -237,6 +237,10 @@ pub enum Event {
     VideoOpened {
         lesson: String,
     },
+    /// Every step ticked and every quiz answer right on the first try.
+    PerfectLesson {
+        lesson: String,
+    },
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -277,6 +281,29 @@ pub struct LessonProgress {
     pub completed: bool,
     /// question index -> answered correctly
     pub quiz: BTreeMap<usize, bool>,
+    /// question index -> how many tries it took so far
+    pub quiz_attempts: BTreeMap<usize, u32>,
+    /// Finished flawlessly (bonus given).
+    pub perfect: bool,
+}
+
+impl LessonProgress {
+    /// 0 to 3 stars: finished, every step ticked, flawless.
+    pub fn stars(&self, steps: usize) -> u8 {
+        if !self.completed {
+            return 0;
+        }
+        let all_steps = steps > 0 && self.steps_checked.len() >= steps;
+        1 + u8::from(all_steps || self.perfect) + u8::from(self.perfect)
+    }
+
+    /// Would finishing now count as flawless?
+    pub fn is_flawless(&self, steps: usize, questions: usize) -> bool {
+        steps > 0
+            && (0..steps).all(|i| self.steps_checked.contains(&i))
+            && (0..questions)
+                .all(|q| self.quiz.get(&q) == Some(&true) && self.quiz_attempts.get(&q) == Some(&1))
+    }
 }
 
 #[derive(Clone, Debug, Default)]

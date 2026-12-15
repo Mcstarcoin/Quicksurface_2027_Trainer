@@ -10,17 +10,36 @@ use crate::actions::OsAction;
 use crate::backend::{Course, DownloadState, Downloader, Event, ProgressEngine, Summary};
 use crate::celebrate::Celebrations;
 use crate::screens;
+use crate::sound::{Sfx, Sound};
+use crate::theme::{self, Accent};
 use crate::widgets;
 
 pub const SETTINGS_KEY: &str = "qs-gui-settings";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum ThemeChoice {
-    #[default]
     System,
     Light,
+    /// The dark "chalkboard" look (default).
+    #[default]
     Dark,
 }
+
+/// How a lesson's steps are shown.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
+pub enum LessonView {
+    /// One step at a time, with a track of dots and a finish screen.
+    #[default]
+    Guided,
+    /// Every step as a ticked list.
+    Checklist,
+}
+
+/// Bumped when a new look should replace old saved look settings once.
+pub const LOOK_VERSION: u32 = 2;
+
+pub const MIN_ZOOM: f32 = 0.6;
+pub const MAX_ZOOM: f32 = 3.0;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(default)]
@@ -35,12 +54,37 @@ pub struct Settings {
     pub check_updates: bool,
     pub path: String,
     pub last_lesson: Option<String>,
+    /// Text and UI size on top of the monitor's own scaling (1.0 = 100%).
+    pub ui_scale: f32,
+    pub sound: bool,
+    /// 0..=1
+    pub volume: f32,
+    pub accent: Accent,
+    pub lesson_view: LessonView,
+    /// Missing in files saved before the new look, so it reads as 0 there.
+    #[serde(default)]
+    pub look_version: u32,
+}
+
+impl Settings {
+    /// Move settings saved by an older version to the new look once.
+    pub fn migrate(&mut self) {
+        if self.look_version < LOOK_VERSION {
+            self.theme = ThemeChoice::Dark;
+            self.look_version = LOOK_VERSION;
+        }
+        if !self.ui_scale.is_finite() || self.ui_scale <= 0.0 {
+            self.ui_scale = 1.0;
+        }
+        self.ui_scale = self.ui_scale.clamp(MIN_ZOOM, MAX_ZOOM);
+        self.volume = self.volume.clamp(0.0, 1.0);
+    }
 }
 
 impl Default for Settings {
     fn default() -> Self {
         Self {
-            theme: ThemeChoice::System,
+            theme: ThemeChoice::Dark,
             data_dir: String::new(),
             quicksurface_exe: String::new(),
             auto_download: true,
@@ -48,6 +92,12 @@ impl Default for Settings {
             check_updates: true,
             path: "beginner".into(),
             last_lesson: None,
+            ui_scale: 1.0,
+            sound: true,
+            volume: 0.7,
+            accent: Accent::Blue,
+            lesson_view: LessonView::Guided,
+            look_version: LOOK_VERSION,
         }
     }
 }
@@ -93,6 +143,40 @@ pub struct UiState {
     pub transfer_text: String,
     pub flash: Option<(String, bool)>,
     pub focus_search: bool,
+    /// Guided view: which stage of each lesson is showing.
+    pub stage: HashMap<String, usize>,
+}
+
+/// Steps ticked in quick succession build a combo.
+#[derive(Default)]
+pub struct Combo {
+    pub count: u32,
+    /// App clock (seconds) of the last tick.
+    pub last: f64,
+}
+
+impl Combo {
+    /// Seconds between ticks that keep a combo going.
+    pub const WINDOW: f64 = 45.0;
+
+    pub fn hit(&mut self, now: f64) -> u32 {
+        if self.count > 0 && now - self.last <= Self::WINDOW {
+            self.count += 1;
+        } else {
+            self.count = 1;
+        }
+        self.last = now;
+        self.count
+    }
+
+    /// The combo if it is still alive.
+    pub fn live(&self, now: f64) -> u32 {
+        if now - self.last <= Self::WINDOW {
+            self.count
+        } else {
+            0
+        }
+    }
 }
 
 /// What the window holds.
@@ -112,13 +196,27 @@ pub struct TrainerApp {
     pub data_dir: PathBuf,
     /// Background "newer version?" check. Idle until started.
     pub updates: crate::update::UpdateCheck,
+    pub sound: Sound,
+    pub combo: Combo,
+    /// Seconds since the window opened (egui's clock).
+    pub clock: f64,
+    /// Where the pointer was last seen, for floating "+10 XP" text.
+    pointer: Option<egui::Pos2>,
     session_secs: f32,
-    theme_applied: Option<ThemeChoice>,
+    theme_applied: Option<(ThemeChoice, Accent)>,
+    fonts_installed: bool,
+    applied_zoom: f32,
     summary: Summary,
 }
 
 pub const SHORTCUTS: &[(&str, &str)] = &[
     ("Ctrl+1 … Ctrl+5", "Home, Course, Stats, Badges, Settings"),
+    (
+        "Ctrl + / Ctrl − / Ctrl+0",
+        "Bigger, smaller, normal text size",
+    ),
+    ("Ctrl + mouse wheel", "Zoom text and UI"),
+    ("Enter", "Guided lesson: done, next step"),
     ("Alt+Left or Esc", "Back"),
     ("Ctrl+F", "Search lessons"),
     ("Ctrl+Right / Ctrl+Left", "Next / previous lesson"),
@@ -135,8 +233,11 @@ impl TrainerApp {
         data_dir: PathBuf,
     ) -> Self {
         let summary = progress.summary();
+        let mut settings = settings;
+        settings.migrate();
         let mut celebrate = Celebrations::default();
         celebrate.enabled = settings.celebrations;
+        let sound = Sound::new(settings.sound, settings.volume);
         Self {
             course,
             downloads,
@@ -150,8 +251,14 @@ impl TrainerApp {
             dry_run: false,
             data_dir,
             updates: Default::default(),
+            sound,
+            combo: Combo::default(),
+            clock: 0.0,
+            pointer: None,
             session_secs: 0.0,
             theme_applied: None,
+            fonts_installed: false,
+            applied_zoom: 1.0,
             summary,
         }
     }
@@ -169,6 +276,7 @@ impl TrainerApp {
         if let Screen::Lesson(slug) = &screen {
             self.on_open_lesson(slug.clone());
         }
+        self.sound.play(Sfx::Click);
         let prev = std::mem::replace(&mut self.screen, screen);
         self.history.push(prev);
         if self.history.len() > 50 {
@@ -224,8 +332,56 @@ impl TrainerApp {
     // ----- progress -------------------------------------------------------
 
     pub fn record(&mut self, event: Event) {
+        let mut sfx = match &event {
+            Event::StepChecked { .. } => {
+                let combo = self.combo.hit(self.clock);
+                if combo >= 3 && matches!(combo, 3 | 5 | 8 | 12 | 20) {
+                    self.celebrate.toast(format!("🔥 Combo ×{combo}!"));
+                }
+                Some(Sfx::Step { combo })
+            }
+            Event::StepUnchecked { .. } => Some(Sfx::Uncheck),
+            Event::QuizAnswered { correct: true, .. } => Some(Sfx::Correct),
+            Event::QuizAnswered { correct: false, .. } => Some(Sfx::Wrong),
+            Event::LessonCompleted { .. } => Some(Sfx::LessonDone),
+            Event::PerfectLesson { .. } => Some(Sfx::Bonus),
+            Event::SessionTick { .. } | Event::VideoOpened { .. } => None,
+        };
         let rewards = self.progress.record(event);
+        // The biggest reward decides the sound.
+        for r in &rewards {
+            let s = match r {
+                crate::backend::Reward::LevelUp { .. } => Sfx::LevelUp,
+                crate::backend::Reward::Badge(_) => Sfx::Badge,
+                crate::backend::Reward::Xp { reason, .. }
+                    if reason == crate::progress::REASON_DAILY_GOAL
+                        || reason == crate::progress::REASON_PERFECT =>
+                {
+                    Sfx::Bonus
+                }
+                crate::backend::Reward::Streak { days } if *days > 1 => Sfx::Streak,
+                _ => continue,
+            };
+            if sfx_rank(s) > sfx.map_or(0, sfx_rank) {
+                sfx = Some(s);
+            }
+        }
+        if let Some(s) = sfx {
+            self.sound.play(s);
+        }
         if !rewards.is_empty() {
+            let xp: i32 = rewards
+                .iter()
+                .map(|r| match r {
+                    crate::backend::Reward::Xp { amount, .. } => *amount,
+                    _ => 0,
+                })
+                .sum();
+            if xp > 0 {
+                if let Some(p) = self.pointer {
+                    self.celebrate.float(p, format!("+{xp} XP"));
+                }
+            }
             self.celebrate.handle(&rewards);
             if let Err(e) = self.progress.save() {
                 self.flash(format!("Could not save progress: {e}"), false);
@@ -246,7 +402,27 @@ impl TrainerApp {
         self.record(Event::LessonCompleted {
             lesson: slug.to_string(),
         });
+        if let Some(l) = self.course.lesson(slug) {
+            let (steps, questions) = (l.steps.len(), l.quiz.len());
+            if self.progress.lesson(slug).is_flawless(steps, questions) {
+                self.record(Event::PerfectLesson {
+                    lesson: slug.to_string(),
+                });
+            }
+        }
         self.celebrate.burst(120);
+    }
+
+    /// Today's XP and the daily goal.
+    pub fn daily_goal(&self) -> (u32, u32) {
+        let today = chrono::Local::now().date_naive();
+        let xp = self.summary.xp_by_day.get(&today).copied().unwrap_or(0);
+        (xp, qs_progress::event::DAILY_GOAL_XP as u32)
+    }
+
+    /// Accents unlocked at the current level.
+    pub fn accent_unlocked(&self, a: Accent) -> bool {
+        self.summary.level >= a.unlock_level()
     }
 
     /// (completed lessons, total) for a module.
@@ -339,20 +515,57 @@ impl TrainerApp {
     // ----- frame ----------------------------------------------------------
 
     fn apply_theme(&mut self, ctx: &egui::Context) {
-        if self.theme_applied == Some(self.settings.theme) {
-            return;
+        if !self.fonts_installed {
+            theme::install_fonts(ctx);
+            self.fonts_installed = true;
         }
-        let pref = match self.settings.theme {
-            ThemeChoice::System => egui::ThemePreference::System,
-            ThemeChoice::Light => egui::ThemePreference::Light,
-            ThemeChoice::Dark => egui::ThemePreference::Dark,
-        };
-        ctx.set_theme(pref);
-        ctx.global_style_mut(|s| {
-            s.spacing.item_spacing = egui::vec2(8.0, 6.0);
-            s.spacing.button_padding = egui::vec2(10.0, 4.0);
+        if !self.accent_unlocked(self.settings.accent) && self.summary.level > 0 {
+            self.settings.accent = Accent::Blue;
+        }
+        let want = (self.settings.theme, self.settings.accent);
+        if self.theme_applied != Some(want) {
+            let pref = match self.settings.theme {
+                ThemeChoice::System => egui::ThemePreference::System,
+                ThemeChoice::Light => egui::ThemePreference::Light,
+                ThemeChoice::Dark => egui::ThemePreference::Dark,
+            };
+            ctx.set_theme(pref);
+            theme::apply(ctx, self.settings.accent);
+            self.theme_applied = Some(want);
+        }
+        theme::sync_mode(ctx);
+    }
+
+    /// Keep the zoom factor and the saved text size in step. Ctrl +/−/0
+    /// (handled by egui) and Ctrl + mouse wheel both change it.
+    fn apply_zoom(&mut self, ctx: &egui::Context) {
+        let current = ctx.zoom_factor();
+        if (current - self.applied_zoom).abs() > 1e-3 {
+            // Changed by egui's own keyboard shortcuts.
+            self.settings.ui_scale = current;
+            self.applied_zoom = current;
+        }
+        let wheel = ctx.input(|i| {
+            if i.modifiers.command {
+                i.zoom_delta()
+            } else {
+                1.0
+            }
         });
-        self.theme_applied = Some(self.settings.theme);
+        if (wheel - 1.0).abs() > 1e-4 {
+            self.settings.ui_scale *= wheel;
+        }
+        self.settings.ui_scale = self.settings.ui_scale.clamp(MIN_ZOOM, MAX_ZOOM);
+        if (self.settings.ui_scale - self.applied_zoom).abs() > 1e-3 {
+            ctx.set_zoom_factor(self.settings.ui_scale);
+            self.applied_zoom = self.settings.ui_scale;
+        }
+    }
+
+    /// Step the text size up or down by 10%.
+    pub fn zoom_by(&mut self, steps: i32) {
+        let pct = (self.settings.ui_scale * 10.0).round() as i32 + steps;
+        self.settings.ui_scale = (pct as f32 / 10.0).clamp(MIN_ZOOM, MAX_ZOOM);
     }
 
     fn handle_keys(&mut self, ctx: &egui::Context) {
@@ -405,7 +618,14 @@ impl TrainerApp {
     pub fn frame(&mut self, ui: &mut Ui) {
         let ctx = ui.ctx().clone();
         self.apply_theme(&ctx);
+        self.apply_zoom(&ctx);
         self.celebrate.enabled = self.settings.celebrations;
+        self.sound.enabled = self.settings.sound;
+        self.sound.volume = self.settings.volume;
+        self.clock = ctx.input(|i| i.time);
+        if let Some(p) = ctx.input(|i| i.pointer.latest_pos()) {
+            self.pointer = Some(p);
+        }
 
         let dt = ctx.input(|i| i.unstable_dt).min(1.0);
         self.session_secs += dt;
@@ -424,9 +644,18 @@ impl TrainerApp {
 
         self.top_bar(ui);
         self.nav_panel(ui);
-        egui::CentralPanel::default().show(ui, |ui| {
+        let frame = egui::Frame::central_panel(ui.style())
+            .fill(ui.visuals().panel_fill)
+            .inner_margin(egui::Margin {
+                left: 28,
+                right: 20,
+                top: 12,
+                bottom: 0,
+            });
+        egui::CentralPanel::default().frame(frame).show(ui, |ui| {
+            theme::number_plane(ui, ui.max_rect().expand(40.0));
             if let Some((text, ok)) = self.ui.flash.clone() {
-                let col = if ok { widgets::GOOD } else { widgets::BAD };
+                let col = if ok { widgets::good() } else { widgets::bad() };
                 ui.horizontal(|ui| {
                     ui.colored_label(col, text);
                     if ui.small_button("✖").clicked() {
@@ -437,14 +666,20 @@ impl TrainerApp {
             egui::ScrollArea::vertical()
                 .auto_shrink([false, false])
                 .id_salt(screen_scroll_id(&self.screen))
-                .show(ui, |ui| match self.screen.clone() {
-                    Screen::Home => screens::home::show(self, ui),
-                    Screen::Map => screens::map::show(self, ui),
-                    Screen::Module(id) => screens::module::show(self, ui, &id),
-                    Screen::Lesson(slug) => screens::lesson::show(self, ui, &slug),
-                    Screen::Stats => screens::stats::show(self, ui),
-                    Screen::Badges => screens::badges::show(self, ui),
-                    Screen::Settings => screens::settings::show(self, ui),
+                .show(ui, |ui| {
+                    // Keep cards clear of the scroll bar, and lines readable
+                    // on very wide monitors.
+                    let w = (ui.available_width() - 18.0).min(1240.0);
+                    ui.set_max_width(w);
+                    match self.screen.clone() {
+                        Screen::Home => screens::home::show(self, ui),
+                        Screen::Map => screens::map::show(self, ui),
+                        Screen::Module(id) => screens::module::show(self, ui, &id),
+                        Screen::Lesson(slug) => screens::lesson::show(self, ui, &slug),
+                        Screen::Stats => screens::stats::show(self, ui),
+                        Screen::Badges => screens::badges::show(self, ui),
+                        Screen::Settings => screens::settings::show(self, ui),
+                    }
                 });
         });
 
@@ -471,31 +706,97 @@ impl TrainerApp {
     }
 
     fn top_bar(&mut self, ui: &mut Ui) {
-        egui::Panel::top("top").show(ui, |ui| {
-            ui.add_space(4.0);
+        let frame = egui::Frame::new()
+            .fill(theme::panel_fill())
+            .inner_margin(egui::Margin::symmetric(16, 8));
+        egui::Panel::top("top").frame(frame).show(ui, |ui| {
             ui.horizontal(|ui| {
-                ui.label(
-                    RichText::new("🔷 QS Trainer")
-                        .size(18.0)
-                        .strong()
-                        .color(widgets::ACCENT),
-                );
-                ui.label(RichText::new("QUICKSURFACE course").weak());
+                let s = self.summary.clone();
+                let here = match &self.screen {
+                    Screen::Module(id) => self
+                        .course
+                        .module(id)
+                        .map_or("Course".to_string(), |m| m.title.clone()),
+                    Screen::Lesson(slug) => self
+                        .course
+                        .lesson(slug)
+                        .and_then(|l| self.course.module(&l.module))
+                        .map_or("Course".to_string(), |m| m.title.clone()),
+                    other => other.nav_label().to_string(),
+                };
+                ui.label(theme::title(ui, here, 17.0).color(widgets::accent()));
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                    let s = self.summary.clone();
+                    // Right to left: sound, zoom, XP, level, goal, streak.
+                    let icon = if self.settings.sound { "🔊" } else { "🔇" };
+                    if ui
+                        .add(egui::Button::new(icon).frame(false))
+                        .on_hover_text(if self.settings.sound {
+                            "Sound on (click to mute)"
+                        } else {
+                            "Sound off (click to unmute)"
+                        })
+                        .clicked()
+                    {
+                        self.settings.sound = !self.settings.sound;
+                        self.sound.enabled = self.settings.sound;
+                        self.sound.play(Sfx::Click);
+                    }
+                    ui.separator();
+                    if ui
+                        .small_button("A+")
+                        .on_hover_text("Bigger text (Ctrl +)")
+                        .clicked()
+                    {
+                        self.zoom_by(1);
+                    }
+                    let pct = format!("{:.0}%", self.settings.ui_scale * 100.0);
+                    if ui
+                        .add(egui::Button::new(RichText::new(pct).small()).frame(false))
+                        .on_hover_text("Text and UI size. Click to reset to 100% (Ctrl+0)")
+                        .clicked()
+                    {
+                        self.settings.ui_scale = 1.0;
+                    }
+                    if ui
+                        .small_button("A−")
+                        .on_hover_text("Smaller text (Ctrl −)")
+                        .clicked()
+                    {
+                        self.zoom_by(-1);
+                    }
+                    ui.separator();
                     ui.label(RichText::new(format!("{} XP", s.xp)).strong());
                     ui.add(
                         egui::ProgressBar::new(s.level_fraction())
-                            .desired_width(140.0)
-                            .fill(widgets::ACCENT)
-                            .text(format!("Lv {} · {}", s.level, s.level_title)),
-                    );
+                            .desired_width(150.0)
+                            .fill(widgets::accent())
+                            .corner_radius(6.0)
+                            .text(
+                                RichText::new(format!(
+                                    "Lv {}  ·  {} / {}",
+                                    s.level, s.xp_into_level, s.xp_for_next_level
+                                ))
+                                .small(),
+                            ),
+                    )
+                    .on_hover_text(format!("Level {} · {}", s.level, s.level_title));
+                    let (today, goal) = self.daily_goal();
+                    let frac = today as f32 / goal.max(1) as f32;
+                    let col = if frac >= 1.0 {
+                        widgets::good()
+                    } else {
+                        widgets::gold()
+                    };
+                    widgets::ring(ui, frac, 30.0, "", col).on_hover_text(format!(
+                        "Daily goal: {today} / {goal} XP today. Reaching it gives +{} XP.",
+                        qs_progress::event::XP_DAILY_GOAL
+                    ));
                     widgets::streak_label(ui, s.streak_days);
                     if let crate::update::UpdateStatus::Available { version, url } =
                         self.updates.status.clone()
                     {
                         let b = egui::Button::new(
-                            RichText::new(format!("⬆ Update {version}")).color(widgets::GOOD),
+                            RichText::new(format!("⬆ Update {version}")).color(widgets::good()),
                         );
                         if ui
                             .add(b)
@@ -507,40 +808,112 @@ impl TrainerApp {
                     }
                 });
             });
-            ui.add_space(4.0);
         });
     }
 
     fn nav_panel(&mut self, ui: &mut Ui) {
+        let frame = egui::Frame::new()
+            .fill(theme::panel_fill())
+            .inner_margin(egui::Margin::symmetric(10, 12));
         egui::Panel::left("nav")
             .resizable(false)
-            .exact_size(150.0)
+            .exact_size(176.0)
+            .frame(frame)
             .show(ui, |ui| {
-                ui.add_space(8.0);
+                ui.horizontal(|ui| {
+                    ui.add_space(6.0);
+                    ui.label(theme::title(ui, "QS", 26.0).color(widgets::accent()));
+                    ui.label(theme::title(ui, "Trainer", 22.0));
+                });
+                ui.add_space(2.0);
+                ui.horizontal(|ui| {
+                    ui.add_space(6.0);
+                    ui.label(theme::aside(ui, "a QUICKSURFACE course", 13.0));
+                });
+                ui.add_space(14.0);
                 let items = [
-                    ("🏠  Home", Screen::Home),
-                    ("🗺  Course", Screen::Map),
-                    ("📈  Stats", Screen::Stats),
-                    ("🏅  Badges", Screen::Badges),
-                    ("⚙  Settings", Screen::Settings),
+                    ("🏠", "Home", Screen::Home),
+                    ("🗺", "Course", Screen::Map),
+                    ("📈", "Stats", Screen::Stats),
+                    ("🏅", "Badges", Screen::Badges),
+                    ("⚙", "Settings", Screen::Settings),
                 ];
-                for (label, target) in items {
+                for (icon, label, target) in items {
                     let active = self.screen.nav_label() == target.nav_label();
-                    let b = egui::Button::selectable(active, RichText::new(label).size(15.0))
-                        .min_size(egui::vec2(ui.available_width(), 30.0));
-                    if ui.add(b).clicked() {
+                    if nav_item(ui, icon, label, active).clicked() {
                         self.go(target);
                     }
                 }
                 ui.with_layout(egui::Layout::bottom_up(egui::Align::Min), |ui| {
-                    ui.add_space(6.0);
+                    ui.add_space(4.0);
                     ui.label(
                         RichText::new("Unofficial trainer.\nNot affiliated with QUICKSURFACE.")
                             .small()
-                            .weak(),
+                            .color(widgets::muted()),
                     );
                 });
             });
+    }
+}
+
+/// A sidebar entry: icon, label and an accent bar when active.
+fn nav_item(ui: &mut Ui, icon: &str, label: &str, active: bool) -> egui::Response {
+    let h = 38.0;
+    let (rect, resp) =
+        ui.allocate_exact_size(egui::vec2(ui.available_width(), h), egui::Sense::click());
+    let resp = resp.on_hover_cursor(egui::CursorIcon::PointingHand);
+    let t = ui
+        .ctx()
+        .animate_bool_with_time(resp.id.with("hover"), resp.hovered() || active, 0.15);
+    let p = ui.painter();
+    if t > 0.0 {
+        let fill = if active {
+            widgets::accent().gamma_multiply(0.16)
+        } else {
+            ui.visuals().widgets.hovered.bg_fill.gamma_multiply(t)
+        };
+        p.rect_filled(rect, 8.0, fill);
+    }
+    if active {
+        let bar = egui::Rect::from_min_size(
+            rect.left_top() + egui::vec2(0.0, 8.0),
+            egui::vec2(3.0, h - 16.0),
+        );
+        p.rect_filled(bar, 2.0, widgets::accent());
+    }
+    let col = if active {
+        widgets::accent()
+    } else {
+        ui.visuals().text_color()
+    };
+    p.text(
+        rect.left_center() + egui::vec2(14.0, 0.0),
+        egui::Align2::LEFT_CENTER,
+        icon,
+        egui::FontId::proportional(16.0),
+        col,
+    );
+    p.text(
+        rect.left_center() + egui::vec2(42.0, 0.0),
+        egui::Align2::LEFT_CENTER,
+        label,
+        egui::FontId::proportional(15.5),
+        col,
+    );
+    resp
+}
+
+/// How big a moment a sound marks; the biggest one in a frame plays.
+fn sfx_rank(s: Sfx) -> u8 {
+    match s {
+        Sfx::Click => 1,
+        Sfx::Uncheck | Sfx::Step { .. } => 2,
+        Sfx::Correct | Sfx::Wrong => 3,
+        Sfx::Streak => 4,
+        Sfx::LessonDone => 5,
+        Sfx::Bonus => 6,
+        Sfx::Badge => 7,
+        Sfx::LevelUp => 8,
     }
 }
 

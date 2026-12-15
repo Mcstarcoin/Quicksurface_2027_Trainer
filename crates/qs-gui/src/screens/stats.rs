@@ -8,7 +8,7 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
     let s = app.summary().clone();
     let today = Local::now().date_naive();
     ui.add_space(8.0);
-    ui.heading(RichText::new("Your stats").size(24.0).strong());
+    ui.label(crate::theme::title(ui, "Your stats", 34.0));
     ui.add_space(8.0);
 
     ui.horizontal_wrapped(|ui| {
@@ -44,7 +44,7 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
     heatmap(ui, &s.study_days, today);
 
     ui.add_space(12.0);
-    ui.label(RichText::new("Modules").strong());
+    ui.label(crate::theme::title(ui, "Modules", 20.0));
     egui::Grid::new("module-progress")
         .num_columns(2)
         .spacing([12.0, 6.0])
@@ -89,7 +89,7 @@ fn xp_chart(ui: &mut Ui, by_day: &std::collections::BTreeMap<NaiveDate, u32>, to
             egui::pos2(x + bar_w - 2.0, rect.bottom() - 4.0),
         );
         if *v > 0 {
-            painter.rect_filled(bar, 2.0, widgets::ACCENT);
+            painter.rect_filled(bar, 2.0, widgets::accent());
         }
         let hit = Rect::from_min_max(
             egui::pos2(x, rect.top()),
@@ -120,7 +120,7 @@ fn heatmap(ui: &mut Ui, days: &std::collections::BTreeSet<NaiveDate>, today: Nai
             let pos = rect.min + Vec2::new(w as f32 * (cell + gap), d as f32 * (cell + gap));
             let r = Rect::from_min_size(pos, Vec2::splat(cell));
             let col: Color32 = if days.contains(&date) {
-                widgets::FLAME
+                widgets::flame()
             } else {
                 empty
             };

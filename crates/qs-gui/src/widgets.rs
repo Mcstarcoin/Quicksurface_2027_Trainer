@@ -6,11 +6,8 @@ use egui::{Color32, Pos2, Response, RichText, Sense, Stroke, Ui, Vec2};
 
 use crate::backend::{ContentStatus, DownloadState, Summary};
 
-pub const ACCENT: Color32 = Color32::from_rgb(0x2E, 0x8B, 0xF0);
-pub const GOOD: Color32 = Color32::from_rgb(0x3D, 0xC1, 0x6B);
-pub const WARN: Color32 = Color32::from_rgb(0xFF, 0xB0, 0x20);
-pub const BAD: Color32 = Color32::from_rgb(0xF2, 0x55, 0x55);
-pub const FLAME: Color32 = Color32::from_rgb(0xFF, 0x7A, 0x1A);
+use crate::theme;
+pub use crate::theme::{accent, bad, flame, gold, good, muted, warn};
 
 /// The badge icon if the bundled fonts can draw it, else a medal.
 pub fn icon_or_medal(ui: &Ui, icon: &str) -> String {
@@ -28,12 +25,25 @@ pub fn icon_or_medal(ui: &Ui, icon: &str) -> String {
 
 /// A circular progress ring with text in the middle.
 pub fn progress_ring(ui: &mut Ui, fraction: f32, diameter: f32, center_text: &str) -> Response {
+    let col = if fraction >= 1.0 { good() } else { accent() };
+    ring(ui, fraction, diameter, center_text, col)
+}
+
+/// A ring in a chosen colour, with serif text in the middle.
+pub fn ring(
+    ui: &mut Ui,
+    fraction: f32,
+    diameter: f32,
+    center_text: &str,
+    col: Color32,
+) -> Response {
     let (rect, resp) = ui.allocate_exact_size(Vec2::splat(diameter), Sense::hover());
     let painter = ui.painter_at(rect.expand(2.0));
     let c = rect.center();
-    let r = diameter * 0.5 - 4.0;
-    let track = ui.visuals().widgets.noninteractive.bg_stroke.color;
-    painter.circle_stroke(c, r, Stroke::new(6.0, track));
+    let thick = (diameter * 0.09).clamp(4.0, 8.0);
+    let r = diameter * 0.5 - thick * 0.5 - 1.0;
+    let track = theme::card_edge();
+    painter.circle_stroke(c, r, Stroke::new(thick, track));
     let f = fraction.clamp(0.0, 1.0);
     if f > 0.0 {
         let n = (64.0 * f).ceil().max(2.0) as usize;
@@ -43,14 +53,13 @@ pub fn progress_ring(ui: &mut Ui, fraction: f32, diameter: f32, center_text: &st
                 c + Vec2::new(a.cos(), a.sin()) * r
             })
             .collect();
-        let col = if f >= 1.0 { GOOD } else { ACCENT };
-        painter.add(egui::Shape::line(pts, Stroke::new(6.0, col)));
+        painter.add(egui::Shape::line(pts, Stroke::new(thick, col)));
     }
     painter.text(
         c,
         egui::Align2::CENTER_CENTER,
         center_text,
-        egui::FontId::proportional(diameter * 0.22),
+        theme::serif_font(ui.ctx(), diameter * 0.24),
         ui.visuals().text_color(),
     );
     resp
@@ -66,7 +75,8 @@ pub fn xp_bar(ui: &mut Ui, s: &Summary, width: f32) {
         ui.add(
             egui::ProgressBar::new(s.level_fraction())
                 .desired_width(width)
-                .fill(ACCENT)
+                .fill(accent())
+                .corner_radius(6.0)
                 .text(format!("{} / {} XP", s.xp_into_level, s.xp_for_next_level)),
         );
     });
@@ -74,7 +84,7 @@ pub fn xp_bar(ui: &mut Ui, s: &Summary, width: f32) {
 
 pub fn streak_label(ui: &mut Ui, days: u32) -> Response {
     let col = if days > 0 {
-        FLAME
+        flame()
     } else {
         ui.visuals().weak_text_color()
     };
@@ -95,30 +105,84 @@ pub fn chip(ui: &mut Ui, text: &str, color: Color32) -> Response {
 pub fn status_chip(ui: &mut Ui, status: ContentStatus) {
     match status {
         ContentStatus::Stub => chip(ui, "steps coming", Color32::GRAY),
-        ContentStatus::Draft => chip(ui, "draft", WARN),
-        ContentStatus::Verified => chip(ui, "verified", GOOD),
+        ContentStatus::Draft => chip(ui, "draft", warn()),
+        ContentStatus::Verified => chip(ui, "verified", good()),
     };
 }
 
 pub fn download_chip(ui: &mut Ui, state: &DownloadState) {
     match state {
         DownloadState::NotStarted => chip(ui, "⬇ not downloaded", Color32::GRAY),
-        DownloadState::Queued => chip(ui, "⏳ queued", WARN),
+        DownloadState::Queued => chip(ui, "⏳ queued", warn()),
         DownloadState::Downloading { fraction } => {
-            chip(ui, &format!("⬇ {:.0}%", fraction * 100.0), ACCENT)
+            chip(ui, &format!("⬇ {:.0}%", fraction * 100.0), accent())
         }
-        DownloadState::Ready { .. } => chip(ui, "✔ files ready", GOOD),
-        DownloadState::Failed { .. } => chip(ui, "⚠ download failed", BAD),
+        DownloadState::Ready { .. } => chip(ui, "✔ files ready", good()),
+        DownloadState::Failed { .. } => chip(ui, "⚠ download failed", bad()),
     };
 }
 
 /// A rounded card frame.
 pub fn card<R>(ui: &mut Ui, add: impl FnOnce(&mut Ui) -> R) -> egui::InnerResponse<R> {
-    egui::Frame::group(ui.style())
-        .corner_radius(10.0)
-        .inner_margin(egui::Margin::same(12))
-        .fill(ui.visuals().faint_bg_color)
+    egui::Frame::new()
+        .corner_radius(12.0)
+        .inner_margin(egui::Margin::same(14))
+        .fill(theme::card_fill())
+        .stroke(Stroke::new(1.0, theme::card_edge()))
         .show(ui, |ui| ui.vertical(add).inner)
+}
+
+/// A card with a coloured bar down its left edge.
+pub fn accent_card<R>(
+    ui: &mut Ui,
+    color: Color32,
+    add: impl FnOnce(&mut Ui) -> R,
+) -> egui::InnerResponse<R> {
+    let r = card(ui, add);
+    let rect = r.response.rect;
+    let bar = egui::Rect::from_min_max(
+        rect.left_top() + Vec2::new(1.0, 10.0),
+        egui::pos2(rect.left() + 4.0, rect.bottom() - 10.0),
+    );
+    ui.painter().rect_filled(bar, 2.0, color);
+    r
+}
+
+/// SMALL CAPS-style label used above sections ("STEP 3 OF 8").
+pub fn kicker(ui: &mut Ui, text: &str, color: Color32) -> Response {
+    ui.label(
+        RichText::new(text.to_uppercase())
+            .size(11.5)
+            .strong()
+            .color(color)
+            .extra_letter_spacing(1.5),
+    )
+}
+
+/// A big filled call-to-action button.
+pub fn primary_button(text: &str, fill: Color32) -> egui::Button<'static> {
+    egui::Button::new(
+        RichText::new(text.to_string())
+            .size(16.0)
+            .strong()
+            .color(theme::on_fill()),
+    )
+    .fill(fill)
+    .corner_radius(10.0)
+    .min_size(egui::vec2(180.0, 38.0))
+}
+
+/// Three stars, `n` of them lit.
+pub fn stars(ui: &mut Ui, n: u8, size: f32) -> Response {
+    let text: String = (0..3).map(|i| if i < n { '★' } else { '☆' }).collect();
+    let col = if n > 0 { gold() } else { muted() };
+    ui.label(RichText::new(text).size(size).color(col))
+        .on_hover_text(match n {
+            0 => "Not finished yet",
+            1 => "★ Finished",
+            2 => "★★ Finished with every step ticked",
+            _ => "★★★ Flawless: every step and every quiz answer right first time",
+        })
 }
 
 /// Lay out items as rows of fixed-width cards that fit the available width.
