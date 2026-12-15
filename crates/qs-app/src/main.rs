@@ -11,6 +11,8 @@ use std::process::ExitCode;
 use clap::{Parser, Subcommand};
 use qs_catalog::{Catalog, Filter, Lesson, LessonStatus};
 
+mod progress;
+
 #[derive(Parser)]
 #[command(
     name = "qs-trainer",
@@ -58,7 +60,7 @@ enum Command {
         offline: bool,
         /// Data folder (default: the OS data folder, or $QS_TRAINER_DATA).
         #[arg(long, value_name = "DIR")]
-        data: Option<PathBuf>,
+        data_dir: Option<PathBuf>,
         /// Afterwards, print sha256 and size_bytes for content/samples.toml.
         #[arg(long)]
         print_hashes: bool,
@@ -68,6 +70,14 @@ enum Command {
         /// Fail on warnings too.
         #[arg(long)]
         strict: bool,
+    },
+    /// Show your level, XP, streak and badges, or update your progress.
+    Progress {
+        /// Keep progress.json in this folder instead of the app's data folder.
+        #[arg(long, value_name = "DIR")]
+        data_dir: Option<PathBuf>,
+        #[command(subcommand)]
+        action: Option<progress::Action>,
     },
 }
 
@@ -110,17 +120,20 @@ fn main() -> ExitCode {
         Some(Command::Download {
             targets,
             offline,
-            data,
+            data_dir,
             print_hashes,
         }) => download::run(
             &catalog,
             &targets,
             download::Options {
                 offline,
-                data,
+                data: data_dir,
                 print_hashes,
             },
         ),
+        Some(Command::Progress { data_dir, action }) => {
+            progress::run(&catalog, data_dir.as_deref(), action)
+        }
     }
 }
 

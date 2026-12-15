@@ -13,6 +13,7 @@ path = "src/main.rs"
 
 [dependencies]
 qs-catalog.workspace = true
+qs-progress.workspace = true
 clap.workspace = true
 qs-fetch.workspace = true
 tokio = { version = "1", features = ["rt-multi-thread"] }

@@ -6,6 +6,7 @@ members = [
     "crates/qs-app",
     "crates/qs-fetch",
     "tools/sync-catalog",
+    "crates/qs-progress",
 ]
 
 [workspace.package]
@@ -13,11 +14,12 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/Mcstarcoin/Quicksurface_2027_Trainer"
-rust-version = "1.80"
+rust-version = "1.85"
 
 [workspace.dependencies]
 qs-catalog = { path = "crates/qs-catalog" }
 qs-fetch = { path = "crates/qs-fetch" }
+qs-progress = { path = "crates/qs-progress" }
 serde = { version = "1", features = ["derive"] }
 toml = "1"
 thiserror = "2"

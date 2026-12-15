@@ -1,0 +1,191 @@
+# Badges for the QuickSurface trainer. Each badge has one rule.
+#
+# Rule kinds:
+#   lessons_completed { count }      finish this many lessons
+#   module_completed  { module }     finish every lesson in a module (module id)
+#   modules_completed { count }      finish this many modules
+#   all_lessons                      finish every lesson
+#   streak            { days }       reach a daily streak of this length
+#   quiz_correct      { count }      answer this many quiz questions right
+#   level             { level }      reach this level
+#   minutes_studied   { minutes }    spend this many minutes in the app
+#   videos_opened     { count }      open this many lesson videos
+#   days_studied      { count }      study on this many different days
+#   lesson_completed_between { from_hour, to_hour }
+#                                    finish a lesson between these local hours
+#                                    (to_hour is excluded; wraps past midnight)
+
+[[badge]]
+id = "first-import"
+name = "First Import"
+description = "Finish your first lesson."
+icon = "📥"
+rule = { kind = "lessons_completed", count = 1 }
+
+[[badge]]
+id = "quick-starter"
+name = "Quick Starter"
+description = "Finish the Quickstart module."
+icon = "🚀"
+rule = { kind = "module_completed", module = "quickstart" }
+
+[[badge]]
+id = "basics-builder"
+name = "Solid Basics"
+description = "Finish the Basics module."
+icon = "🧱"
+rule = { kind = "module_completed", module = "basics" }
+
+[[badge]]
+id = "alignment-ace"
+name = "Alignment Ace"
+description = "Finish Aligning objects in space."
+icon = "🎯"
+rule = { kind = "module_completed", module = "alignment" }
+
+[[badge]]
+id = "mesh-mender"
+name = "Mesh Mender"
+description = "Finish the Mesh editing module."
+icon = "🩹"
+rule = { kind = "module_completed", module = "mesh-editing" }
+
+[[badge]]
+id = "sketch-master"
+name = "Sketch Master"
+description = "Finish the 2D sketch module."
+icon = "✏️"
+rule = { kind = "module_completed", module = "sketch-2d" }
+
+[[badge]]
+id = "cad-builder"
+name = "CAD Builder"
+description = "Finish the CAD features module."
+icon = "🛠️"
+rule = { kind = "module_completed", module = "cad-features" }
+
+[[badge]]
+id = "surface-smith"
+name = "Surface Smith"
+description = "Finish the Surfacing module."
+icon = "🌊"
+rule = { kind = "module_completed", module = "surfacing" }
+
+[[badge]]
+id = "freeform-wizard"
+name = "Freeform Wizard"
+description = "Finish Free form modelling."
+icon = "🪄"
+rule = { kind = "module_completed", module = "freeform" }
+
+[[badge]]
+id = "inspector"
+name = "Inspector"
+description = "Finish Tools, analysis and export."
+icon = "🔍"
+rule = { kind = "module_completed", module = "tools-analysis-export" }
+
+[[badge]]
+id = "workshop-hero"
+name = "Workshop Hero"
+description = "Finish every workshop."
+icon = "🦸"
+rule = { kind = "module_completed", module = "workshops" }
+
+[[badge]]
+id = "academy-graduate"
+name = "Academy Graduate"
+description = "Finish every QUICKSURFACE Academy project."
+icon = "🎓"
+rule = { kind = "module_completed", module = "academy" }
+
+[[badge]]
+id = "ten-down"
+name = "Ten Down"
+description = "Finish 10 lessons."
+icon = "🔟"
+rule = { kind = "lessons_completed", count = 10 }
+
+[[badge]]
+id = "halfway"
+name = "Halfway There"
+description = "Finish 73 lessons."
+icon = "⛰️"
+rule = { kind = "lessons_completed", count = 73 }
+
+[[badge]]
+id = "completionist"
+name = "Completionist"
+description = "Finish every lesson in the course."
+icon = "🏆"
+rule = { kind = "all_lessons" }
+
+[[badge]]
+id = "streak-3"
+name = "Warming Up"
+description = "Study 3 days in a row."
+icon = "🔥"
+rule = { kind = "streak", days = 3 }
+
+[[badge]]
+id = "streak-7"
+name = "7-Day Streak"
+description = "Study 7 days in a row."
+icon = "📅"
+rule = { kind = "streak", days = 7 }
+
+[[badge]]
+id = "streak-30"
+name = "Unstoppable"
+description = "Study 30 days in a row."
+icon = "☄️"
+rule = { kind = "streak", days = 30 }
+
+[[badge]]
+id = "quiz-whiz"
+name = "Quiz Whiz"
+description = "Answer 25 quiz questions right."
+icon = "🧠"
+rule = { kind = "quiz_correct", count = 25 }
+
+[[badge]]
+id = "night-owl"
+name = "Night Owl"
+description = "Finish a lesson between 10 PM and 4 AM."
+icon = "🦉"
+rule = { kind = "lesson_completed_between", from_hour = 22, to_hour = 4 }
+
+[[badge]]
+id = "early-bird"
+name = "Early Bird"
+description = "Finish a lesson between 5 AM and 7 AM."
+icon = "🐦"
+rule = { kind = "lesson_completed_between", from_hour = 5, to_hour = 7 }
+
+[[badge]]
+id = "binge-watcher"
+name = "Binge Watcher"
+description = "Open 25 lesson videos."
+icon = "🍿"
+rule = { kind = "videos_opened", count = 25 }
+
+[[badge]]
+id = "ten-hours"
+name = "Ten Hours In"
+description = "Spend 10 hours learning in the trainer."
+icon = "⏱️"
+rule = { kind = "minutes_studied", minutes = 600 }
+
+[[badge]]
+id = "surface-sculptor"
+name = "Sculptor Status"
+description = "Reach level 7, Surface Sculptor."
+icon = "🗿"
+rule = { kind = "level", level = 7 }
+
+[[badge]]
+id = "legend"
+name = "Legend"
+description = "Reach level 12, Reverse Engineering Legend."
+icon = "👑"
+rule = { kind = "level", level = 12 }

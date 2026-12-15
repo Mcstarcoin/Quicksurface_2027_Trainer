@@ -43,10 +43,7 @@ impl Filter {
                 return false;
             }
         }
-        if self.with_files.is_some_and(|w| w != lesson.has_files()) {
-            return false;
-        }
-        true
+        self.with_files.is_none_or(|w| w == lesson.has_files())
     }
 }
 
