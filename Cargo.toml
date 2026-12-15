@@ -5,6 +5,7 @@ members = [
     "crates/qs-catalog",
     "crates/qs-app",
     "crates/qs-progress",
+    "crates/qs-gui",
 ]
 
 [workspace.package]
