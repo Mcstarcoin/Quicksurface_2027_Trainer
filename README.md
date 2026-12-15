@@ -6,10 +6,25 @@ A guided course for [QUICKSURFACE](https://www.quicksurface.com/?p=quicksurface8
 
 ## Install on Windows
 
+You install the trainer with a Windows installer file (`.msi`). It is not in this repository or in your clone. GitHub builds it, so download it first.
+
+**From a release** (once one is published):
+
 1. Open the [latest release](https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/releases/latest).
 2. Under **Assets**, download `qs-app-x86_64-pc-windows-msvc.msi`.
-3. Run it. Windows may show "Windows protected your PC" because the installer is not code-signed yet: click **More info**, then **Run anyway**. Installing needs administrator rights.
-4. Start **QS Trainer** from the Start menu or the desktop shortcut.
+
+**Before the first release**, every pull request builds the installer. Get it from the build:
+
+1. Open the [Release workflow runs](https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/actions/workflows/release.yml) while signed in to GitHub, and pick the newest green run.
+2. Under **Artifacts** at the bottom, download `artifacts-build-local-x86_64-pc-windows-msvc`.
+3. Unzip it. The `.msi` is inside, next to a `.zip` holding a bare `qs-trainer.exe`.
+
+Or [build the installer yourself](#build-the-installer-yourself).
+
+**Then:**
+
+1. Double-click the `.msi`. Windows may show "Windows protected your PC" because the installer is not code-signed yet: click **More info**, then **Run anyway**. Installing needs administrator rights.
+2. Start **QS Trainer** from the Start menu or the desktop shortcut.
 
 The installer puts `qs-trainer.exe` in `C:\Program Files\QS Trainer\bin` and adds that folder to `PATH`, so `qs-trainer list` and the other commands below also work in a new terminal. Uninstall it from **Settings > Apps** like any other program.
 
@@ -54,6 +69,17 @@ Install [Rust](https://rustup.rs) (stable), then run from the repository folder:
 cargo run -p qs-app --bin qs-trainer              # open the window
 cargo run -p qs-app --bin qs-trainer -- --help    # list the commands
 ```
+
+### Build the installer yourself
+
+On Windows you need [Rust](https://rustup.rs) with the Visual Studio C++ build tools that rustup offers to install, and the [WiX Toolset 3.14](https://github.com/wixtoolset/wix3/releases) (`wix314.exe`). Then, in the repository folder:
+
+```powershell
+cargo install cargo-dist --locked
+dist build --artifacts=local --target x86_64-pc-windows-msvc
+```
+
+The installer is written to `target\distrib\qs-app-x86_64-pc-windows-msvc.msi`. To run the app without installing it, `cargo build --release -p qs-app` builds `target\release\qs-trainer.exe`.
 
 ## Repository layout
 
