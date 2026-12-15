@@ -1,7 +1,7 @@
 //! `qs-trainer`: a guided training course for QUICKSURFACE.
 //!
-//! For now this is the command-line front end, so lesson content can be
-//! listed and checked before the desktop window exists.
+//! With no subcommand it opens the desktop window (`qs-gui`); the
+//! subcommands list and check lesson content from the command line.
 
 mod download;
 
@@ -105,9 +105,17 @@ fn main() -> ExitCode {
     };
     match cli.command {
         None => {
-            print_modules(&catalog);
-            println!("\nRun `qs-trainer --help` for commands.");
-            ExitCode::SUCCESS
+            // No subcommand: open the desktop window.
+            match qs_gui::run_with(catalog.clone()) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(e) => {
+                    // No display (for example over SSH): show the overview instead.
+                    eprintln!("Could not open the window: {e}\n");
+                    print_modules(&catalog);
+                    println!("\nRun `qs-trainer --help` for commands.");
+                    ExitCode::FAILURE
+                }
+            }
         }
         Some(Command::List {
             module,
