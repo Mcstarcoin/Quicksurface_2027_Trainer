@@ -4,6 +4,8 @@ resolver = "2"
 members = [
     "crates/qs-catalog",
     "crates/qs-app",
+    "crates/qs-fetch",
+    "tools/sync-catalog",
 ]
 
 [workspace.package]
@@ -15,6 +17,7 @@ rust-version = "1.80"
 
 [workspace.dependencies]
 qs-catalog = { path = "crates/qs-catalog" }
+qs-fetch = { path = "crates/qs-fetch" }
 serde = { version = "1", features = ["derive"] }
 toml = "1"
 thiserror = "2"
