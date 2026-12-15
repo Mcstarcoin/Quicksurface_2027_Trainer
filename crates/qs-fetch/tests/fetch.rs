@@ -453,7 +453,7 @@ async fn spaces_requests_to_one_host() {
         .await;
     let data = tempfile::tempdir().unwrap();
     let mut cfg = config(data.path());
-    cfg.min_host_interval = Duration::from_millis(250);
+    cfg.min_host_interval = Duration::from_millis(300);
     cfg.max_parallel = 3;
     let samples: Vec<_> = ["a", "b", "c"]
         .iter()
@@ -467,10 +467,15 @@ async fn spaces_requests_to_one_host() {
     let mut t = stamps.lock().unwrap().clone();
     t.sort();
     assert_eq!(t.len(), 3);
+    // Stamps are taken when the server sees each request, so they carry
+    // client-side jitter (the first request also opens the connection, and
+    // Windows timers are coarse). Without the limiter all three arrive
+    // within a few milliseconds of each other.
     for w in t.windows(2) {
         let gap = w[1] - w[0];
-        assert!(gap >= Duration::from_millis(240), "gap {gap:?}");
+        assert!(gap >= Duration::from_millis(200), "gap {gap:?}");
     }
+    assert!(t[2] - t[0] >= Duration::from_millis(500));
 }
 
 #[tokio::test]
