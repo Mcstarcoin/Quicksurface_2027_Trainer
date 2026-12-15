@@ -1,11 +1,19 @@
 [package]
 name = "qs-app"
 description = "qs-trainer: a guided training course for QUICKSURFACE"
+authors = ["QS Trainer contributors"]
+homepage = "https://github.com/Mcstarcoin/Quicksurface_2027_Trainer"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
+
+[package.metadata.wix]
+upgrade-guid = "CC337BAD-BD5C-412F-958A-A94088E46A9B"
+path-guid = "828EF98A-21FA-43B7-8036-B67BD80341E8"
+license = false
+eula = false
 
 [[bin]]
 name = "qs-trainer"
@@ -19,3 +27,9 @@ qs-gui = { path = "../qs-gui" }
 qs-fetch.workspace = true
 tokio = { version = "1", features = ["rt-multi-thread"] }
 directories = "6"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Console", "Win32_Foundation"] }
+
+[build-dependencies]
+winresource = "0.1.34"

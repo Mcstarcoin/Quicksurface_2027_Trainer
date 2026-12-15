@@ -31,6 +31,8 @@ pub struct Settings {
     pub quicksurface_exe: String,
     pub auto_download: bool,
     pub celebrations: bool,
+    /// Look for a newer release on GitHub when the window opens.
+    pub check_updates: bool,
     pub path: String,
     pub last_lesson: Option<String>,
 }
@@ -43,6 +45,7 @@ impl Default for Settings {
             quicksurface_exe: String::new(),
             auto_download: true,
             celebrations: true,
+            check_updates: true,
             path: "beginner".into(),
             last_lesson: None,
         }
@@ -107,6 +110,8 @@ pub struct TrainerApp {
     pub os_actions: Vec<OsAction>,
     pub dry_run: bool,
     pub data_dir: PathBuf,
+    /// Background "newer version?" check. Idle until started.
+    pub updates: crate::update::UpdateCheck,
     session_secs: f32,
     theme_applied: Option<ThemeChoice>,
     summary: Summary,
@@ -144,6 +149,7 @@ impl TrainerApp {
             os_actions: Vec::new(),
             dry_run: false,
             data_dir,
+            updates: Default::default(),
             session_secs: 0.0,
             theme_applied: None,
             summary,
@@ -410,6 +416,9 @@ impl TrainerApp {
         if self.downloads.tick() {
             ctx.request_repaint_after(std::time::Duration::from_millis(100));
         }
+        if self.updates.poll() {
+            ctx.request_repaint_after(std::time::Duration::from_millis(250));
+        }
 
         self.handle_keys(&ctx);
 
@@ -482,6 +491,20 @@ impl TrainerApp {
                             .text(format!("Lv {} · {}", s.level, s.level_title)),
                     );
                     widgets::streak_label(ui, s.streak_days);
+                    if let crate::update::UpdateStatus::Available { version, url } =
+                        self.updates.status.clone()
+                    {
+                        let b = egui::Button::new(
+                            RichText::new(format!("⬆ Update {version}")).color(widgets::GOOD),
+                        );
+                        if ui
+                            .add(b)
+                            .on_hover_text("Open the download page for the new installer")
+                            .clicked()
+                        {
+                            self.os(OsAction::OpenUrl(url));
+                        }
+                    }
                 });
             });
             ui.add_space(4.0);

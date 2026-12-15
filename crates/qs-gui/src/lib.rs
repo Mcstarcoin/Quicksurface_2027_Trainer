@@ -12,6 +12,7 @@ pub mod fetch;
 pub mod progress;
 pub mod screens;
 pub mod stub;
+pub mod update;
 pub mod widgets;
 
 use std::path::PathBuf;
@@ -42,7 +43,8 @@ pub fn run_with(cat: qs_catalog::Catalog) -> eframe::Result {
         viewport: egui::ViewportBuilder::default()
             .with_title("QS Trainer — QUICKSURFACE course")
             .with_inner_size([1180.0, 800.0])
-            .with_min_inner_size([820.0, 560.0]),
+            .with_min_inner_size([820.0, 560.0])
+            .with_icon(app_icon()),
         persist_window: true,
         ..Default::default()
     };
@@ -73,6 +75,9 @@ pub fn run_with(cat: qs_catalog::Catalog) -> eframe::Result {
                     )
                 };
             let mut app = TrainerApp::new(course, downloads, Box::new(engine), settings, data_dir);
+            if app.settings.check_updates && std::env::var_os("QS_NO_UPDATE_CHECK").is_none() {
+                app.updates.start();
+            }
             if let Ok(start) = std::env::var("QS_GUI_START") {
                 app.screen = parse_start_screen(&start);
             }
@@ -86,6 +91,12 @@ pub fn run_with(cat: qs_catalog::Catalog) -> eframe::Result {
             Ok(Box::new(app))
         }),
     )
+}
+
+/// The window and taskbar icon (the same art as the Windows .exe icon).
+pub fn app_icon() -> egui::IconData {
+    eframe::icon_data::from_png_bytes(include_bytes!("../../../assets/icon-256.png"))
+        .unwrap_or_default()
 }
 
 /// `QS_GUI_START=lesson:<slug>` etc. Handy for screenshots and demos.

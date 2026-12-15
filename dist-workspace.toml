@@ -1,0 +1,21 @@
+[workspace]
+members = ["cargo:."]
+
+# Config for 'dist'
+[dist]
+# The preferred dist version to use in CI (Cargo.toml SemVer syntax)
+cargo-dist-version = "0.34.0"
+# CI backends to support
+ci = "github"
+# The installers to generate for each app
+installers = ["msi"]
+# Target platforms to build apps for (Rust target-triple syntax)
+# Windows only for the first release (QUICKSURFACE is a Windows program).
+targets = ["x86_64-pc-windows-msvc"]
+# Where to host releases
+hosting = "github"
+# Build the installer on pull requests too and attach it to the CI run,
+# so a change can be tried before it is released
+pr-run-mode = "upload"
+# main.wxs is hand-edited (name, shortcuts, icon); don't regenerate it
+allow-dirty = ["msi"]

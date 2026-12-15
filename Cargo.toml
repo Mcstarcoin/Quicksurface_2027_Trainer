@@ -26,3 +26,8 @@ toml = "1"
 thiserror = "2"
 include_dir = "0.7"
 clap = { version = "4", features = ["derive"] }
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"

@@ -2,6 +2,7 @@ use egui::{RichText, Ui};
 
 use crate::actions::{detect_quicksurface, OsAction};
 use crate::app::{ThemeChoice, TrainerApp, SHORTCUTS};
+use crate::update::{self, UpdateStatus};
 use crate::widgets;
 
 pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
@@ -127,6 +128,57 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui) {
                 .desired_width(f32::INFINITY)
                 .code_editor(),
         );
+    });
+
+    ui.add_space(8.0);
+    widgets::card(ui, |ui| {
+        ui.set_width(ui.available_width());
+        ui.label(RichText::new("Version and updates").strong());
+        ui.horizontal(|ui| {
+            ui.label(format!("You have version {}.", update::CURRENT));
+            let checking = app.updates.status == UpdateStatus::Checking;
+            if ui
+                .add_enabled(!checking, egui::Button::new("Check now"))
+                .clicked()
+            {
+                app.updates.start();
+            }
+            match app.updates.status.clone() {
+                UpdateStatus::Idle => {}
+                UpdateStatus::Checking => {
+                    ui.spinner();
+                    ui.label("Checking…");
+                }
+                UpdateStatus::UpToDate => {
+                    ui.colored_label(widgets::GOOD, "✔ This is the latest version.");
+                }
+                UpdateStatus::Available { version, url } => {
+                    ui.colored_label(widgets::GOOD, format!("Version {version} is out."));
+                    if ui.button("⬇ Get the installer").clicked() {
+                        app.os(OsAction::OpenUrl(url));
+                    }
+                }
+                UpdateStatus::Failed(why) => {
+                    ui.label(RichText::new(format!("Could not check: {why}")).weak());
+                }
+            }
+        });
+        ui.checkbox(
+            &mut app.settings.check_updates,
+            "Check for a new version when the trainer starts",
+        );
+        ui.label(
+            RichText::new(
+                "Updating: download the new .msi and run it. Your progress and notes are kept.",
+            )
+            .small()
+            .weak(),
+        );
+        if ui.link("All releases and release notes").clicked() {
+            app.os(OsAction::OpenUrl(
+                "https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/releases".into(),
+            ));
+        }
     });
 
     ui.add_space(8.0);
