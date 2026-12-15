@@ -8,7 +8,7 @@ difficulty = "intermediate"
 summary = "Model complex shapes with the free form modelling tools."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-4"
 video = { youtube_id = "ckTPK_mIFcg" }
-tools = ["Free form", "Symmetry plane", "Deviation analysis"]
+tools = ["Free form", "Snap mode", "Symmetry", "Thicken", "Environment map"]
 samples = []
 builtin_example = "Help > Examples > Aerosol knob"
 prereqs = ["get-started-lesson-2"]
@@ -18,64 +18,85 @@ status = "draft"
 title = "Load the Aerosol knob"
 body = "Open the Aerosol knob example."
 menu_path = "Help > Examples > Aerosol knob"
-expect = "The knob scan appears in the view."
+expect = "The knob scan appears."
 tip = ""
-video_at = ""
-
-[[steps]]
-title = "Set up symmetry"
-body = "Create a symmetry plane so you only model one half."
-menu_path = "Primitives > Symmetry plane"
-expect = "A plane appears through the middle of the knob."
-tip = ""
-video_at = ""
+video_at = "00:19"
 
 [[steps]]
 title = "Start a free form body"
-body = "Create a new free form shape and place its control cage over the scan."
-menu_path = "Free form > Create"
-expect = "A coarse quad cage appears that snaps to the scan."
-tip = ""
-video_at = ""
+body = "Click New free form, choose Add face, check snap mode is on, and click four points on the scan for the first face."
+menu_path = "Free form > New free form"
+expect = "One quad face snapped to the scan."
+tip = "You only model one half; symmetry does the rest."
+video_at = "00:31"
 
 [[steps]]
-title = "Shape the cage"
-body = "Move vertices and add or split faces so the cage follows the main areas of the knob."
+title = "Grow across the top"
+body = "Hover over an edge and drag it to add the next face. Repeat over the top surface."
 menu_path = ""
-expect = "The smooth surface under the cage starts to follow the scan."
-tip = "Keep the cage simple first, then add detail where the curvature changes."
-video_at = ""
+expect = "A strip of faces covers the top."
+tip = ""
+video_at = "01:00"
 
 [[steps]]
-title = "Fit to the scan"
-body = "Run the fit so the surface snaps onto the scan."
+title = "Add the side faces"
+body = "Double-click an edge and drag to make a side face. Adjust the side vertices until it looks right."
 menu_path = ""
-expect = "The deviation colours turn mostly green."
+expect = "Faces now wrap down the side."
 tip = ""
-video_at = ""
+video_at = "01:38"
 
 [[steps]]
-title = "Mirror and close"
-body = "Mirror the body across the symmetry plane and close it into a solid."
+title = "Fix edges by hand"
+body = "Turn snap mode off to move awkward edges manually, then back on to snap vertices to the scan."
 menu_path = ""
-expect = "One symmetric solid that covers the whole knob."
+expect = "Edges follow the shape without kinks."
 tip = ""
-video_at = ""
+video_at = "02:07"
 
 [[steps]]
-title = "Export"
-body = "Export the free form body as STEP."
-menu_path = "File > Export"
-expect = "A STEP file of the knob is saved."
+title = "Build the back side"
+body = "Click the top edge and drag it down to form the back, matching up the vertices."
+menu_path = ""
+expect = "One half of the knob is covered."
 tip = ""
-video_at = ""
+video_at = "02:38"
+
+[[steps]]
+title = "Turn on symmetry"
+body = "Set Symmetry to the YZ plane. Double-click a full middle edge and click Set on symmetry plane, then tidy any points and Close."
+menu_path = "Free form > Symmetry"
+expect = "The surface is mirrored and meets cleanly in the middle."
+tip = ""
+video_at = "03:02"
+
+[[steps]]
+title = "Thicken into a solid"
+body = "Select the surface, choose Thicken, set 2.5 mm, Preview, then OK."
+menu_path = "Free form > Thicken"
+expect = "A solid shell of the knob."
+tip = ""
+video_at = "04:04"
+
+[[steps]]
+title = "Inspect and export"
+body = "Show the environment map (Stainless steel), then export."
+menu_path = "Analysis > Environment map; Main button > Export"
+expect = "A CAD file of the knob."
+tip = ""
+video_at = "04:21"
 
 [[quiz]]
-q = "Why create a symmetry plane first?"
-choices = ["So you only model half and mirror it", "To make the file smaller", "To align the scan to the screen"]
+q = "Why model only half of the knob?"
+choices = ["Symmetry mirrors it, saving work and keeping it even", "To make the file smaller", "Free form cannot do full parts"]
 answer = 0
 
 [[quiz]]
-q = "When shaping the free form cage you should..."
-choices = ["Start with many faces", "Start simple and add detail where needed", "Never move vertices"]
-answer = 1
+q = "How do you add a new face next to an existing one?"
+choices = ["Drag one of its edges", "Import another mesh", "Press Export"]
+answer = 0
+
+[[quiz]]
+q = "Which command turns the free form surface into a solid?"
+choices = ["Thicken", "Combine", "Fit line"]
+answer = 0

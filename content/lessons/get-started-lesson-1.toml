@@ -8,75 +8,107 @@ difficulty = "beginner"
 summary = "Get familiar with the environment, how to import and navigate scan data and make your first reverse engineering project, from scan to complete CAD model."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-1"
 video = { youtube_id = "jeZB-PZDdmg" }
-tools = ["Import mesh", "Navigation", "Model tree", "Extract primitives", "2D Sketch", "Extrude", "Export"]
+tools = ["New project", "Navigation", "2D Sketch", "Extract Primitives", "Extrude", "Snapping", "Duplicate entities", "Combine", "Fillet / Chamfer", "Export"]
 samples = []
 builtin_example = "Help > Examples > Lego block"
 prereqs = []
 status = "draft"
 
 [[steps]]
-title = "Open the Lego block example"
-body = "Start QUICKSURFACE and load the Lego block that ships with the software."
+title = "Start a new project"
+body = "Open the main button and choose New. The welcome screen lists tutorials, recent files and a new file option."
+menu_path = "Main button > New"
+expect = "An empty project with the main toolbar along the top."
+tip = ""
+video_at = "00:32"
+
+[[steps]]
+title = "Load the Lego block"
+body = "Open the Lego block example that ships with QUICKSURFACE."
 menu_path = "Help > Examples > Lego block"
-expect = "A grey scan of a Lego brick appears in the 3D view and in the model tree."
+expect = "The brick scan appears in the 3D view."
 tip = ""
-video_at = ""
+video_at = "01:00"
 
 [[steps]]
-title = "Look around the scan"
-body = "Rotate, pan and zoom until you can see the studs on top and the hollow underside."
+title = "Practise navigation"
+body = "Rotate, pan and zoom around the brick, then turn on the coordinate system to see the axes."
 menu_path = ""
-expect = "The view moves smoothly and the whole brick stays visible."
-tip = "Use Fit all (or press the zoom-to-fit button) if the part leaves the screen."
-video_at = ""
+expect = "You can view the brick from any side and see the X, Y and Z axes."
+tip = "Rotate: middle mouse button. Pan: Ctrl + middle mouse. Zoom: mouse wheel or Shift + middle mouse."
+video_at = "01:08"
 
 [[steps]]
-title = "Get to know the screen"
-body = "Find the model tree on the left, the command toolbars at the top and the property panel that opens for each command."
+title = "Plan the model"
+body = "The brick will be one main block plus four round studs, each made from a 2D sketch that is extruded."
 menu_path = ""
-expect = "You can name where meshes, primitives, sketches and bodies will be listed."
+expect = "You know which features you will build."
 tip = ""
-video_at = ""
+video_at = "01:51"
 
 [[steps]]
-title = "Extract the main planes"
-body = "Brush over the flat top face and extract a plane, then do the same for the side walls."
-menu_path = "Primitives > Plane"
-expect = "New planes appear in the model tree, fitted to the selected triangles."
-tip = ""
-video_at = ""
+title = "Sketch the block outline"
+body = "Click 2D Sketch, drag the section arrows to set the offset (5 mm in the video) and click Create. Then open Extract Primitives inside the sketch and brush over the section with the rectangle tool."
+menu_path = "2D Sketch; Extract Primitives > Rectangle"
+expect = "A fitted rectangle follows the outline of the brick."
+tip = "Change the brush size for more control. Press Ctrl+Z and try again if the fit is poor."
+video_at = "02:15"
 
 [[steps]]
-title = "Sketch the outline"
-body = "Start a 2D sketch on the top plane, take a cross section of the scan and draw the rectangle over it."
-menu_path = "Sketch > 2D Sketch"
-expect = "A closed rectangle follows the scan's cross-section outline."
+title = "Finish the sketch"
+body = "Click Back, then OK to close the sketch."
+menu_path = ""
+expect = "The first sketch appears in the history tree."
 tip = ""
-video_at = ""
+video_at = "03:30"
 
 [[steps]]
-title = "Extrude the body"
-body = "Extrude the sketch down to the bottom plane to make the solid block."
-menu_path = "Feature > Extrude"
-expect = "A solid body appears over the scan."
-tip = ""
-video_at = ""
+title = "Extrude the main body with snapping"
+body = "Select the sketch and click the extrude button that pops up. Turn on snapping, set the deviation to 0.05 mm, and drag the top and bottom arrows until they snap to the scan faces. Click OK."
+menu_path = "Extrude"
+expect = "The arrows jump to the best-fitting positions and the main block is created."
+tip = "Snapping turns on the colour deviation map so you can see the fit."
+video_at = "03:56"
 
 [[steps]]
-title = "Add the studs"
-body = "Extract a cylinder on one stud, sketch a circle of that size and extrude it, then repeat or pattern for the others."
-menu_path = "Primitives > Cylinder; Feature > Extrude"
-expect = "The studs sit on top of the block and match the scan."
+title = "Sketch the first stud"
+body = "Select the top plane, create a sketch from it (1 mm offset in the video), and fit a circle over one stud."
+menu_path = "2D Sketch; Extract Primitives > Circle"
+expect = "One circle sits over a stud."
 tip = ""
-video_at = ""
+video_at = "05:34"
 
 [[steps]]
-title = "Save and export"
-body = "Save the project, then export the CAD body as STEP so it opens in any CAD program."
-menu_path = "File > Save; File > Export"
-expect = "A .qsr project and a .step file are written to disk."
+title = "Pattern the studs"
+body = "Use Duplicate entities with a linear pattern: set the spacing to 7.9 mm, then mirror in the Y direction with the same spacing."
+menu_path = "Duplicate entities"
+expect = "Four circles, one on each stud."
 tip = ""
-video_at = ""
+video_at = "06:24"
+
+[[steps]]
+title = "Extrude the studs"
+body = "Extrude the circles, snapping the top to the scan and dragging the bottom into the main body."
+menu_path = "Extrude"
+expect = "Four cylinders stand on the block."
+tip = "Letting the studs overlap the body makes the combine step reliable."
+video_at = "07:11"
+
+[[steps]]
+title = "Combine and fillet"
+body = "Select both features in the object list and click Combine. Then add fillets to the stud tops with the tolerance option on."
+menu_path = "Combine; Fillet / Chamfer"
+expect = "One solid body with rounded stud edges."
+tip = ""
+video_at = "07:35"
+
+[[steps]]
+title = "Export the CAD model"
+body = "Click Export and save in a CAD format such as STEP."
+menu_path = "Main button > Export"
+expect = "A CAD file you can open in other software."
+tip = ""
+video_at = "08:35"
 
 [[quiz]]
 q = "Where do you find the Lego block sample?"
@@ -84,6 +116,11 @@ choices = ["File > Recent", "Help > Examples", "It must be downloaded from the w
 answer = 1
 
 [[quiz]]
-q = "Which file type is best for sending the finished model to a CAD program?"
-choices = ["STL", "STEP", "PNG"]
+q = "What does snapping do when you drag an extrude arrow?"
+choices = ["It jumps to the position with the least deviation from the scan", "It deletes the scan", "It rotates the view"]
+answer = 0
+
+[[quiz]]
+q = "Which tool repeats one circle into four evenly spaced studs?"
+choices = ["Combine", "Duplicate entities", "Fillet"]
 answer = 1

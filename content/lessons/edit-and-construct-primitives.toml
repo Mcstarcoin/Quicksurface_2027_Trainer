@@ -8,66 +8,87 @@ difficulty = "beginner"
 summary = "Edit and construct planes, cylinders and spheres."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=edit-and-construct-primitives"
 video = { youtube_id = "epncIW8wprI" }
-tools = ["Edit primitives", "Construct primitives", "Plane", "Cylinder", "Sphere"]
+tools = ["Primitive handles", "Construct", "Lock", "Align to world axis"]
 samples = []
 builtin_example = "Help > Examples > Basic part"
 prereqs = ["extract-primitives"]
 status = "draft"
 
 [[steps]]
-title = "Load the Basic part"
-body = "Open the Basic part and extract a plane and a cylinder."
-menu_path = "Help > Examples > Basic part"
-expect = "The primitives are listed in the model tree."
+title = "Extract a plane and a cylinder"
+body = "Fit a plane and a cylinder on the Basic part."
+menu_path = "Extract Primitives"
+expect = "Both are listed."
 tip = ""
-video_at = ""
+video_at = "00:11"
 
 [[steps]]
-title = "Edit a primitive"
-body = "Double-click a primitive in the model tree to change its values."
+title = "Edit with handles"
+body = "Click a primitive and drag its arrows to resize it. Planes also have rotate and offset controls."
 menu_path = ""
-expect = "A panel shows its position, direction or radius."
+expect = "The primitive changes size or position."
 tip = ""
-video_at = ""
+video_at = "00:38"
 
 [[steps]]
-title = "Round the values"
-body = "Type an exact value, for example a round radius or angle."
+title = "Construct a plane"
+body = "Open Construct and add a plane. Start from a standard plane, or from another plane."
+menu_path = "Construct > Plane"
+expect = "A new plane appears."
+tip = ""
+video_at = "01:19"
+
+[[steps]]
+title = "Offset and tilt it"
+body = "Type an offset (150 mm in the video), then tilt it 45° and rotate it 15° the other way. Apply."
 menu_path = ""
-expect = "The primitive updates to the exact value."
+expect = "A plane at an exact distance and angle."
 tip = ""
-video_at = ""
+video_at = "02:09"
 
 [[steps]]
-title = "Construct an offset plane"
-body = "Create a new plane at a distance from an existing one."
-menu_path = "Primitives > Plane"
-expect = "A parallel plane appears at the given offset."
+title = "Middle or perpendicular planes"
+body = "Use Constructed to make a mid-plane between two planes, or a plane perpendicular to a cylinder."
+menu_path = "Construct > Plane"
+expect = "New planes built from references."
 tip = ""
-video_at = ""
+video_at = "03:08"
 
 [[steps]]
-title = "Construct from other primitives"
-body = "Build a plane through a cylinder axis, or a plane through three points."
-menu_path = "Primitives > Plane"
-expect = "A new plane based on the chosen references."
+title = "Edit and lock"
+body = "Double-click a primitive (or right-click > Edit) to change it. Lock it so it cannot be dragged by accident."
+menu_path = ""
+expect = "A locked plane can resize but not move."
 tip = ""
-video_at = ""
+video_at = "03:48"
 
 [[steps]]
-title = "Construct a cylinder or sphere"
-body = "Make a cylinder or sphere by typed values instead of the mesh."
-menu_path = "Primitives > Cylinder"
-expect = "A primitive that is not fitted to the scan."
+title = "Align a plane to the world axis"
+body = "In the edit dialog choose Align to world axis, then OK."
+menu_path = ""
+expect = "The plane is square in the standard views."
 tip = ""
-video_at = ""
+video_at = "04:53"
+
+[[steps]]
+title = "Construct cylinders, cones and spheres"
+body = "Make a cylinder coincident with another and type a radius (50 in the video). Tick closed or solid for Boolean work. Cones and spheres work the same way."
+menu_path = "Construct > Cylinder"
+expect = "A related cylinder that follows the first one."
+tip = ""
+video_at = "05:30"
 
 [[quiz]]
-q = "How do you change the radius of an extracted cylinder?"
-choices = ["Edit it and type a value", "Re-scan the part", "Export and re-import"]
+q = "How do you open the edit dialog of a primitive?"
+choices = ["Double-click it or right-click > Edit", "Press Export", "Reload the mesh"]
 answer = 0
 
 [[quiz]]
-q = "A constructed primitive is..."
-choices = ["Built from values or other references", "Always fitted to the mesh", "A sketch"]
+q = "What does locking a plane prevent?"
+choices = ["Moving it", "Resizing it", "Seeing it"]
+answer = 0
+
+[[quiz]]
+q = "Why make a cylinder closed or solid?"
+choices = ["So it can be used in Boolean operations", "To change its colour", "To hide it"]
 answer = 0

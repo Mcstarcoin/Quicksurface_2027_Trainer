@@ -8,58 +8,79 @@ difficulty = "beginner"
 summary = "Import meshes from a 3D scanner, simplify the mesh and prepare it as a reference mesh."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=importing-meshes"
 video = { youtube_id = "-AVFknSks_4" }
-tools = ["Import mesh", "Reference mesh", "Mesh simplification"]
+tools = ["Open", "Reduce polygons", "Flip normals", "Point cloud triangulation", "Export mesh"]
 samples = []
 builtin_example = ""
 prereqs = ["environment"]
 status = "draft"
 
 [[steps]]
-title = "Import the scan"
-body = "Import a mesh exported from your 3D scanner (STL, OBJ or PLY)."
-menu_path = "File > Import"
-expect = "The mesh appears in the 3D view and the model tree."
+title = "Open a scan"
+body = "Open a mesh from the welcome screen, the main toolbar or the main button."
+menu_path = "Main button > Open"
+expect = "A file dialog opens."
 tip = ""
-video_at = ""
+video_at = "00:05"
 
 [[steps]]
-title = "Check the size"
-body = "Look at the triangle count in the mesh properties."
+title = "Set the units"
+body = "STL and PLY do not store units, so pick them in the prompt (millimetres in the video)."
 menu_path = ""
-expect = "You know how heavy the scan is."
-tip = "Very dense scans slow down every tool; a few million triangles is usually plenty."
-video_at = ""
+expect = "The mesh appears at the right size."
+tip = ""
+video_at = "00:29"
 
 [[steps]]
-title = "Simplify the mesh"
-body = "Reduce the triangle count while keeping the shape."
-menu_path = "Mesh > Simplify"
-expect = "The triangle count drops and the shape still looks the same."
-tip = ""
-video_at = ""
+title = "Reduce polygons"
+body = "Check the triangle count, then reduce it by a target number or a percentage (10% in the video). Click Preview."
+menu_path = "Scan data > Reduce polygons"
+expect = "A lighter mesh that still looks the same."
+tip = "Dense scans slow every tool down."
+video_at = "01:01"
 
 [[steps]]
-title = "Set it as the reference mesh"
-body = "Make the mesh the reference that all fitting and analysis tools work on."
-menu_path = "Mesh > Set as reference"
-expect = "The mesh is shown as the reference mesh in the model tree."
-tip = ""
-video_at = ""
+title = "Check the deviation"
+body = "Turn on the deviation check to compare the reduced mesh with the original, then click OK."
+menu_path = ""
+expect = "Tiny deviation (about 0.01 mm in the video) means a good reduction."
+tip = "You can keep the original mesh or replace it."
+video_at = "01:57"
 
 [[steps]]
-title = "Save the project"
-body = "Save so the prepared reference mesh is kept."
-menu_path = "File > Save"
-expect = "A project file is written."
+title = "Export the reduced mesh"
+body = "Export it, or right-click it in the tree and choose Export."
+menu_path = "Scan data > Export"
+expect = "A smaller mesh file on disk."
 tip = ""
-video_at = ""
+video_at = "02:40"
+
+[[steps]]
+title = "Fix reversed normals"
+body = "If a mesh shows an unusual colour, its normals are backwards. Flip them."
+menu_path = "Scan data > Flip normals"
+expect = "The mesh changes to the normal colour."
+tip = ""
+video_at = "03:56"
+
+[[steps]]
+title = "Import a point cloud"
+body = "Open a PTX file, tick Convert to mesh and keep the triangulation on automatic, then OK."
+menu_path = "Main button > Open"
+expect = "The points become a triangulated mesh you can use like an STL."
+tip = "Multi-scan PTX files are merged into one mesh."
+video_at = "04:19"
 
 [[quiz]]
-q = "Why simplify a scan before modelling?"
-choices = ["To make tools faster while keeping the shape", "To change the units", "To colour it"]
+q = "Why do STL files ask for units on import?"
+choices = ["They do not store units", "They are always in inches", "They are encrypted"]
 answer = 0
 
 [[quiz]]
-q = "Fitting and analysis tools work on..."
-choices = ["Any mesh in the tree", "The reference mesh", "The last exported file"]
-answer = 1
+q = "A mesh shows an unusual colour after import. What is the fix?"
+choices = ["Flip normals", "Reduce polygons", "Restart"]
+answer = 0
+
+[[quiz]]
+q = "Where is Reduce polygons?"
+choices = ["Scan data menu", "Help menu", "Navigation cube"]
+answer = 0

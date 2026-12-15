@@ -8,74 +8,95 @@ difficulty = "beginner"
 summary = "How to start and activate the software, customise colours and navigate objects on screen."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=environment"
 video = { youtube_id = "WHrNhG8kJzI" }
-tools = ["Activation", "Settings", "Navigation"]
+tools = ["Welcome screen", "Navigation", "Navigation cube", "Settings", "Open"]
 samples = []
 builtin_example = ""
 prereqs = []
 status = "draft"
 
 [[steps]]
-title = "Start the software"
-body = "Launch QUICKSURFACE from the Start menu or desktop shortcut."
+title = "Start and activate"
+body = "Open QUICKSURFACE. If it is not activated yet, follow the activation steps on the QUICKSURFACE website."
 menu_path = ""
-expect = "The main window opens with an empty 3D view."
+expect = "The software starts with all commands available."
 tip = ""
-video_at = ""
+video_at = "00:21"
 
 [[steps]]
-title = "Activate your licence"
-body = "If asked, enter your licence key or start the trial, and connect your dongle if you use one."
+title = "Tour the welcome screen"
+body = "From the welcome screen open a tutorial, a recent file or a new file."
 menu_path = ""
-expect = "The licence dialog closes and all commands are available."
+expect = "You know where to start a project."
 tip = ""
-video_at = ""
+video_at = "00:37"
 
 [[steps]]
 title = "Find the main areas"
-body = "Locate the model tree on the left, the command toolbars at the top and the 3D view in the centre."
+body = "Find the main toolbar at the top and the history tree on the left, which lists features in order for parametric editing."
 menu_path = ""
-expect = "You can point to each area."
+expect = "You can point to the toolbar and the history tree."
 tip = ""
-video_at = ""
+video_at = "00:46"
 
 [[steps]]
-title = "Change the colours"
-body = "Open the settings and change the background and mesh colours to suit you."
-menu_path = "Settings"
-expect = "The 3D view uses your new colours."
-tip = ""
-video_at = ""
-
-[[steps]]
-title = "Load something to look at"
-body = "Open any example so you have an object on screen."
+title = "Load an example"
+body = "Open any example mesh to practise on."
 menu_path = "Help > Examples"
-expect = "A scan appears in the view."
+expect = "A mesh appears in the 3D view."
 tip = ""
-video_at = ""
+video_at = "01:18"
 
 [[steps]]
-title = "Navigate"
-body = "Rotate, pan and zoom the object with the mouse."
+title = "Rotate, pan and zoom"
+body = "Rotate with the middle mouse button, pan with Ctrl + middle mouse, zoom with the wheel or Shift + middle mouse."
 menu_path = ""
-expect = "The object turns, moves and zooms as you drag and scroll."
-tip = "The mouse wheel zooms towards the cursor."
-video_at = ""
+expect = "The object turns, moves and zooms."
+tip = "Zoom goes towards the cursor, so hover over the area you want."
+video_at = "01:33"
 
 [[steps]]
-title = "Use the standard views"
-body = "Switch between front, top and side views and back to fit-all."
+title = "Zoom to fit"
+body = "If you get lost, right-click and choose Zoom to fit, or use the shortcut button."
 menu_path = ""
-expect = "The object snaps to each standard view."
+expect = "The whole object fills the view again."
 tip = ""
-video_at = ""
+video_at = "02:21"
+
+[[steps]]
+title = "Use the navigation cube"
+body = "Click faces of the navigation cube (top right) to look along an axis."
+menu_path = ""
+expect = "The view snaps to that direction."
+tip = "Very handy later when aligning meshes."
+video_at = "02:28"
+
+[[steps]]
+title = "Change navigation and colours"
+body = "Open the options to change navigation (for example a Fusion 360 style) and the display colours and background."
+menu_path = "Settings > Options > Navigation; Settings > Options > Display"
+expect = "The view uses your settings."
+tip = ""
+video_at = "02:46"
+
+[[steps]]
+title = "Know the import formats"
+body = "Open imports meshes (STL, OBJ, PLY), point clouds (PTX, E57, ASC) and existing CAD data."
+menu_path = "Main button > Open"
+expect = "You know which files you can bring in."
+tip = ""
+video_at = "03:30"
 
 [[quiz]]
-q = "Where are meshes, primitives and bodies listed?"
-choices = ["The model tree", "The status bar", "The Help menu"]
+q = "Which mouse button rotates the view by default?"
+choices = ["Left", "Middle", "Right"]
+answer = 1
+
+[[quiz]]
+q = "How do you pan (move) the view?"
+choices = ["Ctrl + middle mouse button", "Alt + left mouse", "Double-click"]
 answer = 0
 
 [[quiz]]
-q = "What does the mouse wheel do in the 3D view?"
-choices = ["Rotates", "Zooms", "Deletes"]
-answer = 1
+q = "Which of these is a point cloud format QUICKSURFACE can open?"
+choices = ["E57", "DOCX", "MP4"]
+answer = 0

@@ -8,7 +8,7 @@ difficulty = "beginner"
 summary = "Cross sections, revolve and extrude shapes, complete the full project."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-3"
 video = { youtube_id = "vsT4MOloAiI" }
-tools = ["Extract primitives", "Cross section", "2D Sketch", "Revolve", "Extrude", "Boolean"]
+tools = ["Extract Primitives", "Align by coordinate system", "2D Sketch", "Fit line", "Auto join", "Revolve", "Trim", "Fit slot", "Extrude", "Cut"]
 samples = []
 builtin_example = "Help > Examples > Basic part"
 prereqs = ["get-started-lesson-1"]
@@ -16,67 +16,99 @@ status = "draft"
 
 [[steps]]
 title = "Load the Basic part"
-body = "Open the Basic part example."
+body = "Open the Basic part example and show the coordinate system."
 menu_path = "Help > Examples > Basic part"
-expect = "A mechanical part scan appears in the view."
+expect = "The scan is visibly not aligned to the axes."
 tip = ""
-video_at = ""
+video_at = "00:14"
 
 [[steps]]
-title = "Find the main references"
-body = "Extract the base plane and the main cylinder axis so you have something to sketch on."
-menu_path = "Primitives > Plane; Primitives > Cylinder"
-expect = "A plane and a cylinder with its axis appear in the model tree."
+title = "Extract aligning primitives"
+body = "In Extract Primitives, select and fit the main cylinder (Create and stay), then a side plane (Create and stay), then the bottom plane (Create)."
+menu_path = "Extract Primitives"
+expect = "A cylinder and two planes are listed in the history tree."
 tip = ""
-video_at = ""
+video_at = "00:39"
 
 [[steps]]
-title = "Cut a cross section"
-body = "Start a 2D sketch on a plane through the cylinder axis and show the mesh cross section."
-menu_path = "Sketch > 2D Sketch"
-expect = "A section line of the scan is drawn on the sketch plane."
+title = "Align the scan"
+body = "Use Align by coordinate system, click the three primitives, then Apply. Hide the primitives afterwards."
+menu_path = "Align > Align by coordinate system"
+expect = "The part sits square to the world axes."
 tip = ""
-video_at = ""
+video_at = "01:19"
 
 [[steps]]
-title = "Draw the profile"
-body = "Trace half of the turned profile with lines and arcs, snapping to the section."
+title = "Start a revolve sketch"
+body = "Open 2D Sketch, switch it to revolved surface, move the section arrow along the body and click Create."
+menu_path = "2D Sketch"
+expect = "A section of the part on a plane through the axis."
+tip = ""
+video_at = "01:51"
+
+[[steps]]
+title = "Fit the profile lines"
+body = "In Extract Primitives use Fit line and brush over each straight part of the section. Click Back and press Auto join."
+menu_path = "Extract Primitives > Fit line"
+expect = "The lines are joined into one profile."
+tip = "Change the brush size if the section is thin or noisy."
+video_at = "02:13"
+
+[[steps]]
+title = "Close the profile on the axis"
+body = "Drag the end line so it reaches the revolve axis, then click OK."
 menu_path = ""
-expect = "A closed half profile that ends on the axis."
+expect = "The sketch is fully defined."
 tip = ""
-video_at = ""
+video_at = "02:49"
 
 [[steps]]
 title = "Revolve"
-body = "Revolve the profile around the cylinder axis."
-menu_path = "Feature > Revolve"
-expect = "A round solid that matches the turned part of the scan."
+body = "Select the sketch and click Revolve, then OK."
+menu_path = "Revolve"
+expect = "A round solid body."
 tip = ""
-video_at = ""
+video_at = "03:06"
 
 [[steps]]
-title = "Extrude the other shapes"
-body = "Sketch the remaining flat features on their planes and extrude or cut them."
-menu_path = "Feature > Extrude"
-expect = "The remaining bosses or cut-outs are added to the body."
-tip = ""
-video_at = ""
+title = "Trim the body"
+body = "Extract the side plane, Ctrl-select it with the body, click Trim and click the pieces to remove."
+menu_path = "Extract Primitives; Trim"
+expect = "Only the wanted part of the revolved body remains."
+tip = "Use reset in the trim command if you remove the wrong piece."
+video_at = "03:27"
 
 [[steps]]
-title = "Join the bodies"
-body = "Unite the bodies into one solid."
-menu_path = "Feature > Boolean"
-expect = "One solid body is listed in the model tree."
+title = "Sketch the slot"
+body = "Extract a plane on the slot face, create a 2D sketch from it, fit a slot and drag it down below the body."
+menu_path = "Extract Primitives; 2D Sketch; Fit slot"
+expect = "A slot shape that overlaps the body."
 tip = ""
-video_at = ""
+video_at = "04:11"
 
 [[steps]]
-title = "Check and export"
-body = "Check the deviation, then export the solid as STEP."
-menu_path = "File > Export"
-expect = "A finished CAD model of the full project."
+title = "Extrude the slot with snapping"
+body = "Extrude the slot sketch and snap one arrow to the plane, then pull the other well past the body."
+menu_path = "Extrude"
+expect = "A slot-shaped solid crossing the main body."
 tip = ""
-video_at = ""
+video_at = "05:08"
+
+[[steps]]
+title = "Cut"
+body = "Select the main body, click Cut and pick the slot body. Click OK."
+menu_path = "Cut"
+expect = "The slot is cut from the part."
+tip = ""
+video_at = "05:33"
+
+[[steps]]
+title = "Inspect"
+body = "Hide the mesh and turn on the environment map."
+menu_path = "Analysis > Environment map"
+expect = "A finished prismatic CAD part."
+tip = ""
+video_at = "06:04"
 
 [[quiz]]
 q = "Which feature turns a half profile into a round part?"
@@ -84,6 +116,11 @@ choices = ["Extrude", "Revolve", "Fit Surface"]
 answer = 1
 
 [[quiz]]
-q = "What is the cross section used for?"
-choices = ["To trace the profile in the sketch", "To delete triangles", "To export the mesh"]
+q = "Why drag the slot sketch below the body before extruding?"
+choices = ["So the cutting body overlaps and cuts cleanly", "To change units", "It is not needed"]
+answer = 0
+
+[[quiz]]
+q = "After fitting separate lines in a sketch, which button connects them?"
+choices = ["Auto join", "Combine", "Trim"]
 answer = 0

@@ -8,58 +8,66 @@ difficulty = "beginner"
 summary = "Create a symmetry plane."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=symmetry-plane"
 video = { youtube_id = "_iK8S8m7t2s" }
-tools = ["Symmetry plane"]
+tools = ["Edit scan", "Symmetry plane", "Align by coordinate system", "Align interactive"]
 samples = []
 builtin_example = "Help > Examples > Aerosol knob"
 prereqs = ["extract-primitives"]
 status = "draft"
 
 [[steps]]
-title = "Load the Aerosol knob"
-body = "Open the Aerosol knob example."
-menu_path = "Help > Examples > Aerosol knob"
-expect = "The knob scan appears."
+title = "Hide the non-symmetric scan"
+body = "In Edit scan, paint over areas that are not part of the symmetric shape and hide them."
+menu_path = "Edit scan > Paintbrush"
+expect = "Only the symmetric part is visible."
 tip = ""
-video_at = ""
+video_at = "00:25"
 
 [[steps]]
-title = "Start the symmetry plane"
-body = "Open the symmetry plane command."
-menu_path = "Primitives > Symmetry plane"
-expect = "The command panel opens."
+title = "Draw a first guess"
+body = "Roughly face the symmetry, then choose Symmetry plane, Define interactive, and draw a line of symmetry."
+menu_path = "Construct > Symmetry plane"
+expect = "The mesh is reflected across your line."
 tip = ""
-video_at = ""
+video_at = "00:47"
 
 [[steps]]
-title = "Give a first guess"
-body = "Pick a starting plane or points roughly through the middle."
+title = "Check with analysis"
+body = "Turn on analysis to see how well the halves match."
 menu_path = ""
-expect = "A rough plane is shown."
+expect = "Colours show the mismatch."
 tip = ""
-video_at = ""
+video_at = "00:56"
 
 [[steps]]
-title = "Compute"
-body = "Let the software find the best symmetry plane."
+title = "Rebuild for best fit"
+body = "Click Rebuild so the software finds the best-fit plane. Fine-tune with the rotate and move tools and the drag strength slider."
 menu_path = ""
-expect = "The plane moves to the true middle of the part."
+expect = "Mostly green colours."
 tip = ""
-video_at = ""
+video_at = "01:12"
 
 [[steps]]
-title = "Use it"
-body = "Keep the plane for alignment or for mirroring features later."
+title = "Create the plane"
+body = "Click Create."
 menu_path = ""
-expect = "The symmetry plane is listed in the model tree."
+expect = "The symmetry plane is in the tree."
 tip = ""
-video_at = ""
+video_at = "01:36"
+
+[[steps]]
+title = "Align to it"
+body = "Use Align by coordinate system on the mesh, Apply and close. Adjust with the Alt key, then Align interactive > As current view."
+menu_path = "Align > Align by coordinate system; Align > Align interactive"
+expect = "The mesh is aligned to the symmetry plane."
+tip = ""
+video_at = "01:47"
 
 [[quiz]]
-q = "What is a symmetry plane used for?"
-choices = ["Mirroring and aligning", "Colouring the mesh", "Saving files"]
+q = "What does Rebuild do?"
+choices = ["Finds the best-fit symmetry plane", "Deletes the plane", "Exports the mesh"]
 answer = 0
 
 [[quiz]]
-q = "The first guess plane should be..."
-choices = ["Roughly through the middle", "Far outside the part", "Exactly right before you start"]
+q = "What colour shows the best match between the halves?"
+choices = ["Green", "Red", "Blue"]
 answer = 0

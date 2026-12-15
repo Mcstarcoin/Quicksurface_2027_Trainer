@@ -8,50 +8,58 @@ difficulty = "beginner"
 summary = "Constrain extracted primitives for correct design intent."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=auto-constrain-primitives"
 video = { youtube_id = "DFbI9UJvLo8" }
-tools = ["Auto constrain", "Primitives"]
+tools = ["Extract Primitives", "Auto constrain"]
 samples = []
 builtin_example = "Help > Examples > Basic part"
 prereqs = ["extract-primitives"]
 status = "draft"
 
 [[steps]]
-title = "Load the Basic part with primitives"
-body = "Open the Basic part and extract a few planes and cylinders."
-menu_path = "Help > Examples > Basic part"
-expect = "Several primitives are listed in the model tree."
+title = "Extract a first primitive"
+body = "Open Extract Primitives, select the geometry and fit it, then Create and stay."
+menu_path = "Extract Primitives"
+expect = "One primitive is created."
 tip = ""
-video_at = ""
+video_at = "00:04"
 
 [[steps]]
-title = "Start auto constrain"
-body = "Open the auto constrain command for primitives."
-menu_path = "Primitives > Auto constrain"
-expect = "A panel with an angle and distance tolerance opens."
+title = "Turn on auto constrain"
+body = "Select the second area (a plane) and switch on Auto constrain."
+menu_path = "Extract Primitives > Auto constrain"
+expect = "The new primitive snaps to the nearest axis, or parallel or perpendicular to others."
 tip = ""
-video_at = ""
+video_at = "00:35"
 
 [[steps]]
-title = "Set the tolerance"
-body = "Choose how close primitives must be to count as parallel, perpendicular or coaxial."
+title = "Check it"
+body = "Turn on the analysis and the coordinate system to confirm the snap."
 menu_path = ""
-expect = "The tolerance is set."
-tip = "Small tolerances avoid forcing features that were really meant to be different."
-video_at = ""
+expect = "The plane lines up with the axis."
+tip = ""
+video_at = "00:52"
 
 [[steps]]
-title = "Apply"
-body = "Run the command."
+title = "Set the tolerances"
+body = "The angle slider (0.5° in the video) and the coincident distance decide when a constraint is applied."
 menu_path = ""
-expect = "Nearly parallel planes become exactly parallel, nearly coaxial cylinders share one axis."
+expect = "Only near-matches are snapped."
 tip = ""
-video_at = ""
+video_at = "01:01"
+
+[[steps]]
+title = "Choose a constraint by hand"
+body = "Override where it snaps, for example make it perpendicular to the first plane, then click Create."
+menu_path = ""
+expect = "The two primitives are exactly perpendicular."
+tip = ""
+video_at = "01:23"
 
 [[quiz]]
-q = "What does auto constrain fix?"
-choices = ["Small angle and position errors between primitives", "Holes in the mesh", "The file name"]
+q = "What does auto constrain do?"
+choices = ["Snaps primitives to axes or makes them parallel or perpendicular to others", "Fills holes", "Exports the part"]
 answer = 0
 
 [[quiz]]
-q = "Why is this called design intent?"
-choices = ["The designer meant faces to be exactly parallel or perpendicular", "It makes the model colourful", "It exports faster"]
+q = "With a 0.5° angle tolerance, a plane 2° off an axis will..."
+choices = ["Not be snapped", "Be snapped", "Be deleted"]
 answer = 0

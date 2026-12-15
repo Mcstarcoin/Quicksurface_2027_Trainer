@@ -8,7 +8,7 @@ difficulty = "beginner"
 summary = "The easiest reverse engineering: load, press a button and get a result with automatic surfacing."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-2"
 video = { youtube_id = "J6wAHjMxChg" }
-tools = ["Auto Surface", "Deviation analysis", "Export"]
+tools = ["Auto Surface", "Environment map", "Export"]
 samples = []
 builtin_example = "Help > Examples > Y shape holder"
 prereqs = ["get-started-lesson-1"]
@@ -20,55 +20,63 @@ body = "Open the Y shape holder example."
 menu_path = "Help > Examples > Y shape holder"
 expect = "The organic Y-shaped scan appears in the view."
 tip = ""
-video_at = ""
+video_at = "00:15"
 
 [[steps]]
-title = "Check the reference mesh"
-body = "Make sure the scan is set as the reference mesh so surfacing tools use it."
+title = "Open Auto Surface"
+body = "Start the Auto Surface command."
+menu_path = "Auto Surface"
+expect = "A panel opens with target quad count, feature details and symmetry."
+tip = ""
+video_at = "00:31"
+
+[[steps]]
+title = "Set the quad count"
+body = "Target quad count sets how many quad patches the software aims for."
 menu_path = ""
-expect = "The mesh is listed as the reference mesh in the model tree."
+expect = "The quad count is set."
 tip = ""
-video_at = ""
+video_at = "00:39"
 
 [[steps]]
-title = "Start automatic surfacing"
-body = "Open the Auto Surface command."
-menu_path = "Surface > Auto Surface"
-expect = "A panel opens with settings for patch count and accuracy."
-tip = ""
-video_at = ""
-
-[[steps]]
-title = "Choose the settings"
-body = "Keep the defaults for a first try, or raise the number of patches for more detail."
+title = "Set feature details"
+body = "Feature details controls how accurately small details are captured."
 menu_path = ""
-expect = "The settings are ready to run."
-tip = "More patches follow the scan more closely but make a heavier model."
-video_at = ""
+expect = "The detail level is set."
+tip = ""
+video_at = "00:53"
 
 [[steps]]
-title = "Run it"
-body = "Press the button to build the surfaces and wait for the result."
+title = "Leave symmetry off"
+body = "Keep symmetry off for this part. On symmetric parts you can set it to a plane such as XZ."
 menu_path = ""
-expect = "A closed set of NURBS patches covers the whole scan."
+expect = "Symmetry is off."
 tip = ""
-video_at = ""
+video_at = "01:02"
 
 [[steps]]
-title = "Check the deviation"
-body = "Turn on the deviation colour map to see how far the surfaces are from the scan."
+title = "Preview and accept"
+body = "Click Preview, wait for the surfaces, then click OK."
 menu_path = ""
-expect = "Mostly green colours mean the surface is close to the scan."
+expect = "A closed surfaced model covers the whole scan."
 tip = ""
-video_at = ""
+video_at = "01:20"
 
 [[steps]]
-title = "Export the result"
-body = "Export the surfaced body as STEP."
-menu_path = "File > Export"
-expect = "A STEP file is saved that a CAD program can open as a solid."
+title = "Inspect the result"
+body = "Hide the mesh, then show an environment map (Stainless steel) to judge the surface quality."
+menu_path = "Analysis > Environment map"
+expect = "Reflections show how smooth the surface is."
 tip = ""
-video_at = ""
+video_at = "01:30"
+
+[[steps]]
+title = "Export"
+body = "Export the model in the format you need."
+menu_path = "Main button > Export"
+expect = "A CAD file of the freeform part."
+tip = ""
+video_at = "01:55"
 
 [[quiz]]
 q = "What does Auto Surface do?"
@@ -76,6 +84,11 @@ choices = ["Draws sketches for you", "Covers the whole scan with surface patches
 answer = 1
 
 [[quiz]]
-q = "What does raising the patch count usually give?"
-choices = ["A closer fit but a heavier model", "A smaller file", "No change"]
+q = "Which setting controls how many small details are captured?"
+choices = ["Target quad count", "Feature details", "Symmetry"]
+answer = 1
+
+[[quiz]]
+q = "What is the environment map used for?"
+choices = ["Checking surface smoothness through reflections", "Importing scans", "Setting units"]
 answer = 0

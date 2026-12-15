@@ -8,58 +8,79 @@ difficulty = "beginner"
 summary = "Create reference lines and points for use in alignment."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reference-geometries"
 video = { youtube_id = "7vQKmMHtUxk" }
-tools = ["Reference line", "Reference point"]
+tools = ["Reference line", "Reference point", "Construct"]
 samples = []
 builtin_example = ""
-prereqs = ["extract-primitives"]
+prereqs = ["edit-and-construct-primitives"]
 status = "draft"
 
 [[steps]]
-title = "Prepare primitives"
-body = "Load a part and extract two planes and a cylinder."
-menu_path = "Help > Examples > Basic part"
-expect = "Primitives are listed in the model tree."
+title = "Find the commands"
+body = "Reference line and reference point are in the primitives menu or under construct primitives."
+menu_path = "Primitives > Reference line; Primitives > Reference point"
+expect = "You can start either command."
 tip = ""
-video_at = ""
+video_at = "00:13"
 
 [[steps]]
-title = "Create a reference line"
-body = "Make a line from the intersection of two planes."
-menu_path = "Primitives > Line"
-expect = "A line appears where the planes meet."
-tip = ""
-video_at = ""
-
-[[steps]]
-title = "Line from a cylinder"
-body = "Make a line from a cylinder axis."
-menu_path = "Primitives > Line"
-expect = "A line along the cylinder axis."
-tip = ""
-video_at = ""
-
-[[steps]]
-title = "Create a reference point"
-body = "Make a point from a line meeting a plane, or a sphere centre."
-menu_path = "Primitives > Point"
-expect = "A point is listed."
-tip = ""
-video_at = ""
-
-[[steps]]
-title = "Keep them for alignment"
-body = "These lines and points can drive alignment in the next module."
+title = "Pick a line mode"
+body = "Choose Typed (enter start and end), Constructed (from primitives) or Average."
 menu_path = ""
-expect = "You have reference geometry ready."
+expect = "The line options are shown."
 tip = ""
-video_at = ""
+video_at = "00:52"
+
+[[steps]]
+title = "Line from two planes"
+body = "In Constructed mode pick two planes."
+menu_path = ""
+expect = "A line on their intersection."
+tip = ""
+video_at = "01:30"
+
+[[steps]]
+title = "Line from a plane and a cylinder"
+body = "Pick a plane then a cylinder: its axis is projected onto the plane."
+menu_path = ""
+expect = "A projected axis line."
+tip = "Reference lines update if the primitives move."
+video_at = "02:09"
+
+[[steps]]
+title = "Average line"
+body = "Use Average and pick several cylinders to get one averaged axis."
+menu_path = ""
+expect = "A more accurate axis line."
+tip = ""
+video_at = "03:02"
+
+[[steps]]
+title = "Point from a line and a plane"
+body = "Create a reference point in Constructed mode and pick a line and a plane."
+menu_path = ""
+expect = "A point at their intersection."
+tip = "Two parallel lines give no point."
+video_at = "04:13"
+
+[[steps]]
+title = "Point from three planes"
+body = "Pick three planes."
+menu_path = ""
+expect = "A point where all three meet."
+tip = "Use points and lines later to build a coordinate system."
+video_at = "05:13"
 
 [[quiz]]
-q = "Two planes that meet give you..."
+q = "Two planes in Constructed mode give you..."
 choices = ["A line", "A sphere", "A mesh"]
 answer = 0
 
 [[quiz]]
-q = "What are reference lines and points used for here?"
-choices = ["Alignment", "Colouring", "Licensing"]
+q = "What does an Average line do?"
+choices = ["Averages the axes of several primitives", "Deletes lines", "Makes a sketch"]
+answer = 0
+
+[[quiz]]
+q = "Why does picking two parallel lines create no point?"
+choices = ["They never intersect", "Lines cannot make points", "It needs a mesh"]
 answer = 0

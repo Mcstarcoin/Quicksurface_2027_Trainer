@@ -8,58 +8,58 @@ difficulty = "beginner"
 summary = "Rotate the object on screen in two different ways."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=rotate-object"
 video = { youtube_id = "eSm0auYFcq0" }
-tools = ["Navigation", "Rotation centre"]
+tools = ["Navigation", "Pivot point", "Settings > Options > Navigation"]
 samples = []
 builtin_example = ""
 prereqs = ["environment"]
 status = "draft"
 
 [[steps]]
-title = "Load an example"
-body = "Open any example mesh."
+title = "Rotate normally"
+body = "Load a mesh and rotate with the middle (or right) mouse button. Watch the small pivot indicator."
 menu_path = "Help > Examples"
-expect = "A scan is shown in the view."
+expect = "The object turns around the pivot point."
 tip = ""
-video_at = ""
+video_at = "00:05"
 
 [[steps]]
-title = "Free rotation"
-body = "Drag with the rotate mouse button to turn the object freely."
+title = "Understand the pivot"
+body = "The pivot is the centre of what is visible, so it moves when you zoom in."
 menu_path = ""
-expect = "The object tumbles in every direction as you drag."
+expect = "The pivot changes as you zoom."
 tip = ""
-video_at = ""
+video_at = "00:25"
 
 [[steps]]
-title = "Set a rotation centre"
-body = "Pick a point on the object to rotate around, so a small detail stays on screen."
+title = "Pick a pivot point"
+body = "Hold Ctrl and the right mouse button on the object to rotate around that point. Click off the object to go back to normal."
 menu_path = ""
-expect = "The object now turns around the point you picked."
-tip = "Handy when zoomed in close to a feature."
-video_at = ""
+expect = "The object turns around the point you picked."
+tip = "Good for keeping a small detail on screen."
+video_at = "00:50"
 
 [[steps]]
-title = "Rotate around a screen axis"
-body = "Use the second rotation method to turn the view around one axis only."
-menu_path = ""
-expect = "The object spins in the screen plane without tumbling."
+title = "Always pick the pivot"
+body = "In the navigation options, set the pivot to Always pick, then click OK."
+menu_path = "Settings > Options > Navigation"
+expect = "Every rotation uses the point under the cursor."
 tip = ""
-video_at = ""
+video_at = "01:14"
 
 [[steps]]
-title = "Reset the view"
-body = "Go back to a standard view and fit all."
-menu_path = ""
-expect = "The whole object is centred again."
-tip = ""
-video_at = ""
+title = "Rotate around the world Z-axis"
+body = "Turn on the coordinate system, then set rotation to Around world Z-axis in the navigation options."
+menu_path = "Settings > Options > Navigation"
+expect = "The object spins parallel to the Z-axis, like a turntable."
+tip = "Useful for buildings and other large scans."
+video_at = "01:53"
 
 [[quiz]]
-q = "Why set a rotation centre on the part?"
-choices = ["To keep a small detail on screen while rotating", "To delete triangles", "To export faster"]
+q = "How do you rotate around a chosen point on the object?"
+choices = ["Hold Ctrl and the right mouse button on it", "Press Delete", "Use Export"]
 answer = 0
 
 [[quiz]]
-q = "How many rotation methods does this lesson show?"
-choices = ["One", "Two", "Five"]
-answer = 1
+q = "Where do you switch rotation to Around world Z-axis?"
+choices = ["Settings > Options > Navigation", "Help > Examples", "Extract Primitives"]
+answer = 0

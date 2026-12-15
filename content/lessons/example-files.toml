@@ -15,40 +15,40 @@ prereqs = ["environment"]
 status = "draft"
 
 [[steps]]
-title = "Open the examples menu"
-body = "Open the list of example meshes that come with the install."
+title = "Open the examples list"
+body = "The starter meshes install with QUICKSURFACE. Open the list from the Help menu."
 menu_path = "Help > Examples"
-expect = "A list of sample parts such as Lego block, Basic part and Aerosol knob."
+expect = "A list of example parts such as Lego block, Basic part and Aerosol knob."
 tip = ""
-video_at = ""
+video_at = "00:23"
 
 [[steps]]
 title = "Load one"
-body = "Pick any example to load it."
+body = "Click Lego block to open it."
+menu_path = "Help > Examples > Lego block"
+expect = "The Lego block mesh opens in the 3D view."
+tip = ""
+video_at = "00:31"
+
+[[steps]]
+title = "Get the bundle if needed"
+body = "If an example is missing, the trainer downloads the example bundle for this lesson. Use Open folder in the lesson header to find it."
 menu_path = ""
-expect = "The example mesh opens in the 3D view."
+expect = "The unzipped example files are on your computer."
 tip = ""
 video_at = ""
 
 [[steps]]
-title = "Get the bundle"
-body = "If an example is missing, let the trainer download the example bundle for this lesson."
-menu_path = ""
-expect = "The trainer shows the folder where the files were unzipped."
-tip = "Use Open folder in the lesson header to find them."
-video_at = ""
-
-[[steps]]
-title = "Import from the bundle"
-body = "Import one mesh from the downloaded folder."
-menu_path = "File > Import"
-expect = "The mesh appears in the view, the same as from the menu."
+title = "Open a file from the bundle"
+body = "Open one mesh from the downloaded folder."
+menu_path = "Main button > Open"
+expect = "The mesh appears, the same as from the menu."
 tip = ""
 video_at = ""
 
 [[quiz]]
 q = "Where are the built-in example meshes?"
-choices = ["Help > Examples", "Settings > Colours", "Feature > Extrude"]
+choices = ["Help > Examples", "Settings > Options", "Extrude"]
 answer = 0
 
 [[quiz]]

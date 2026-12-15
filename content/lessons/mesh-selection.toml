@@ -8,66 +8,87 @@ difficulty = "beginner"
 summary = "Use brush tools to select areas of interest on the reference mesh."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-selection"
 video = { youtube_id = "bxA_NgoXNyc" }
-tools = ["Mesh selection", "Brush", "Smart selection"]
+tools = ["Mesh edit", "Magic wand", "Freehand brush", "Rectangle selection", "Isolate", "Saved selections"]
 samples = ["basic_part_STL"]
 builtin_example = ""
 prereqs = ["importing-meshes"]
 status = "draft"
 
 [[steps]]
-title = "Import the sample"
-body = "Import the basic part STL downloaded for this lesson."
-menu_path = "File > Import"
-expect = "The part scan appears."
+title = "Open the mesh edit tool"
+body = "Open the sample basic part and choose the mesh edit tool."
+menu_path = "Edit scan"
+expect = "The selection tools appear."
 tip = ""
-video_at = ""
+video_at = "00:27"
 
 [[steps]]
-title = "Brush select"
-body = "Paint over an area with the brush."
-menu_path = ""
-expect = "Painted triangles turn the selection colour."
+title = "Use the magic wand"
+body = "Click an area. Adjust the sensitivity slider, or Ctrl + mouse wheel."
+menu_path = "Edit scan > Magic wand"
+expect = "The selection grows until sharp edges."
 tip = ""
-video_at = ""
+video_at = "00:44"
 
 [[steps]]
-title = "Change brush size"
-body = "Make the brush bigger or smaller."
+title = "Clear the selection"
+body = "Use the deselect icon or right-click > Deselect all."
 menu_path = ""
-expect = "The circle around the cursor changes size."
+expect = "Nothing is selected."
 tip = ""
-video_at = ""
+video_at = "02:03"
 
 [[steps]]
-title = "Deselect"
-body = "Paint again with the deselect option to remove triangles."
-menu_path = ""
-expect = "Those triangles return to normal colour."
+title = "Paint with the freehand brush"
+body = "Paint over the area. Ctrl + wheel changes brush size. Hold Alt and paint to remove."
+menu_path = "Edit scan > Freehand"
+expect = "Painted triangles are selected or removed."
 tip = ""
-video_at = ""
+video_at = "02:21"
 
 [[steps]]
-title = "Smart selection"
-body = "Use the curvature-aware selection to grow over one face up to its edges."
+title = "Try lasso, line and rectangle"
+body = "Use freeform lasso, line, or rectangle selection. Turn on Select through to select hidden back faces too."
 menu_path = ""
-expect = "The selection stops at sharp edges."
-tip = "Great for clean primitive extraction."
-video_at = ""
+expect = "Large regions are selected at once."
+tip = ""
+video_at = "03:07"
 
 [[steps]]
-title = "Clear"
-body = "Clear the whole selection."
+title = "Grow, shrink, isolate and hide"
+body = "Use enlarge and shrink, Isolate to show only the selection, Hide to hide it, and Inverse selection."
 menu_path = ""
-expect = "No triangles are selected."
+expect = "You can focus on any part of the mesh."
 tip = ""
-video_at = ""
+video_at = "04:36"
+
+[[steps]]
+title = "Save selection states"
+body = "Isolate an area and save it with a name. Double-click it later to recall it."
+menu_path = ""
+expect = "Named selections you can switch between."
+tip = "Ctrl+Q selects everything."
+video_at = "06:50"
+
+[[steps]]
+title = "Use the selection in a sketch"
+body = "Create a 2D section with an area selected."
+menu_path = "2D Sketch"
+expect = "The section cuts only through the selected area."
+tip = ""
+video_at = "08:34"
 
 [[quiz]]
-q = "Why stop a selection at sharp edges?"
-choices = ["To get clean primitive fits", "To make the file smaller", "To change colours"]
+q = "How do you remove triangles from a freehand selection?"
+choices = ["Hold Alt and paint", "Press Delete twice", "Restart"]
 answer = 0
 
 [[quiz]]
-q = "How do you remove triangles from a selection?"
-choices = ["Paint with deselect", "Delete the mesh", "Restart the software"]
+q = "What does Select through do?"
+choices = ["Also selects triangles behind the visible surface", "Exports the selection", "Rotates the view"]
+answer = 0
+
+[[quiz]]
+q = "What is the shortcut to select everything?"
+choices = ["Ctrl+Q", "Ctrl+S", "F5"]
 answer = 0

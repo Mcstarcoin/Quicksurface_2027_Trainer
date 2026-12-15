@@ -8,7 +8,7 @@ difficulty = "beginner"
 summary = "Create basic primitives like planes, cylinders and spheres."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extract-primitives"
 video = { youtube_id = "AO-PfFuymxg" }
-tools = ["Extract primitives", "Plane", "Cylinder", "Sphere", "Mesh selection"]
+tools = ["Extract Primitives", "Magic wand", "Freehand selection", "Deviation analysis", "Isolate"]
 samples = []
 builtin_example = "Help > Examples > Basic part"
 prereqs = ["importing-meshes"]
@@ -18,48 +18,77 @@ status = "draft"
 title = "Load the Basic part"
 body = "Open the Basic part example."
 menu_path = "Help > Examples > Basic part"
-expect = "The part scan appears in the view."
-tip = ""
-video_at = ""
+expect = "The part scan appears."
+tip = "Primitives are what you use to align the scan in space."
+video_at = "00:06"
 
 [[steps]]
-title = "Extract a plane"
-body = "Start the plane command and brush over a flat face."
-menu_path = "Primitives > Plane"
-expect = "A plane is fitted to the face and added to the model tree."
+title = "Open Extract Primitives"
+body = "Start Extract Primitives from the main toolbar."
+menu_path = "Extract Primitives"
+expect = "The selection tools and primitive types are shown."
 tip = ""
-video_at = ""
+video_at = "00:38"
 
 [[steps]]
-title = "Extract a cylinder"
-body = "Start the cylinder command and brush over a round hole or boss."
-menu_path = "Primitives > Cylinder"
-expect = "A cylinder with its axis is fitted and listed."
+title = "Select a flat face with the magic wand"
+body = "Click the face and raise the angle tolerance slider until the whole face is covered."
+menu_path = "Extract Primitives > Magic wand"
+expect = "The face is highlighted up to its edges."
 tip = ""
-video_at = ""
+video_at = "00:46"
 
 [[steps]]
-title = "Extract a sphere"
-body = "Brush over a spherical area if the part has one."
-menu_path = "Primitives > Sphere"
-expect = "A sphere with its centre point is listed."
+title = "Fit a plane"
+body = "Click the plane type, then Create and stay."
+menu_path = ""
+expect = "A best-fit plane is created and the tool stays open."
 tip = ""
-video_at = ""
+video_at = "01:19"
+
+[[steps]]
+title = "Fit a cylinder"
+body = "Magic-wand the curved area and choose cylinder. Use the freehand tool for awkward areas."
+menu_path = ""
+expect = "A cylinder is created."
+tip = ""
+video_at = "01:36"
 
 [[steps]]
 title = "Check the fit"
-body = "Read the fit error shown for each primitive."
+body = "Turn on the analysis tool to see the deviation map of each primitive."
 menu_path = ""
-expect = "Small errors mean the selection was clean."
-tip = "If the error is high, reselect without the edge triangles."
-video_at = ""
+expect = "Colours show noise and any tilt."
+tip = "Real parts usually need exact parallel or perpendicular faces; that is the next lessons."
+video_at = "01:58"
+
+[[steps]]
+title = "Learn the other selection tools"
+body = "Try the paintbrush, rectangle and pen tools, plus expand and shrink, and Isolate to hide what you do not need."
+menu_path = ""
+expect = "You can pick the best tool for each area."
+tip = ""
+video_at = "03:12"
+
+[[steps]]
+title = "Fit a sphere and a cone"
+body = "On the practice project, fit a sphere and a cylinder with the magic wand, and a cone with the freehand tool, checking each one."
+menu_path = ""
+expect = "Three more primitives are created."
+tip = ""
+video_at = "04:32"
 
 [[quiz]]
-q = "What do you select to extract a primitive?"
-choices = ["An area of the reference mesh", "A sketch", "A STEP file"]
+q = "Which tool selects a whole face based on curvature?"
+choices = ["Magic wand", "Rectangle", "Export"]
 answer = 0
 
 [[quiz]]
-q = "A high fit error usually means..."
-choices = ["The selection included triangles from other faces", "The part is perfect", "The units are wrong"]
+q = "What does Create and stay do?"
+choices = ["Creates the primitive and keeps the tool open", "Closes without saving", "Deletes the selection"]
+answer = 0
+
+[[quiz]]
+q = "What does Isolate do?"
+choices = ["Hides the parts of the mesh you do not need", "Deletes the mesh", "Exports it"]
 answer = 0
