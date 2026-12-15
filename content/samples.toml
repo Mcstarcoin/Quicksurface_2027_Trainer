@@ -5,167 +5,167 @@
 [[sample]]
 id = "examplesfiles"
 urls = ["https://www.quicksurface3d.com/samples/examplesfiles.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "bfa2f46c76b9231acdf7322ebd242a223a1acfa57d40ae6d5a2cb101d1492aa1"
+size_bytes = 109137741
 
 [[sample]]
 id = "basic_part_STL"
 urls = ["http://www.mesh2surface.com/samples/basic_part_STL.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "abd618dbdc9c02ef87379fcda8b2b662e93abd16757e58a3214eee2524bccf51"
+size_bytes = 7285880
 
 [[sample]]
 id = "aerosol_knob"
 urls = ["https://www.mesh2surface.com/samples/aerosol_knob.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "c0c021fd02e0818917588865bf9bd4ef9069a6e178d0f57177f8b761c1559abe"
+size_bytes = 8132228
 
 [[sample]]
 id = "npointsalign"
 urls = ["https://www.mesh2surface.com/samples/npointsalign.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "4dee185902fa5751af386b94837d32f1002a1d3a4089890dcc31d057deb12f2a"
+size_bytes = 7310298
 
 [[sample]]
 id = "mill_turn_QSF"
 urls = ["http://www.mesh2surface.com/samples/mill_turn_QSF.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "050117be77456cff1902249e3187924738ea4e34319f9da2b015ae6515e8c456"
+size_bytes = 1972821
 
 [[sample]]
 id = "watch_QSF"
 urls = ["http://www.mesh2surface.com/samples/watch_QSF.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "4c8062a1ec23e58618d2133cf9053f3b4b023755b28a64c0aafa8a0866cf7226"
+size_bytes = 3193918
 
 [[sample]]
 id = "thread_tutorial"
 urls = ["http://www.quicksurface3d.com/samples/thread_tutorial.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "581be5fe89f383c7d04f7b20ab3a70d7e51b5dd5346b7bc5a26c11bdcc38d669"
+size_bytes = 1821994
 
 [[sample]]
 id = "mechanicalpart"
 urls = ["https://www.mesh2surface.com/samples/mechanicalpart.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "5864d703eac228dcb194ac75f93d847152b90048916fdd0ef0f44bc9b8dd59db"
+size_bytes = 17318696
 
 [[sample]]
 id = "plasticcap2"
 urls = ["https://www.quicksurface.com/samples/plasticcap2.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "b1d729612aae1709c00e6b234cf592ad211fbaf250a8a6f4de8090a7869e42c0"
+size_bytes = 2628484
 
 [[sample]]
 id = "cardoor"
 urls = ["https://www.quicksurface.com/samples/cardoor.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "16f10d74f507acc6ccb644522a2c92008421841c91ee20f256f812a3f5c64e0a"
+size_bytes = 1275266
 
 [[sample]]
 id = "turbine"
 urls = ["https://www.mesh2surface.com/samples/turbine.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "4e896aac8d6dbb1b7b64f036d924a43024a7dabe2f349e874c3fd21afe54ade2"
+size_bytes = 2527033
 
 [[sample]]
 id = "Z900_Cowl"
 urls = ["https://www.quicksurface.com/samples/Z900_Cowl.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "c9b4b2e2b2dc01653a3e3d251fae44755f09c19cdf46c12ab3d179e1dfd6b759"
+size_bytes = 126475259
 
 [[sample]]
 id = "HubCap_Wheel_Truck"
 urls = ["https://www.quicksurface.com/samples/HubCap_Wheel_Truck.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "006dacd7dfeffa0fd68596792bfbd8c4024068b5bd32c77f6d5e84c9af064709"
+size_bytes = 24353337
 
 [[sample]]
 id = "radio_panel"
 urls = ["https://www.quicksurface.com/samples/radio_panel.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "f4442651aac0a275f170ddbda2f4caebae98661b98272ce7340d5ea5aa9b1131"
+size_bytes = 17938344
 
 [[sample]]
 id = "shifter_knob_mesh"
 urls = ["https://www.quicksurface.com/samples/shifter_knob_mesh.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "eacbf5873f71b2d672e4b9b5f7ce3e88b20767686e825f5d39c6bf5a88e0d74b"
+size_bytes = 1313548
 
 [[sample]]
 id = "nozzle_prototype"
 urls = ["https://www.quicksurface.com/samples/nozzle_prototype.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "dc213b845f57211d617046a3623a1ac94a75c724e09c54a24353301713688a8c"
+size_bytes = 1289060
 
 [[sample]]
 id = "MotorCasing"
 urls = ["https://www.quicksurface.com/samples/MotorCasing.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "ee983b8efed1c98fe46df60eb1b973e30974848768ab01e342cf1f028a3c84d9"
+size_bytes = 152067367
 
 [[sample]]
 id = "bosch_battery"
 urls = ["https://www.quicksurface.com/samples/bosch_battery.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "5926e971c9fd20531c8640772d7afd58c55807e3fc9ead56b91da5616e0e20b2"
+size_bytes = 10916020
 
 [[sample]]
 id = "rim_insert"
 urls = ["https://www.quicksurface.com/samples/rim_insert.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "1cb57557f29bb193115d980491d31adce7db4b2f85a215154cb68029169d706e"
+size_bytes = 55219236
 
 [[sample]]
 id = "variable_thread"
 urls = ["https://www.quicksurface.com/samples/variable_thread.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "6884ce8078f36d390a60e84e080b5c16bb6b663e6d7d546a1c5e779d2ae489ca"
+size_bytes = 2505042
 
 [[sample]]
 id = "spindle"
 urls = ["https://www.quicksurface.com/samples/spindle.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "2447f39258dbe72861cbf4310b46908ee458428f5012bf76d093aa01d3990ddd"
+size_bytes = 66057369
 
 [[sample]]
 id = "coolant_outlet_flange"
 urls = ["https://www.quicksurface.com/samples/coolant_outlet_flange.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "8ec958bc2df407a2748a03cd8c31025275f85696dd9cabddd8ad8d95f02be73f"
+size_bytes = 23983345
 
 [[sample]]
 id = "bmw_steering_wheel"
 urls = ["https://www.quicksurface.com/samples/bmw_steering_wheel.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "ccf4fd94885a7a31ef691616a1fc869e9993dd977bd30300983833f8a205f9e8"
+size_bytes = 14478152
 
 [[sample]]
 id = "hydraulic_fitting"
 urls = ["https://www.quicksurface.com/samples/hydraulic_fitting.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "8d4f522a1247c8896fa0d2149afe7ace11a8eeafb9bdbb67672f7b00496072c8"
+size_bytes = 17179142
 
 [[sample]]
 id = "carmirrorbracket"
 urls = ["https://www.quicksurface3d.com/samples/carmirrorbracket.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "2886ddceb9b28bb03fa573fec7b42d6613cdef3c60d42cc0ed38532856946264"
+size_bytes = 4401521
 
 [[sample]]
 id = "bumper_insert"
 urls = ["https://www.quicksurface.com/samples/bumper_insert.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "f0f8eceaeb48ec89e7ecab4dbe7e3946b996237b8a6c2c736a402c55fa7f8d1e"
+size_bytes = 33833405
 
 [[sample]]
 id = "Impellerv2_mesh"
 urls = ["https://www.quicksurface.com/samples/Impellerv2_mesh.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "6ab6780f6b057704fed742caca90e6f610d6f32e1401d744157c63b84b102460"
+size_bytes = 48655427
 
 [[sample]]
 id = "Bracket2"
 urls = ["https://www.quicksurface.com/samples/Bracket2.zip"]
-sha256 = ""
-size_bytes = 0
+sha256 = "c0d59c098c1aad24240e870109d6850890961098aff182e4735f4da90d085760"
+size_bytes = 683809
