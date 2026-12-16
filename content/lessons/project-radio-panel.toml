@@ -1,0 +1,178 @@
+slug = "project-radio-panel"
+title = "Project: radio panel"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 121
+minutes = 102
+difficulty = "advanced"
+summary = "Rebuild a radio panel in two parts."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=radio-panel-part1"
+video = { youtube_id = "FqcRCmPKMag" }
+tools = ["Symmetry plane", "Align", "Fit surface", "2D sketch", "Extrude", "Duplicate", "Offset", "Loft", "Fill surface", "Plane", "Trim", "Fillet", "Mirror", "Fit rectangle", "Align by coordinate system", "Clipping box", "Extract primitives", "Cut"]
+samples = ["radio_panel"]
+builtin_example = ""
+prereqs = ["project-wheel-caps"]
+replaces = ["radio-panel-part1", "radio-panel-part2"]
+status = "draft"
+
+[[parts]]
+title = "Radio Panel (PART1)"
+youtube_id = "FqcRCmPKMag"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=radio-panel-part1"
+minutes = 69
+
+[[parts]]
+title = "Radio Panel (PART2)"
+youtube_id = "rYf14UrFdkE"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=radio-panel-part2"
+minutes = 33
+
+[[steps]]
+title = "Align"
+body = "Align the panel and check symmetry (0.1 mm): the interlocking tabs are spot on."
+menu_path = "Symmetry plane, Align"
+expect = "An aligned panel."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Main surfaces"
+body = "Fit the top surface, then sketch sections (sketch assist helps) for the vertical walls."
+menu_path = "Fit surface, 2D sketch, Extrude"
+expect = "The basic block."
+tip = ""
+video_at = "03:30"
+part = 0
+
+[[steps]]
+title = "Tricky edge"
+body = "The edge starts as a fillet and becomes sharp. Duplicate surfaces, offset the top (0.65), loft and use Fill surface with tangent/contact edges."
+menu_path = "Duplicate, Offset, Loft, Fill surface"
+expect = "A natural-looking edge."
+tip = ""
+video_at = "10:30"
+part = 0
+
+[[steps]]
+title = "Planes for walls"
+body = "Fit planes constrained parallel to XZ; duplicate and move one lower."
+menu_path = "Extract primitives > Plane"
+expect = "Wall planes."
+tip = ""
+video_at = "28:00"
+part = 0
+
+[[steps]]
+title = "Trim"
+body = "Trim everything until it says single surface."
+menu_path = "CAD > Trim"
+expect = "One surface."
+tip = ""
+video_at = "31:30"
+part = 0
+
+[[steps]]
+title = "Side details"
+body = "Make planes for cross-sections, fit entities, fillet (0.9, 0.5 mm)."
+menu_path = "2D sketch, Fillet"
+expect = "Side features."
+tip = ""
+video_at = "35:00"
+part = 0
+
+[[steps]]
+title = "Many cut-outs"
+body = "Sketch each slot (dimensions differ, so no pattern), extrude with 1° draft and trim into cutters."
+menu_path = "2D sketch, Extrude > Draft"
+expect = "Cutter bodies."
+tip = ""
+video_at = "45:30"
+part = 0
+
+[[steps]]
+title = "Symmetric cut-out"
+body = "Sketch, extrude up to a surface, mirror and cut. Add small fillets (0.5, 0.15 mm)."
+menu_path = "Extrude, Mirror, Cut, Fillet"
+expect = "The finished panel."
+tip = ""
+video_at = "56:00"
+part = 0
+
+[[steps]]
+title = "Goal"
+body = "Use the panel from part 1 and fit a new controller into it."
+menu_path = ""
+expect = "Context."
+tip = "Watch part 1 first."
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Find the centre"
+body = "Fit a plane on the controller front, sketch and fit a rectangle to find the centre."
+menu_path = "Plane, Fit rectangle"
+expect = "Controller reference geometry."
+tip = ""
+video_at = "01:40"
+part = 1
+
+[[steps]]
+title = "Position the scan"
+body = "Align the controller scan to the panel (front plane, inverted); use a clipping box to check against the panel."
+menu_path = "Align, Clipping box"
+expect = "The controller sits where it should."
+tip = "Keep the panel's coordinate system for injection moulding."
+video_at = "05:00"
+part = 1
+
+[[steps]]
+title = "Model the controller"
+body = "Recreate the controller's body from primitives with a slightly smaller fillet (3.5)."
+menu_path = "Extract primitives, Extrude"
+expect = "The controller volume."
+tip = ""
+video_at = "10:00"
+part = 1
+
+[[steps]]
+title = "Make the seat"
+body = "Outline and offset by 1.5 mm, extrude up to the panel plane, trim with planes and merge."
+menu_path = "Offset, Extrude, Trim"
+expect = "A seat block."
+tip = ""
+video_at = "15:00"
+part = 1
+
+[[steps]]
+title = "Clearance and cut"
+body = "Offset surfaces 0.1 mm for clearance and cut the block from the panel."
+menu_path = "Offset, Cut"
+expect = "The controller seat."
+tip = ""
+video_at = "21:40"
+part = 1
+
+[[steps]]
+title = "Opening and lip"
+body = "Offset 1.5 mm for a lip, cut the opening, loft a new transition surface and replace faces."
+menu_path = "Offset, Loft, Surfaces to solid"
+expect = "A clean opening."
+tip = ""
+video_at = "25:00"
+part = 1
+
+[[quiz]]
+q = "Why not pattern the slots here?"
+choices = ["Patterns need a mesh", "Patterns are slower", "Their dimensions differ"]
+answer = 2
+
+[[quiz]]
+q = "Why add a small offset to the seat?"
+choices = ["To make it heavier", "For clearance so the controller fits", "It's required by STEP"]
+answer = 1
+
+[[quiz]]
+q = "Fill surface edges can be set to..."
+choices = ["Only sharp", "Hidden", "Tangent or contact"]
+answer = 2

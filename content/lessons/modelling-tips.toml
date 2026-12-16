@@ -1,0 +1,340 @@
+slug = "modelling-tips"
+title = "Modelling tips"
+module = "tips"
+site_group = "Tips and tricks"
+order = 92
+minutes = 18
+difficulty = "intermediate"
+summary = "Short tips for everyday modelling: where to start, history, diameters, axes, extrusions and arcs."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=how-to-start"
+video = { youtube_id = "2oW_GLeKxBY" }
+tools = ["Mesh selection", "Revolved surface", "Stacked sections", "Free form", "Circular pattern", "Trim", "Edit feature", "History tree", "Settings > Options", "Display diameter", "Fit cylinder", "Magic wand", "Plane", "2D sketch", "Extruded surface", "Optimize to selection", "Line", "Tangent arc"]
+samples = []
+builtin_example = ""
+prereqs = []
+replaces = ["how-to-start", "parametric-history-based-modelling", "diameter-or-radius", "choosing-the-right-axis-for-Revolved-surface", "use-extruded-surface", "optimised-position-of-the-end-planar-surfaces-of-extruded-surface", "create-tangent-arc-between-two-non-intersecting-circles"]
+status = "draft"
+
+[[parts]]
+title = "How to start"
+youtube_id = "2oW_GLeKxBY"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=how-to-start"
+minutes = 3
+
+[[parts]]
+title = "Parametric History Based Modelling"
+youtube_id = "NCD_Q1DC5CI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=parametric-history-based-modelling"
+minutes = 3
+
+[[parts]]
+title = "Diameter or radius?"
+youtube_id = "EjSlDkv-fOQ"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=diameter-or-radius"
+minutes = 2
+
+[[parts]]
+title = "Choosing the right axis for Revolved surface"
+youtube_id = "z4ZibsvEQ5M"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=choosing-the-right-axis-for-Revolved-surface"
+minutes = 3
+
+[[parts]]
+title = "Use Extruded Surface"
+youtube_id = "d-huELNpPRg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=use-extruded-surface"
+minutes = 3
+
+[[parts]]
+title = "Optimised position of the end planar surfaces of extruded surface"
+youtube_id = "yyWcCB0YAGI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=optimised-position-of-the-end-planar-surfaces-of-extruded-surface"
+minutes = 3
+
+[[parts]]
+title = "Create tangent arc between two non-intersecting circles"
+youtube_id = "QD5xzgJgleE"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=create-tangent-arc-between-two-non-intersecting-circles"
+minutes = 1
+
+[[steps]]
+title = "Study the part"
+body = "Load the scan (a wheel here), go to top view and look for the main shape and repeated elements."
+menu_path = "View > Top"
+expect = "You see a revolved body with repeated spokes."
+tip = "Plan before you click."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Revolve the main body"
+body = "Select the area, fit a revolved surface sketch, and use stacked sections (try 100) for a better profile."
+menu_path = "2D sketch > Revolved, Stacked sections"
+expect = "One profile represents the whole body."
+tip = ""
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Build one repeated element"
+body = "Model just one of the repeated features (a sphere, or a free form patch)."
+menu_path = "Extract primitives / Free form"
+expect = "One instance of the feature."
+tip = "Never model every copy by hand."
+video_at = "01:30"
+part = 0
+
+[[steps]]
+title = "Pattern it"
+body = "Use a circular pattern with the right count (16 here), Preview, OK."
+menu_path = "CAD > Circular pattern"
+expect = "All instances in place."
+tip = ""
+video_at = "02:15"
+part = 0
+
+[[steps]]
+title = "Trim"
+body = "Select everything, hide the mesh, Trim and click away what you don't need."
+menu_path = "CAD > Trim"
+expect = "The finished solid."
+tip = ""
+video_at = "02:45"
+part = 0
+
+[[steps]]
+title = "Find a feature"
+body = "In a finished model, click a small cylinder to find it in the tree."
+menu_path = "Objects explorer"
+expect = "The cylinder is highlighted."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Change a parameter"
+body = "Edit it: a radius of 8.1005 mm can't be made, so set exactly 8 mm and Apply."
+menu_path = "Right-click > Edit"
+expect = "Every later feature rebuilds with the new size."
+tip = "Parametric = change parameters; history = features depend on earlier ones."
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Try again"
+body = "Edit it once more (9 mm) and OK."
+menu_path = "Right-click > Edit"
+expect = "A completely new model, no rework."
+tip = ""
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Edit free form too"
+body = "Edit the free form grip surface and make it bigger, then Close."
+menu_path = "Right-click > Edit"
+expect = "The hybrid model rebuilds around the new shape."
+tip = ""
+video_at = "01:30"
+part = 1
+
+[[steps]]
+title = "Open Options"
+body = "Go to Settings > Options."
+menu_path = "Settings > Options"
+expect = "The options dialog opens."
+tip = ""
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Choose diameter or radius"
+body = "In the display options choose whether circles and cylinders show their diameter or radius."
+menu_path = "Options > Display"
+expect = "Your choice is saved."
+tip = "Drawings usually use diameter."
+video_at = "00:45"
+part = 2
+
+[[steps]]
+title = "Check a cylinder"
+body = "Edit a cylinder or sketch circle."
+menu_path = "Right-click > Edit"
+expect = "The size shows as diameter or radius, as chosen."
+tip = ""
+video_at = "01:30"
+part = 2
+
+[[steps]]
+title = "Start a revolved sketch"
+body = "On an aligned part, start a revolved surface sketch: it uses the Z axis by default."
+menu_path = "2D sketch > Revolved"
+expect = "A section appears."
+tip = ""
+video_at = "00:00"
+part = 3
+
+[[steps]]
+title = "See the problem"
+body = "Turn on stacked sections: the sections don't line up."
+menu_path = "Stacked sections"
+expect = "Scattered profiles."
+tip = "It isn't a bug."
+video_at = "00:45"
+part = 3
+
+[[steps]]
+title = "Find the real axis"
+body = "Fit a cylinder: its axis is not on Z."
+menu_path = "Extract primitives > Cylinder"
+expect = "The true axis of revolution."
+tip = ""
+video_at = "01:15"
+part = 3
+
+[[steps]]
+title = "Use the cylinder as reference"
+body = "Pick the cylinder as the revolve axis and try stacked sections again (even 200)."
+menu_path = "Revolved > Axis = cylinder"
+expect = "All sections overlap neatly."
+tip = ""
+video_at = "01:30"
+part = 3
+
+[[steps]]
+title = "Don't fit primitives here"
+body = "Fitting planes and a cylinder to this rounded profile gives a messy result. Delete them."
+menu_path = "Extract primitives"
+expect = "You see why primitives fail here."
+tip = ""
+video_at = "00:00"
+part = 4
+
+[[steps]]
+title = "Make a plane"
+body = "Magic wand the bottom face, fit a plane, constrain it perpendicular to the bottom."
+menu_path = "Magic wand > Plane"
+expect = "A sketch plane."
+tip = ""
+video_at = "00:45"
+part = 4
+
+[[steps]]
+title = "Sketch the profile"
+body = "Make a sketch on that plane with several sections; Shift-extract lines, add a tangent arc, Ctrl-pick to connect."
+menu_path = "2D sketch"
+expect = "A closed profile."
+tip = ""
+video_at = "01:30"
+part = 4
+
+[[steps]]
+title = "Extrude and trim"
+body = "Extrude it, extend the plane, hide the mesh and trim the main body with the pieces."
+menu_path = "Extruded surface, CAD > Trim"
+expect = "The right shape, still editable."
+tip = ""
+video_at = "02:15"
+part = 4
+
+[[steps]]
+title = "Extrude a profile"
+body = "Make an extruded surface from a sketch to cut from a revolved body."
+menu_path = "Extruded surface"
+expect = "Two end handles you can drag."
+tip = ""
+video_at = "00:00"
+part = 5
+
+[[steps]]
+title = "Snap an end"
+body = "Edit it and pick a point on the CAD model for the top."
+menu_path = "Right-click > Edit"
+expect = "The top end sits on the surface."
+tip = ""
+video_at = "00:30"
+part = 5
+
+[[steps]]
+title = "Select the flat area"
+body = "For the bottom, use mesh selection to pick the whole flat area of the mesh."
+menu_path = "Mesh selection"
+expect = "Many points describe the face."
+tip = "More points = better fit."
+video_at = "01:00"
+part = 5
+
+[[steps]]
+title = "Optimize"
+body = "Edit the extrusion and press Optimize to selection > Bottom plane."
+menu_path = "Extruded surface > Optimize"
+expect = "The bottom end fits the selected mesh."
+tip = ""
+video_at = "01:30"
+part = 5
+
+[[steps]]
+title = "Cut"
+body = "Cut the extrusion from the main body."
+menu_path = "CAD > Cut"
+expect = "An accurate result."
+tip = ""
+video_at = "02:00"
+part = 5
+
+[[steps]]
+title = "Add a helper line"
+body = "In a sketch with two separate circles, draw a rough line across both."
+menu_path = "2D sketch > Line"
+expect = "A line cutting the circles."
+tip = ""
+video_at = "00:00"
+part = 6
+
+[[steps]]
+title = "Trim into arcs"
+body = "Use Trim to delete the unwanted circle parts and the line."
+menu_path = "2D sketch > Trim"
+expect = "Two open arcs."
+tip = ""
+video_at = "00:20"
+part = 6
+
+[[steps]]
+title = "Connect with a tangent arc"
+body = "Pick Tangent arc and join the two arcs, then drag it into place."
+menu_path = "2D sketch > Tangent arc"
+expect = "A smooth fillet between the circles."
+tip = ""
+video_at = "00:35"
+part = 6
+
+[[quiz]]
+q = "What is the first thing to do with a new scan?"
+choices = ["Study it to find the main shape and repeated features", "Export it", "Reduce polygons"]
+answer = 0
+
+[[quiz]]
+q = "What does \"history based\" mean?"
+choices = ["Files keep a backup", "You can undo forever", "Each feature builds on earlier ones, so edits ripple through"]
+answer = 2
+
+[[quiz]]
+q = "Where do you switch between diameter and radius display?"
+choices = ["Settings > Options", "The Export dialog", "Auto constrain"]
+answer = 0
+
+[[quiz]]
+q = "Stacked sections don't line up on a revolved sketch. Why?"
+choices = ["The mesh is too big", "The wrong axis of revolution is used", "It is a bug"]
+answer = 1
+
+[[quiz]]
+q = "A shape with a constant profile along one direction is best made with..."
+choices = ["An extruded surface", "Many fitted primitives", "Free form"]
+answer = 0
+
+[[quiz]]
+q = "How do you fit an extrusion end to a flat part of the scan?"
+choices = ["Select that mesh area and use Optimize to selection", "Add a plane and trim", "Drag it by eye"]
+answer = 0

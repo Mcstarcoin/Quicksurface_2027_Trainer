@@ -1,0 +1,113 @@
+slug = "project-bumper-insert"
+title = "Project: bumper insert"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 137
+minutes = 124
+difficulty = "advanced"
+summary = "Reverse engineer a bumper insert."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-bumper-insert"
+video = { youtube_id = "IkVpK-lEbmU" }
+tools = ["Plane", "2D sketch", "Extrude", "3D sketch", "Loft", "Thicken", "Trim", "Linear pattern", "Cut", "Chamfer", "Free form", "Extrapolate", "Sweep", "Plane along path", "Fill surface"]
+samples = ["bumper_insert"]
+builtin_example = ""
+prereqs = ["project-quest-controller"]
+replaces = ["reverse-engineering-bumper-insert"]
+status = "draft"
+
+[[parts]]
+title = "Bumper insert"
+youtube_id = "IkVpK-lEbmU"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-bumper-insert"
+minutes = 124
+
+[[steps]]
+title = "Orientation"
+body = "Fit a plane and section sketches (honeycomb edge, fog light circle) to orient the bezel."
+menu_path = "Extract primitives, 2D sketch"
+expect = "A working orientation."
+tip = "For reverse engineering, up or down doesn't matter."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Frame surfaces"
+body = "Slice the outline, fit entities with analysis, extrude and extend surfaces past the scan; play with fillet shape."
+menu_path = "2D sketch, Extrude"
+expect = "Frame surfaces."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Loft and thicken"
+body = "Draw smooth 3D curves, loft them, and thicken (about 2.3 mm wall)."
+menu_path = "3D sketch, Loft, Thicken"
+expect = "The frame."
+tip = ""
+video_at = "12:00"
+part = 0
+
+[[steps]]
+title = "Honeycomb cutters"
+body = "Thicken a plane (4.5 mm), sketch one cell with auto join and fillets, extrude snapped to the mesh."
+menu_path = "Thicken, 2D sketch, Extrude"
+expect = "One cutter."
+tip = ""
+video_at = "26:00"
+part = 0
+
+[[steps]]
+title = "Grid pattern"
+body = "Linear pattern along a vector line (about 19.3 mm) and again in the second direction (12.85 mm) to make the grid."
+menu_path = "Linear pattern"
+expect = "All cutters."
+tip = "The grid isn't vertical: use a custom vector."
+video_at = "32:00"
+part = 0
+
+[[steps]]
+title = "Cut openings"
+body = "Cut the grid and the elliptical fog light hole from the frame."
+menu_path = "Cut"
+expect = "Openings done."
+tip = ""
+video_at = "40:00"
+part = 0
+
+[[steps]]
+title = "Tabs and grooves"
+body = "Fit planes for the bent tab, add chamfers (1.2 mm), sketch and extrude the tab with draft."
+menu_path = "Plane, Chamfer, Extrude"
+expect = "Mounting features."
+tip = ""
+video_at = "46:00"
+part = 0
+
+[[steps]]
+title = "Curved edge"
+body = "Build a free form with few quads, extrapolate it, and sweep profiles along 3D curves using planes along the path."
+menu_path = "Free form, Sweep, Plane along path"
+expect = "Smooth edge surfaces."
+tip = ""
+video_at = "72:00"
+part = 0
+
+[[steps]]
+title = "Trim and finish"
+body = "Trim surfaces into the solid; use project sketch and fill surface where lofts fail; add small fillets."
+menu_path = "Trim, Fill surface, Fillet"
+expect = "The main bezel shape."
+tip = ""
+video_at = "98:00"
+part = 0
+
+[[quiz]]
+q = "How do you pattern a grid that isn't axis-aligned?"
+choices = ["Circular pattern", "Linear pattern along a custom vector line", "By hand only"]
+answer = 1
+
+[[quiz]]
+q = "Why keep free form quad count low?"
+choices = ["For a bigger file", "To export faster", "For the smoothest surface"]
+answer = 2

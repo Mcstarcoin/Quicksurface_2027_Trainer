@@ -1,0 +1,86 @@
+slug = "project-steering-wheel-insert"
+title = "Project: steering wheel insert"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 132
+minutes = 11
+difficulty = "advanced"
+summary = "Design a custom insert that fits a scanned steering wheel."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=designing-custom-insert-for-steering-wheel"
+video = { youtube_id = "gMepRiogM9k" }
+tools = ["Align", "Free form", "Fit surface", "3D sketch", "Offset", "Thicken", "Trim", "Fillet"]
+samples = ["bmw_steering_wheel"]
+builtin_example = ""
+prereqs = ["project-coolant-flange"]
+replaces = ["designing-custom-insert-for-steering-wheel"]
+status = "draft"
+
+[[parts]]
+title = "Designing custom insert for steering wheel"
+youtube_id = "gMepRiogM9k"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=designing-custom-insert-for-steering-wheel"
+minutes = 11
+
+[[steps]]
+title = "Load the scan"
+body = "Load the steering wheel scan and pick the area where the insert will sit."
+menu_path = ""
+expect = "You know the mating area."
+tip = "This video has no narration; follow the screen."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Align"
+body = "Align the wheel so the insert area is easy to work on."
+menu_path = "Align"
+expect = "An aligned scan."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Mating surface"
+body = "Build a surface on the wheel where the insert touches (fit surface or free form snapped to the scan)."
+menu_path = "Fit surface / Free form"
+expect = "The mating face."
+tip = ""
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Outline"
+body = "Draw the insert outline with 3D sketch curves on the scan and trim the surface with it."
+menu_path = "3D sketch, Trim"
+expect = "The insert footprint."
+tip = ""
+video_at = "04:30"
+part = 0
+
+[[steps]]
+title = "Give it shape"
+body = "Offset or thicken the surface to the insert's thickness and design its top face."
+menu_path = "Offset, Thicken"
+expect = "An insert body."
+tip = "This is design on top of a scan, not a copy."
+video_at = "06:30"
+part = 0
+
+[[steps]]
+title = "Finish"
+body = "Trim into a solid, add fillets and export for printing."
+menu_path = "Trim, Fillet, Export"
+expect = "A printable custom insert."
+tip = ""
+video_at = "09:00"
+part = 0
+
+[[quiz]]
+q = "What makes a custom insert fit the wheel?"
+choices = ["A guessed shape", "The scan's colour", "A mating surface built from the scan"]
+answer = 2
+
+[[quiz]]
+q = "How do you give a surface thickness?"
+choices = ["Mirror it", "Thicken or offset it", "Hide it"]
+answer = 1

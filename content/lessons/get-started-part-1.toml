@@ -1,0 +1,337 @@
+slug = "get-started-part-1"
+title = "Get started, part 1"
+module = "quickstart"
+site_group = "Quickstart"
+order = 1
+minutes = 18
+difficulty = "beginner"
+summary = "Install, open a built-in example and make your first primitives and surfaces."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-1"
+video = { youtube_id = "jeZB-PZDdmg" }
+tools = ["New project", "Navigation", "2D Sketch", "Extract Primitives", "Extrude", "Snapping", "Duplicate entities", "Combine", "Fillet / Chamfer", "Export", "Auto Surface", "Environment map", "Align by coordinate system", "Fit line", "Auto join", "Revolve", "Trim", "Fit slot", "Cut"]
+samples = []
+builtin_example = "Help > Examples > Lego block; Help > Examples > Y shape holder; Help > Examples > Basic part"
+prereqs = []
+replaces = ["get-started-lesson-1", "get-started-lesson-2", "get-started-lesson-3"]
+status = "draft"
+
+[[parts]]
+title = "Get started - Lesson 1"
+youtube_id = "jeZB-PZDdmg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-1"
+minutes = 9
+
+[[parts]]
+title = "Get started - Lesson 2"
+youtube_id = "J6wAHjMxChg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-2"
+minutes = 2
+
+[[parts]]
+title = "Get started - Lesson 3"
+youtube_id = "vsT4MOloAiI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-3"
+minutes = 7
+
+[[steps]]
+title = "Start a new project"
+body = "Open the main button and choose New. The welcome screen lists tutorials, recent files and a new file option."
+menu_path = "Main button > New"
+expect = "An empty project with the main toolbar along the top."
+tip = ""
+video_at = "00:32"
+part = 0
+
+[[steps]]
+title = "Load the Lego block"
+body = "Open the Lego block example that ships with QUICKSURFACE."
+menu_path = "Help > Examples > Lego block"
+expect = "The brick scan appears in the 3D view."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Practise navigation"
+body = "Rotate, pan and zoom around the brick, then turn on the coordinate system to see the axes."
+menu_path = ""
+expect = "You can view the brick from any side and see the X, Y and Z axes."
+tip = "Rotate: middle mouse button. Pan: Ctrl + middle mouse. Zoom: mouse wheel or Shift + middle mouse."
+video_at = "01:08"
+part = 0
+
+[[steps]]
+title = "Plan the model"
+body = "The brick will be one main block plus four round studs, each made from a 2D sketch that is extruded."
+menu_path = ""
+expect = "You know which features you will build."
+tip = ""
+video_at = "01:51"
+part = 0
+
+[[steps]]
+title = "Sketch the block outline"
+body = "Click 2D Sketch, drag the section arrows to set the offset (5 mm in the video) and click Create. Then open Extract Primitives inside the sketch and brush over the section with the rectangle tool."
+menu_path = "2D Sketch; Extract Primitives > Rectangle"
+expect = "A fitted rectangle follows the outline of the brick."
+tip = "Change the brush size for more control. Press Ctrl+Z and try again if the fit is poor."
+video_at = "02:15"
+part = 0
+
+[[steps]]
+title = "Finish the sketch"
+body = "Click Back, then OK to close the sketch."
+menu_path = ""
+expect = "The first sketch appears in the history tree."
+tip = ""
+video_at = "03:30"
+part = 0
+
+[[steps]]
+title = "Extrude the main body with snapping"
+body = "Select the sketch and click the extrude button that pops up. Turn on snapping, set the deviation to 0.05 mm, and drag the top and bottom arrows until they snap to the scan faces. Click OK."
+menu_path = "Extrude"
+expect = "The arrows jump to the best-fitting positions and the main block is created."
+tip = "Snapping turns on the colour deviation map so you can see the fit."
+video_at = "03:56"
+part = 0
+
+[[steps]]
+title = "Sketch the first stud"
+body = "Select the top plane, create a sketch from it (1 mm offset in the video), and fit a circle over one stud."
+menu_path = "2D Sketch; Extract Primitives > Circle"
+expect = "One circle sits over a stud."
+tip = ""
+video_at = "05:34"
+part = 0
+
+[[steps]]
+title = "Pattern the studs"
+body = "Use Duplicate entities with a linear pattern: set the spacing to 7.9 mm, then mirror in the Y direction with the same spacing."
+menu_path = "Duplicate entities"
+expect = "Four circles, one on each stud."
+tip = ""
+video_at = "06:24"
+part = 0
+
+[[steps]]
+title = "Extrude the studs"
+body = "Extrude the circles, snapping the top to the scan and dragging the bottom into the main body."
+menu_path = "Extrude"
+expect = "Four cylinders stand on the block."
+tip = "Letting the studs overlap the body makes the combine step reliable."
+video_at = "07:11"
+part = 0
+
+[[steps]]
+title = "Combine and fillet"
+body = "Select both features in the object list and click Combine. Then add fillets to the stud tops with the tolerance option on."
+menu_path = "Combine; Fillet / Chamfer"
+expect = "One solid body with rounded stud edges."
+tip = ""
+video_at = "07:35"
+part = 0
+
+[[steps]]
+title = "Export the CAD model"
+body = "Click Export and save in a CAD format such as STEP."
+menu_path = "Main button > Export"
+expect = "A CAD file you can open in other software."
+tip = ""
+video_at = "08:35"
+part = 0
+
+[[steps]]
+title = "Load the Y shape holder"
+body = "Open the Y shape holder example."
+menu_path = "Help > Examples > Y shape holder"
+expect = "The organic Y-shaped scan appears in the view."
+tip = ""
+video_at = "00:15"
+part = 1
+
+[[steps]]
+title = "Open Auto Surface"
+body = "Start the Auto Surface command."
+menu_path = "Auto Surface"
+expect = "A panel opens with target quad count, feature details and symmetry."
+tip = ""
+video_at = "00:31"
+part = 1
+
+[[steps]]
+title = "Set the quad count"
+body = "Target quad count sets how many quad patches the software aims for."
+menu_path = ""
+expect = "The quad count is set."
+tip = ""
+video_at = "00:39"
+part = 1
+
+[[steps]]
+title = "Set feature details"
+body = "Feature details controls how accurately small details are captured."
+menu_path = ""
+expect = "The detail level is set."
+tip = ""
+video_at = "00:53"
+part = 1
+
+[[steps]]
+title = "Leave symmetry off"
+body = "Keep symmetry off for this part. On symmetric parts you can set it to a plane such as XZ."
+menu_path = ""
+expect = "Symmetry is off."
+tip = ""
+video_at = "01:02"
+part = 1
+
+[[steps]]
+title = "Preview and accept"
+body = "Click Preview, wait for the surfaces, then click OK."
+menu_path = ""
+expect = "A closed surfaced model covers the whole scan."
+tip = ""
+video_at = "01:20"
+part = 1
+
+[[steps]]
+title = "Inspect the result"
+body = "Hide the mesh, then show an environment map (Stainless steel) to judge the surface quality."
+menu_path = "Analysis > Environment map"
+expect = "Reflections show how smooth the surface is."
+tip = ""
+video_at = "01:30"
+part = 1
+
+[[steps]]
+title = "Export"
+body = "Export the model in the format you need."
+menu_path = "Main button > Export"
+expect = "A CAD file of the freeform part."
+tip = ""
+video_at = "01:55"
+part = 1
+
+[[steps]]
+title = "Load the Basic part"
+body = "Open the Basic part example and show the coordinate system."
+menu_path = "Help > Examples > Basic part"
+expect = "The scan is visibly not aligned to the axes."
+tip = ""
+video_at = "00:14"
+part = 2
+
+[[steps]]
+title = "Extract aligning primitives"
+body = "In Extract Primitives, select and fit the main cylinder (Create and stay), then a side plane (Create and stay), then the bottom plane (Create)."
+menu_path = "Extract Primitives"
+expect = "A cylinder and two planes are listed in the history tree."
+tip = ""
+video_at = "00:39"
+part = 2
+
+[[steps]]
+title = "Align the scan"
+body = "Use Align by coordinate system, click the three primitives, then Apply. Hide the primitives afterwards."
+menu_path = "Align > Align by coordinate system"
+expect = "The part sits square to the world axes."
+tip = ""
+video_at = "01:19"
+part = 2
+
+[[steps]]
+title = "Start a revolve sketch"
+body = "Open 2D Sketch, switch it to revolved surface, move the section arrow along the body and click Create."
+menu_path = "2D Sketch"
+expect = "A section of the part on a plane through the axis."
+tip = ""
+video_at = "01:51"
+part = 2
+
+[[steps]]
+title = "Fit the profile lines"
+body = "In Extract Primitives use Fit line and brush over each straight part of the section. Click Back and press Auto join."
+menu_path = "Extract Primitives > Fit line"
+expect = "The lines are joined into one profile."
+tip = "Change the brush size if the section is thin or noisy."
+video_at = "02:13"
+part = 2
+
+[[steps]]
+title = "Close the profile on the axis"
+body = "Drag the end line so it reaches the revolve axis, then click OK."
+menu_path = ""
+expect = "The sketch is fully defined."
+tip = ""
+video_at = "02:49"
+part = 2
+
+[[steps]]
+title = "Revolve"
+body = "Select the sketch and click Revolve, then OK."
+menu_path = "Revolve"
+expect = "A round solid body."
+tip = ""
+video_at = "03:06"
+part = 2
+
+[[steps]]
+title = "Trim the body"
+body = "Extract the side plane, Ctrl-select it with the body, click Trim and click the pieces to remove."
+menu_path = "Extract Primitives; Trim"
+expect = "Only the wanted part of the revolved body remains."
+tip = "Use reset in the trim command if you remove the wrong piece."
+video_at = "03:27"
+part = 2
+
+[[steps]]
+title = "Sketch the slot"
+body = "Extract a plane on the slot face, create a 2D sketch from it, fit a slot and drag it down below the body."
+menu_path = "Extract Primitives; 2D Sketch; Fit slot"
+expect = "A slot shape that overlaps the body."
+tip = ""
+video_at = "04:11"
+part = 2
+
+[[steps]]
+title = "Extrude the slot with snapping"
+body = "Extrude the slot sketch and snap one arrow to the plane, then pull the other well past the body."
+menu_path = "Extrude"
+expect = "A slot-shaped solid crossing the main body."
+tip = ""
+video_at = "05:08"
+part = 2
+
+[[steps]]
+title = "Cut"
+body = "Select the main body, click Cut and pick the slot body. Click OK."
+menu_path = "Cut"
+expect = "The slot is cut from the part."
+tip = ""
+video_at = "05:33"
+part = 2
+
+[[steps]]
+title = "Inspect"
+body = "Hide the mesh and turn on the environment map."
+menu_path = "Analysis > Environment map"
+expect = "A finished prismatic CAD part."
+tip = ""
+video_at = "06:04"
+part = 2
+
+[[quiz]]
+q = "Where do you find the Lego block sample?"
+choices = ["File > Recent", "Help > Examples", "It must be downloaded from the website"]
+answer = 1
+
+[[quiz]]
+q = "What does Auto Surface do?"
+choices = ["Draws sketches for you", "Covers the whole scan with surface patches in one go", "Aligns the scan to the axes"]
+answer = 1
+
+[[quiz]]
+q = "Which feature turns a half profile into a round part?"
+choices = ["Extrude", "Revolve", "Fit Surface"]
+answer = 1

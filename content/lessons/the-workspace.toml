@@ -1,0 +1,285 @@
+slug = "the-workspace"
+title = "The workspace"
+module = "basics"
+site_group = "Basics"
+order = 6
+minutes = 17
+difficulty = "beginner"
+summary = "Find your way around: the window, the example files, moving the view and importing scans."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=environment"
+video = { youtube_id = "WHrNhG8kJzI" }
+tools = ["Welcome screen", "Navigation", "Navigation cube", "Settings", "Open", "Help > Examples", "Pivot point", "Settings > Options > Navigation", "Reduce polygons", "Flip normals", "Point cloud triangulation", "Export mesh"]
+samples = ["examplesfiles"]
+builtin_example = ""
+prereqs = []
+replaces = ["environment", "example-files", "rotate-object", "importing-meshes"]
+status = "draft"
+
+[[parts]]
+title = "Environment"
+youtube_id = "WHrNhG8kJzI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=environment"
+minutes = 4
+
+[[parts]]
+title = "Example files"
+youtube_id = "fDIsVjucTSQ"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=example-files"
+minutes = 1
+
+[[parts]]
+title = "Rotate Object"
+youtube_id = "eSm0auYFcq0"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=rotate-object"
+minutes = 6
+
+[[parts]]
+title = "Importing meshes"
+youtube_id = "-AVFknSks_4"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=importing-meshes"
+minutes = 6
+
+[[steps]]
+title = "Start and activate"
+body = "Open QUICKSURFACE. If it is not activated yet, follow the activation steps on the QUICKSURFACE website."
+menu_path = ""
+expect = "The software starts with all commands available."
+tip = ""
+video_at = "00:21"
+part = 0
+
+[[steps]]
+title = "Tour the welcome screen"
+body = "From the welcome screen open a tutorial, a recent file or a new file."
+menu_path = ""
+expect = "You know where to start a project."
+tip = ""
+video_at = "00:37"
+part = 0
+
+[[steps]]
+title = "Find the main areas"
+body = "Find the main toolbar at the top and the history tree on the left, which lists features in order for parametric editing."
+menu_path = ""
+expect = "You can point to the toolbar and the history tree."
+tip = ""
+video_at = "00:46"
+part = 0
+
+[[steps]]
+title = "Load an example"
+body = "Open any example mesh to practise on."
+menu_path = "Help > Examples"
+expect = "A mesh appears in the 3D view."
+tip = ""
+video_at = "01:18"
+part = 0
+
+[[steps]]
+title = "Rotate, pan and zoom"
+body = "Rotate with the middle mouse button, pan with Ctrl + middle mouse, zoom with the wheel or Shift + middle mouse."
+menu_path = ""
+expect = "The object turns, moves and zooms."
+tip = "Zoom goes towards the cursor, so hover over the area you want."
+video_at = "01:33"
+part = 0
+
+[[steps]]
+title = "Zoom to fit"
+body = "If you get lost, right-click and choose Zoom to fit, or use the shortcut button."
+menu_path = ""
+expect = "The whole object fills the view again."
+tip = ""
+video_at = "02:21"
+part = 0
+
+[[steps]]
+title = "Use the navigation cube"
+body = "Click faces of the navigation cube (top right) to look along an axis."
+menu_path = ""
+expect = "The view snaps to that direction."
+tip = "Very handy later when aligning meshes."
+video_at = "02:28"
+part = 0
+
+[[steps]]
+title = "Change navigation and colours"
+body = "Open the options to change navigation (for example a Fusion 360 style) and the display colours and background."
+menu_path = "Settings > Options > Navigation; Settings > Options > Display"
+expect = "The view uses your settings."
+tip = ""
+video_at = "02:46"
+part = 0
+
+[[steps]]
+title = "Know the import formats"
+body = "Open imports meshes (STL, OBJ, PLY), point clouds (PTX, E57, ASC) and existing CAD data."
+menu_path = "Main button > Open"
+expect = "You know which files you can bring in."
+tip = ""
+video_at = "03:30"
+part = 0
+
+[[steps]]
+title = "Open the examples list"
+body = "The starter meshes install with QUICKSURFACE. Open the list from the Help menu."
+menu_path = "Help > Examples"
+expect = "A list of example parts such as Lego block, Basic part and Aerosol knob."
+tip = ""
+video_at = "00:23"
+part = 1
+
+[[steps]]
+title = "Load one"
+body = "Click Lego block to open it."
+menu_path = "Help > Examples > Lego block"
+expect = "The Lego block mesh opens in the 3D view."
+tip = ""
+video_at = "00:31"
+part = 1
+
+[[steps]]
+title = "Get the bundle if needed"
+body = "If an example is missing, the trainer downloads the example bundle for this lesson. Use Open folder in the lesson header to find it."
+menu_path = ""
+expect = "The unzipped example files are on your computer."
+tip = ""
+video_at = ""
+part = 1
+
+[[steps]]
+title = "Open a file from the bundle"
+body = "Open one mesh from the downloaded folder."
+menu_path = "Main button > Open"
+expect = "The mesh appears, the same as from the menu."
+tip = ""
+video_at = ""
+part = 1
+
+[[steps]]
+title = "Rotate normally"
+body = "Load a mesh and rotate with the middle (or right) mouse button. Watch the small pivot indicator."
+menu_path = "Help > Examples"
+expect = "The object turns around the pivot point."
+tip = ""
+video_at = "00:05"
+part = 2
+
+[[steps]]
+title = "Understand the pivot"
+body = "The pivot is the centre of what is visible, so it moves when you zoom in."
+menu_path = ""
+expect = "The pivot changes as you zoom."
+tip = ""
+video_at = "00:25"
+part = 2
+
+[[steps]]
+title = "Pick a pivot point"
+body = "Hold Ctrl and the right mouse button on the object to rotate around that point. Click off the object to go back to normal."
+menu_path = ""
+expect = "The object turns around the point you picked."
+tip = "Good for keeping a small detail on screen."
+video_at = "00:50"
+part = 2
+
+[[steps]]
+title = "Always pick the pivot"
+body = "In the navigation options, set the pivot to Always pick, then click OK."
+menu_path = "Settings > Options > Navigation"
+expect = "Every rotation uses the point under the cursor."
+tip = ""
+video_at = "01:14"
+part = 2
+
+[[steps]]
+title = "Rotate around the world Z-axis"
+body = "Turn on the coordinate system, then set rotation to Around world Z-axis in the navigation options."
+menu_path = "Settings > Options > Navigation"
+expect = "The object spins parallel to the Z-axis, like a turntable."
+tip = "Useful for buildings and other large scans."
+video_at = "01:53"
+part = 2
+
+[[steps]]
+title = "Open a scan"
+body = "Open a mesh from the welcome screen, the main toolbar or the main button."
+menu_path = "Main button > Open"
+expect = "A file dialog opens."
+tip = ""
+video_at = "00:05"
+part = 3
+
+[[steps]]
+title = "Set the units"
+body = "STL and PLY do not store units, so pick them in the prompt (millimetres in the video)."
+menu_path = ""
+expect = "The mesh appears at the right size."
+tip = ""
+video_at = "00:29"
+part = 3
+
+[[steps]]
+title = "Reduce polygons"
+body = "Check the triangle count, then reduce it by a target number or a percentage (10% in the video). Click Preview."
+menu_path = "Scan data > Reduce polygons"
+expect = "A lighter mesh that still looks the same."
+tip = "Dense scans slow every tool down."
+video_at = "01:01"
+part = 3
+
+[[steps]]
+title = "Check the deviation"
+body = "Turn on the deviation check to compare the reduced mesh with the original, then click OK."
+menu_path = ""
+expect = "Tiny deviation (about 0.01 mm in the video) means a good reduction."
+tip = "You can keep the original mesh or replace it."
+video_at = "01:57"
+part = 3
+
+[[steps]]
+title = "Export the reduced mesh"
+body = "Export it, or right-click it in the tree and choose Export."
+menu_path = "Scan data > Export"
+expect = "A smaller mesh file on disk."
+tip = ""
+video_at = "02:40"
+part = 3
+
+[[steps]]
+title = "Fix reversed normals"
+body = "If a mesh shows an unusual colour, its normals are backwards. Flip them."
+menu_path = "Scan data > Flip normals"
+expect = "The mesh changes to the normal colour."
+tip = ""
+video_at = "03:56"
+part = 3
+
+[[steps]]
+title = "Import a point cloud"
+body = "Open a PTX file, tick Convert to mesh and keep the triangulation on automatic, then OK."
+menu_path = "Main button > Open"
+expect = "The points become a triangulated mesh you can use like an STL."
+tip = "Multi-scan PTX files are merged into one mesh."
+video_at = "04:19"
+part = 3
+
+[[quiz]]
+q = "Which mouse button rotates the view by default?"
+choices = ["Left", "Middle", "Right"]
+answer = 1
+
+[[quiz]]
+q = "Where are the built-in example meshes?"
+choices = ["Help > Examples", "Settings > Options", "Extrude"]
+answer = 0
+
+[[quiz]]
+q = "How do you rotate around a chosen point on the object?"
+choices = ["Hold Ctrl and the right mouse button on it", "Press Delete", "Use Export"]
+answer = 0
+
+[[quiz]]
+q = "Why do STL files ask for units on import?"
+choices = ["They do not store units", "They are always in inches", "They are encrypted"]
+answer = 0

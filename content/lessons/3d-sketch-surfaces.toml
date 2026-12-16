@@ -1,0 +1,294 @@
+slug = "3d-sketch-surfaces"
+title = "3D sketch surfaces"
+module = "surfacing"
+site_group = "Surfacing"
+order = 62
+minutes = 22
+difficulty = "intermediate"
+summary = "Draw 3D curves on the scan and turn them into extruded, lofted and pipe surfaces."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=3D-sketch"
+video = { youtube_id = "R3ANnC_gD3E" }
+tools = ["3D sketch", "Add new curve", "Modify", "Manipulator", "Snap mode", "Blend curve", "Tolerance display", "Join curves", "Break", "Build curve", "Fit on surface", "Delete internal points", "Export IGES", "Mesh selection", "Fit surface", "Extrude 3D sketch", "Trim", "Multiple sections", "Loft", "Edge chain", "Ruled surface", "Solid", "Extend", "Pipe", "Form solid"]
+samples = []
+builtin_example = ""
+prereqs = []
+replaces = ["3D-sketch", "extrude-3D-sketch", "loft", "pipe"]
+status = "draft"
+
+[[parts]]
+title = "3D Sketch"
+youtube_id = "R3ANnC_gD3E"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=3D-sketch"
+minutes = 11
+
+[[parts]]
+title = "Extrude 3D Sketch"
+youtube_id = "2itIGd1LVXc"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extrude-3D-sketch"
+minutes = 3
+
+[[parts]]
+title = "Loft"
+youtube_id = "KqRt4-hKSUw"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=loft"
+minutes = 6
+
+[[parts]]
+title = "Pipe"
+youtube_id = "1b-ZBS0hwOE"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=pipe"
+minutes = 2
+
+[[steps]]
+title = "Open 3D sketch"
+body = "Choose Surfacing > 3D sketch and turn Snap mode off for now."
+menu_path = "Surfacing > 3D sketch"
+expect = "The 3D sketch panel opens."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Draw a curve"
+body = "With Add new curve selected, click points in space; double-click (or right-click > Finish) to end."
+menu_path = "3D sketch > Add new curve"
+expect = "A spline through your points."
+tip = ""
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Modify with the manipulator"
+body = "In Modify, click a control point and drag its arrows: local (tangent), world axes or screen."
+menu_path = "3D sketch > Modify"
+expect = "The curve reshapes; drag strength gives fine control."
+tip = ""
+video_at = "01:15"
+part = 0
+
+[[steps]]
+title = "Snap to the mesh"
+body = "Turn Snap mode on and click on the scan."
+menu_path = "3D sketch > Snap mode"
+expect = "The curve's points lie on the mesh."
+tip = ""
+video_at = "03:00"
+part = 0
+
+[[steps]]
+title = "Blend two curves"
+body = "Draw two separate curves and connect them with a Blend curve."
+menu_path = "3D sketch > Blend curve"
+expect = "A tangent transition that stays attached when you edit."
+tip = ""
+video_at = "03:45"
+part = 0
+
+[[steps]]
+title = "Check tolerance"
+body = "Turn on tolerance display (0.5 mm), double-click to add control points where it strays; pass/fail colours show green or red."
+menu_path = "3D sketch > Tolerance display"
+expect = "The curve fits within tolerance."
+tip = "Make the mesh transparent or push it back for a clearer view."
+video_at = "05:00"
+part = 0
+
+[[steps]]
+title = "Join and break"
+body = "Ctrl-select curves and More > Join curves; select a point and Break to split."
+menu_path = "3D sketch > Join / Break"
+expect = "One curve from several, or two from one."
+tip = ""
+video_at = "06:30"
+part = 0
+
+[[steps]]
+title = "Rebuild and fit"
+body = "Right-click > Build curve to change the number of control points; Fit on surface adds internal points snapped to the mesh."
+menu_path = "Right-click > Build curve / Fit on surface"
+expect = "Smoother curves that hug organic shapes."
+tip = ""
+video_at = "07:45"
+part = 0
+
+[[steps]]
+title = "Clean a curve network"
+body = "Use Delete internal points to keep only corner points where curves meet."
+menu_path = "3D sketch > Delete internal points"
+expect = "An easy-to-edit curve network."
+tip = "Export as IGES or use for loft, sweep and pipe."
+video_at = "09:30"
+part = 0
+
+[[steps]]
+title = "Outline with a 3D sketch"
+body = "Draw a closed 3D sketch around the area, with clean corners."
+menu_path = "Surfacing > 3D sketch"
+expect = "A closed loop of curves."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Fit the main surface"
+body = "Select the clean mesh area and run Fit surface; adjust axes and use Auto or numeric values, then Apply."
+menu_path = "Fit surface"
+expect = "A surface that follows the scan."
+tip = ""
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Extrude the sketch"
+body = "Right-click the 3D sketch and create an extruded surface."
+menu_path = "Right-click > Extruded surface"
+expect = "A wall along the sketch, extruded normal to its average plane."
+tip = ""
+video_at = "01:30"
+part = 1
+
+[[steps]]
+title = "Choose the direction"
+body = "Edit the extrusion and choose Average plane, or the global X, Y or Z axis."
+menu_path = "Edit extruded surface > Direction"
+expect = "The wall direction that suits the part (average plane here)."
+tip = ""
+video_at = "01:50"
+part = 1
+
+[[steps]]
+title = "Trim"
+body = "Select both surfaces and Trim away the excess."
+menu_path = "Trim"
+expect = "A smooth surface with a crisp boundary."
+tip = ""
+video_at = "02:20"
+part = 1
+
+[[steps]]
+title = "Make several sections"
+body = "Use 2D sketch > Multiple sections: orient the plane, set spacing (3 mm) and count (7), spline points (10), then Create."
+menu_path = "2D sketch > Multiple sections"
+expect = "Several 2D sketches across the part."
+tip = ""
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Loft by picking"
+body = "Start Surfacing > Loft and click the profiles in order."
+menu_path = "Surfacing > Loft"
+expect = "A smooth surface through them."
+tip = ""
+video_at = "01:15"
+part = 2
+
+[[steps]]
+title = "Loft from a selection"
+body = "Rectangle-select all sketches first, then Loft."
+menu_path = "Surfacing > Loft"
+expect = "Profiles are sorted automatically."
+tip = "Works automatically when every sketch has matching profiles."
+video_at = "01:45"
+part = 2
+
+[[steps]]
+title = "Mixed profiles"
+body = "If one profile differs (e.g. closed vs open), you are told; pick profiles by hand."
+menu_path = "Loft"
+expect = "You can still build it by picking."
+tip = ""
+video_at = "02:15"
+part = 2
+
+[[steps]]
+title = "Options"
+body = "Edge chain picks connected curves; Ruled surface joins profiles without smoothing; closed profiles can make a Solid. Reset restarts."
+menu_path = "Loft > options"
+expect = "The surface type you want."
+tip = ""
+video_at = "03:00"
+part = 2
+
+[[steps]]
+title = "Extend for trimming"
+body = "Set Extend (2 to 10 mm) so the loft overshoots planes you will trim with."
+menu_path = "Loft > Extend"
+expect = "A longer loft; too much may deform it."
+tip = ""
+video_at = "05:00"
+part = 2
+
+[[steps]]
+title = "Trim"
+body = "Select planes and loft and Trim."
+menu_path = "Trim"
+expect = "A clean contour."
+tip = ""
+video_at = "05:40"
+part = 2
+
+[[steps]]
+title = "Get the centre lines"
+body = "Fit cylinders on the pipe scan, draw their centre lines in a 3D sketch and join them with blend curves."
+menu_path = "3D sketch > Blend curve"
+expect = "One connected centre line."
+tip = ""
+video_at = "00:00"
+part = 3
+
+[[steps]]
+title = "Start Pipe"
+body = "Choose Surfacing > Pipe and click a curve."
+menu_path = "Surfacing > Pipe"
+expect = "A pipe around that one curve."
+tip = ""
+video_at = "00:30"
+part = 3
+
+[[steps]]
+title = "Set the radius"
+body = "Type the radius (19 mm in the video)."
+menu_path = "Pipe > Radius"
+expect = "The pipe matches the scan."
+tip = ""
+video_at = "00:45"
+part = 3
+
+[[steps]]
+title = "Use the whole chain"
+body = "Reset, tick Select edge chain and click once."
+menu_path = "Pipe > Edge chain"
+expect = "The pipe runs along every connected curve."
+tip = ""
+video_at = "01:00"
+part = 3
+
+[[steps]]
+title = "Make it solid"
+body = "Tick Form solid and press OK."
+menu_path = "Pipe > Form solid"
+expect = "A capped solid pipe in the tree. Edit later to change the radius."
+tip = ""
+video_at = "01:20"
+part = 3
+
+[[quiz]]
+q = "What does Snap mode do in a 3D sketch?"
+choices = ["Puts curve points on the mesh", "Locks curves", "Joins curves"]
+answer = 0
+
+[[quiz]]
+q = "By default, which direction does an extruded 3D sketch use?"
+choices = ["Always Z", "The view direction", "The sketch's average plane normal"]
+answer = 2
+
+[[quiz]]
+q = "What is a ruled loft?"
+choices = ["Straight, non-smooth joins between profiles", "A loft with rulers", "A solid loft"]
+answer = 0
+
+[[quiz]]
+q = "What does Pipe need as input?"
+choices = ["A closed sketch", "A mesh selection", "One curve or an edge chain"]
+answer = 2

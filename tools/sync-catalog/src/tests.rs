@@ -35,6 +35,7 @@ fn local() -> LocalContent {
             minutes: 5,
             youtube_id: "abcdefghijk".into(),
             samples: vec!["mill_turn_QSF".into(), "watch_QSF".into()],
+            part_of: None,
         },
     );
     c.lessons.insert(
@@ -147,9 +148,35 @@ fn https_twin_of_a_known_link_is_not_new() {
 fn reads_the_repository_content() {
     let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../content");
     let c = load_content(dir.as_ref()).unwrap();
+    // Combined lessons list one entry per site page (part).
     assert!(c.lessons.len() >= 146, "{}", c.lessons.len());
+    let shell = &c.lessons["1-creating-solid-shell-of-free-form-surfaces-with-QUICKSURFACE"];
+    assert_eq!(shell.part_of.as_deref(), Some("auto-surfacing-and-shells"));
     assert!(c.samples.contains_key("examplesfiles"));
     assert!(c.lessons.values().any(|l| !l.youtube_id.is_empty()));
+}
+
+#[test]
+fn a_part_page_does_not_miss_the_other_parts_samples() {
+    let mut c = local();
+    c.lessons.get_mut("fillet").unwrap().part_of = Some("fillets-and-chamfers".into());
+    let page = SitePage {
+        slug: "fillet".into(),
+        title: "Fillet".into(),
+        minutes: Some(5),
+        youtube_id: Some("abcdefghijk".into()),
+        zip_urls: vec!["https://www.mesh2surface.com/samples/mill_turn_QSF.zip".into()],
+    };
+    assert!(diff(&[], &[page], &[], &c).is_empty());
+}
+
+#[test]
+fn topic_from_page_url() {
+    assert_eq!(
+        topic_of("https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=loft"),
+        Some("loft")
+    );
+    assert_eq!(topic_of("https://www.quicksurface.com/?p=x"), None);
 }
 
 #[test]

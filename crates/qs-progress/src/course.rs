@@ -31,6 +31,10 @@ pub struct CourseInfo {
     /// the whole group, and the lesson XP is given once.
     #[serde(default)]
     pub shared_video: Vec<Vec<String>>,
+    /// Old lesson slugs that were merged into a newer lesson, mapped to
+    /// that lesson's slug, so progress saved under an old slug still counts.
+    #[serde(default)]
+    pub renamed: std::collections::BTreeMap<String, String>,
 }
 
 impl CourseInfo {
@@ -52,8 +56,14 @@ impl CourseInfo {
             .find(|l| l.slug == slug)
     }
 
+    /// The current slug for a lesson that may have been merged into another.
+    pub fn current_slug<'a>(&'a self, slug: &'a str) -> &'a str {
+        self.renamed.get(slug).map(String::as_str).unwrap_or(slug)
+    }
+
     /// The lesson and every lesson that shares its video.
     pub fn twins(&self, slug: &str) -> Vec<String> {
+        let slug = self.current_slug(slug);
         let mut out = vec![slug.to_string()];
         for group in &self.shared_video {
             if group.iter().any(|s| s == slug) {
@@ -111,9 +121,15 @@ impl CourseInfo {
             }
         }
         let shared_video = by_video.into_values().filter(|g| g.len() > 1).collect();
+        let renamed = catalog
+            .lessons()
+            .iter()
+            .flat_map(|l| l.replaces.iter().map(|old| (old.clone(), l.slug.clone())))
+            .collect();
         Self {
             modules,
             shared_video,
+            renamed,
         }
     }
 }

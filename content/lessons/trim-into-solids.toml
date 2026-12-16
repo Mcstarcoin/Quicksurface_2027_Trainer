@@ -1,0 +1,238 @@
+slug = "trim-into-solids"
+title = "Trim into solids"
+module = "cad-features"
+site_group = "CAD features"
+order = 52
+minutes = 24
+difficulty = "intermediate"
+summary = "Trim surfaces against each other, by hand or automatically, and cut solids."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=trimming"
+video = { youtube_id = "QDLznL1TF9Q" }
+tools = ["Extract Primitives", "Align by coordinate system", "Trim", "Visibility", "Reset trim", "Merge faces", "Automatic trimming", "Tolerance", "Overlap with mesh", "Solid cylinder", "Cut from selected solid", "Solid extrusion", "Circular pattern", "Combine"]
+samples = []
+builtin_example = "Help > Examples > Basic part"
+prereqs = ["extrude-and-revolve"]
+replaces = ["trimming", "automatic-trimming", "cut-solids"]
+status = "draft"
+
+[[parts]]
+title = "Trimming"
+youtube_id = "QDLznL1TF9Q"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=trimming"
+minutes = 10
+
+[[parts]]
+title = "Automatic Trimming"
+youtube_id = "CEvJ0gHwyUM"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=automatic-trimming"
+minutes = 7
+
+[[parts]]
+title = "Cut solids"
+youtube_id = "7lWrkd38N7g"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=cut-solids"
+minutes = 7
+
+[[steps]]
+title = "Prepare primitives"
+body = "Open the Basic part example, extract the bottom plane, a side plane and the main cylinder; make the cylinder much bigger than the part."
+menu_path = "Extract Primitives"
+expect = "Three primitives."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Align"
+body = "Align by coordinate system: cylinder first, then bottom plane, then side plane; flip as needed and Apply."
+menu_path = "Align > Align by coordinate system"
+expect = "The part is aligned."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "First trim"
+body = "Select two primitives (Ctrl+click) and choose Trim."
+menu_path = "Trim"
+expect = "Pieces are split and coloured; click pieces to remove them, then OK."
+tip = ""
+video_at = "01:30"
+part = 0
+
+[[steps]]
+title = "Trim many at once"
+body = "Drag-select all primitives and Trim; click the cylinder to make it see-through (Visibility) and remove excess pieces."
+menu_path = "Trim"
+expect = "The prompt at the top confirms a solid body."
+tip = "A solid body means the trim is valid."
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Keep surfaces oversized"
+body = "Add a top plane from Extract Primitives, making sure every surface overlaps the others."
+menu_path = "Extract Primitives"
+expect = "All surfaces overlap."
+tip = "Surfaces that don't overlap can't close the body."
+video_at = "04:00"
+part = 0
+
+[[steps]]
+title = "Fix a failed trim"
+body = "If it says multiple surfaces, look inside (hide pieces) for a leftover internal surface and remove it."
+menu_path = "Trim > edit"
+expect = "A valid solid."
+tip = ""
+video_at = "04:30"
+part = 0
+
+[[steps]]
+title = "Keep split lines as faces"
+body = "Untick Merge faces to keep the intersection lines as separate faces."
+menu_path = "Trim > Merge faces"
+expect = "New faces remain where shapes met."
+tip = "Reset trim starts again."
+video_at = "05:30"
+part = 0
+
+[[steps]]
+title = "Trim solids against each other"
+body = "Trim two extruded solids: each region becomes a solid you can remove, for union, cut or intersection."
+menu_path = "Trim"
+expect = "One merged solid of exactly the parts you kept."
+tip = "Work one step at a time."
+video_at = "07:00"
+part = 0
+
+[[steps]]
+title = "Select the primitives"
+body = "Rectangle-select the planes and revolved surface and start Trim."
+menu_path = "Trim"
+expect = "All pieces are split and coloured."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Reset to start fresh"
+body = "Press Reset trim."
+menu_path = "Trim > Reset trim"
+expect = "The untrimmed set is back."
+tip = ""
+video_at = "00:45"
+part = 1
+
+[[steps]]
+title = "Set the tolerance"
+body = "Check the tolerance: how far from a face scan points are searched (1 mm default, larger for big parts)."
+menu_path = "Trim > Automatic > Tolerance"
+expect = "A value suited to the part size."
+tip = "The software suggests one."
+video_at = "01:30"
+part = 1
+
+[[steps]]
+title = "Set the overlap"
+body = "Set how much of a face must be covered by scan points to keep it (about 1-20%)."
+menu_path = "Trim > Automatic > Overlap with mesh"
+expect = "A sensible threshold."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Apply automatic trimming"
+body = "Press Apply."
+menu_path = "Trim > Automatic > Apply"
+expect = "Unneeded pieces vanish; a solid body is reported."
+tip = "It's a helper: reset and click by hand any time."
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "Try a complex part"
+body = "On the watch example, select all, Trim, Reset, then Apply automatic trimming (0.3 mm suggested)."
+menu_path = "Trim > Automatic"
+expect = "Tiny hard-to-click faces are removed in one go."
+tip = ""
+video_at = "04:00"
+part = 1
+
+[[steps]]
+title = "Why not just trim"
+body = "Trimming a cylinder out by clicking pieces works, but later edits depend on what you clicked."
+menu_path = "Trim"
+expect = "You see the limits of click-based trims."
+tip = ""
+video_at = "00:30"
+part = 2
+
+[[steps]]
+title = "Make the cylinder solid"
+body = "Right-click the cylinder > Edit and switch it to Solid."
+menu_path = "Right-click > Edit > Solid"
+expect = "A capped solid cylinder through the part."
+tip = ""
+video_at = "01:15"
+part = 2
+
+[[steps]]
+title = "Cut it out"
+body = "Select the base body, choose Cut from selected solid, then click the cylinder."
+menu_path = "Trim > Cut from selected solid (or Construct)"
+expect = "The hole is cut; the model remembers which body cuts which."
+tip = ""
+video_at = "01:45"
+part = 2
+
+[[steps]]
+title = "Solid extrusions"
+body = "Edit an extrusion with a closed profile and tick Solid, then cut it the same way."
+menu_path = "Extrude > Solid"
+expect = "Another parametric cut."
+tip = "Reset in an existing cut lets you add more cutting bodies at once."
+video_at = "02:30"
+part = 2
+
+[[steps]]
+title = "Pattern the cutter"
+body = "Make a small solid cylinder, circular-pattern it around the right axis (5 instances)."
+menu_path = "Pattern > Circular"
+expect = "Five solid cutters."
+tip = ""
+video_at = "04:30"
+part = 2
+
+[[steps]]
+title = "Cut the pattern"
+body = "Cut from selected solid with the pattern as the cutter."
+menu_path = "Trim > Cut from selected solid"
+expect = "All five holes are cut."
+tip = ""
+video_at = "05:30"
+part = 2
+
+[[steps]]
+title = "Change it later"
+body = "Edit the pattern count."
+menu_path = "Right-click > Edit"
+expect = "The body rebuilds by itself."
+tip = ""
+video_at = "06:00"
+part = 2
+
+[[quiz]]
+q = "How do you know a trim is valid?"
+choices = ["The colours change", "The prompt says it made a solid body", "The mesh disappears"]
+answer = 1
+
+[[quiz]]
+q = "How does automatic trimming decide which faces to keep?"
+choices = ["By face colour", "By face size only", "By how much of each face is covered by scan points"]
+answer = 2
+
+[[quiz]]
+q = "Why cut with solids instead of clicking trim pieces?"
+choices = ["It's the only way to make holes", "It uses less memory", "The model stays parametric and rebuilds after edits"]
+answer = 2

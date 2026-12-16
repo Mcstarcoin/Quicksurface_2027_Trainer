@@ -99,12 +99,28 @@ impl ProgressData {
             .is_some_and(|l| l.completed_at.is_some())
     }
 
-    /// Distinct finished lessons (a shared video counts once).
+    /// Mark a lesson done when an older lesson merged into it was done, so
+    /// progress from before lessons were combined carries over.
+    pub fn carry_over_renamed(&mut self, course: &CourseInfo) {
+        for (old, new) in &course.renamed {
+            let Some(at) = self.lessons.get(old).and_then(|l| l.completed_at) else {
+                continue;
+            };
+            let lp = self.lessons.entry(new.clone()).or_default();
+            lp.completed_at.get_or_insert(at);
+        }
+    }
+
+    /// Distinct finished lessons (a shared video counts once). Old slugs
+    /// count as the lesson they were merged into; slugs no longer in the
+    /// course are left out.
     pub fn completed_lessons(&self, course: &CourseInfo) -> BTreeSet<String> {
+        let current = course.distinct_lessons();
         self.lessons
             .iter()
             .filter(|(_, l)| l.completed_at.is_some())
             .map(|(slug, _)| course.canonical(slug))
+            .filter(|c| current.contains(c))
             .collect()
     }
 

@@ -1,0 +1,267 @@
+slug = "extend-fill-flatten"
+title = "Extend, fill and flatten"
+module = "surfacing"
+site_group = "Surfacing"
+order = 66
+minutes = 29
+difficulty = "intermediate"
+summary = "Extend and fill surfaces, and flatten curved panels."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extend-surface"
+video = { youtube_id = "qya4JC2tOC4" }
+tools = ["2D sketch", "3D sketch", "Loft", "Extend surface", "Extrude", "Trim", "Fill surface", "Edge chain", "Internal curves", "Planar", "Smooth / Contact edge", "Zebra", "On scan data", "Blend surface", "Blend curve", "Compare", "Flatten", "Export DXF R14", "Free form", "Fit surface", "Export DXF"]
+samples = []
+builtin_example = ""
+prereqs = ["3d-sketch-surfaces"]
+replaces = ["extend-surface", "fill-surface", "flatten", "replacement-panels-for-race-cars"]
+status = "draft"
+
+[[parts]]
+title = "Extend surface"
+youtube_id = "qya4JC2tOC4"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extend-surface"
+minutes = 4
+
+[[parts]]
+title = "Fill Surface"
+youtube_id = "MK7pCmyMkvg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fill-surface"
+minutes = 10
+
+[[parts]]
+title = "Flatten"
+youtube_id = "ddiaz4ua80c"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=flatten"
+minutes = 12
+
+[[parts]]
+title = "Replacement Panels for Race Cars"
+youtube_id = "4_MQ9ugVtuc"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=replacement-panels-for-race-cars"
+minutes = 3
+
+[[steps]]
+title = "Sketch the outline"
+body = "Make a 2D sketch of the part's outline with Shift-fit lines, arcs and a tangent arc; close it with Ctrl."
+menu_path = "2D sketch"
+expect = "A closed outline sketch."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Loft the front surface"
+body = "Draw a few 3D sketch guide curves across the front and Loft through them."
+menu_path = "3D sketch, Surfacing > Loft"
+expect = "A front surface that stops short of the outline."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Start Extend surface"
+body = "Select the loft (also works on sweep and pipe surfaces) and choose Extend surface."
+menu_path = "Surfacing > Extend surface"
+expect = "Four handles and four size values appear."
+tip = ""
+video_at = "01:45"
+part = 0
+
+[[steps]]
+title = "Drag the edges out"
+body = "Drag each handle so the surface overshoots the outline on every side."
+menu_path = "Extend surface > handles"
+expect = "The surface grows; offsets update in the panel."
+tip = "A poorly defined surface can kink when extended."
+video_at = "02:15"
+part = 0
+
+[[steps]]
+title = "Trim to the outline"
+body = "Extrude the outline sketch, Ctrl-select it with the surface and Trim."
+menu_path = "Extrude, Trim"
+expect = "A trimmed surface following the outline."
+tip = ""
+video_at = "03:00"
+part = 0
+
+[[steps]]
+title = "Draw boundary curves"
+body = "Draw a rough closed 3D sketch on the mesh; double-click to add and snap points."
+menu_path = "Surfacing > 3D sketch"
+expect = "A closed loop of curves."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Fill it"
+body = "Start Fill surface, tick Select edge chain and click the loop."
+menu_path = "Surfacing > Fill surface"
+expect = "A surface through the curves (it ignores the mesh)."
+tip = ""
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Guide with internal curves"
+body = "Add internal curves in the 3D sketch and pick them in Fill surface."
+menu_path = "Fill surface > Internal curves"
+expect = "The surface passes through them, closer to your intent."
+tip = "Planar sketches can make planar or trimmed surfaces."
+video_at = "02:00"
+part = 1
+
+[[steps]]
+title = "Close gaps"
+body = "Fill between edges of existing surfaces and new curves to close the shape, choosing degree 2 or 3."
+menu_path = "Fill surface"
+expect = "A closed set of surfaces."
+tip = ""
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "Make it tangent"
+body = "Set a shared edge to Smooth instead of Contact, then check with zebra stripes."
+menu_path = "Fill surface > Edge > Smooth, Analysis > Zebra"
+expect = "Stripes flow across the joint: tangent continuity."
+tip = ""
+video_at = "04:30"
+part = 1
+
+[[steps]]
+title = "Follow the scan"
+body = "Tick On scan data: the surface comes from the mesh and the curves only bound it; raise U/V points (20) for detail."
+menu_path = "Fill surface > On scan data"
+expect = "A surface very close to the scan."
+tip = "Turning smoothing off fits tighter but zebra quality drops."
+video_at = "07:00"
+part = 1
+
+[[steps]]
+title = "Blend two surfaces"
+body = "Use Blend surface, picking an edge on each of two surfaces."
+menu_path = "Surfacing > Blend surface"
+expect = "A smooth bridge between them."
+tip = ""
+video_at = "09:30"
+part = 1
+
+[[steps]]
+title = "Design the label outline"
+body = "On the bottle scan, draw the label shape with a 3D sketch; round a corner with a blend curve and shape it with the handles."
+menu_path = "Surfacing > 3D sketch, Blend curve"
+expect = "A closed label outline on the bottle."
+tip = ""
+video_at = "00:30"
+part = 2
+
+[[steps]]
+title = "Fill it on the scan"
+body = "Fill surface with Select edge chain, then tick On scan data."
+menu_path = "Surfacing > Fill surface > On scan data"
+expect = "A surface that sits on the bottle, bounded by your outline."
+tip = ""
+video_at = "02:15"
+part = 2
+
+[[steps]]
+title = "Check the fit"
+body = "Compare with a 0.1 mm tolerance."
+menu_path = "Analysis > Compare"
+expect = "The surface follows the scan."
+tip = ""
+video_at = "04:00"
+part = 2
+
+[[steps]]
+title = "Flatten"
+body = "Select the surface and run Flatten (no parameters)."
+menu_path = "Surfacing > Flatten"
+expect = "A 2D sketch of the unrolled shape."
+tip = ""
+video_at = "04:30"
+part = 2
+
+[[steps]]
+title = "Export the flat shape"
+body = "Export the sketch as DXF R14 (keeps polylines, in mm)."
+menu_path = "Export > DXF R14"
+expect = "A DXF you can open in Inkscape or Illustrator and print."
+tip = ""
+video_at = "05:20"
+part = 2
+
+[[steps]]
+title = "Free form decals"
+body = "For a car-body sticker, build a free form patch on the scan (crease sharp corners, split for accuracy), then Flatten it."
+menu_path = "Free form, Surfacing > Flatten"
+expect = "A flat outline ready for a vinyl cutter."
+tip = ""
+video_at = "07:30"
+part = 2
+
+[[steps]]
+title = "Load the window scan"
+body = "Open the scan of the curved window opening."
+menu_path = "Main button > Open"
+expect = "The car body around the window."
+tip = "This short video has music only; follow the steps and watch the screen."
+video_at = "00:00"
+part = 3
+
+[[steps]]
+title = "Rebuild the curved surface"
+body = "Fit a surface (or Fill surface on scan data) over the window area."
+menu_path = "Fit surface / Fill surface"
+expect = "A smooth surface matching the window curvature."
+tip = ""
+video_at = "00:30"
+part = 3
+
+[[steps]]
+title = "Outline the panel"
+body = "Draw the window outline as a 3D sketch on the scan."
+menu_path = "Surfacing > 3D sketch"
+expect = "The panel boundary."
+tip = ""
+video_at = "01:00"
+part = 3
+
+[[steps]]
+title = "Trim to the outline"
+body = "Trim the surface with the outline."
+menu_path = "Trim"
+expect = "The exact panel shape in 3D."
+tip = ""
+video_at = "01:30"
+part = 3
+
+[[steps]]
+title = "Flatten for cutting"
+body = "Flatten the panel and export the sketch as DXF for cutting from sheet."
+menu_path = "Surfacing > Flatten, Export DXF"
+expect = "A flat pattern for the replacement panel."
+tip = ""
+video_at = "02:15"
+part = 3
+
+[[quiz]]
+q = "Which surfaces can Extend surface work on?"
+choices = ["Only planes", "Loft, sweep and pipe surfaces", "Only meshes"]
+answer = 1
+
+[[quiz]]
+q = "Without On scan data, what shapes a fill surface?"
+choices = ["Only the curves", "The mesh", "The view"]
+answer = 0
+
+[[quiz]]
+q = "What does Flatten produce?"
+choices = ["A 2D sketch of the unrolled surface", "A mesh", "A STEP file"]
+answer = 0
+
+[[quiz]]
+q = "Why flatten a curved panel?"
+choices = ["To get a flat cutting pattern from sheet material", "To make it stronger", "To export STL"]
+answer = 0

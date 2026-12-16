@@ -1,0 +1,104 @@
+slug = "project-complex-freeform-surfaces"
+title = "Project: complex free form surfaces"
+module = "workshops"
+site_group = "Workshops"
+order = 109
+minutes = 59
+difficulty = "advanced"
+summary = "Reverse engineer complex free form surfaces."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-complex-freeform-surfaces"
+video = { youtube_id = "ARnycA4A_P0" }
+tools = ["Free form", "Snap mode", "Local smoothing", "Brush smooth", "Increase resolution", "Hide selected", "Fit surface", "Plane", "Trim", "Auto surface"]
+samples = []
+builtin_example = ""
+prereqs = ["project-metal-frame"]
+replaces = ["reverse-engineering-complex-freeform-surfaces"]
+status = "draft"
+
+[[parts]]
+title = "Reverse Engineering Complex Freeform Surfaces"
+youtube_id = "ARnycA4A_P0"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-complex-freeform-surfaces"
+minutes = 59
+
+[[steps]]
+title = "Intro"
+body = "Victors will compare manual free form with auto free form on the same part."
+menu_path = ""
+expect = "Context."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Lay out quads"
+body = "Fill the first area with few quads and keep flow lines clean; fix red points that disturb the flow."
+menu_path = "Free form"
+expect = "A smooth first patch."
+tip = "Fewer quads = smoother surfaces."
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Massage"
+body = "Use local smoothing on selected points, then snap mode and adjust points directly; brush smooth."
+menu_path = "Free form > Local smoothing, Brush smooth"
+expect = "Better reflections."
+tip = "With snap on, brush smooth can't over-smooth."
+video_at = "12:00"
+part = 0
+
+[[steps]]
+title = "Add detail"
+body = "Increase resolution to subdivide everything at once, then adjust."
+menu_path = "More tools > Increase resolution"
+expect = "More control points."
+tip = ""
+video_at = "18:00"
+part = 0
+
+[[steps]]
+title = "Hide what's in the way"
+body = "In Edit scan, hide selected mesh areas so you can reach the next surface."
+menu_path = "Edit scan > Hide selected"
+expect = "Clear access."
+tip = ""
+video_at = "21:00"
+part = 0
+
+[[steps]]
+title = "More surfaces"
+body = "Build several separate free form surfaces for twisting areas, each oversized."
+menu_path = "Free form"
+expect = "All areas covered."
+tip = "Separate surfaces are easier to handle than one."
+video_at = "24:00"
+part = 0
+
+[[steps]]
+title = "Planes and trim"
+body = "Fit a plane on primitives, snap points to it, hide the mesh and trim."
+menu_path = "Extract primitives, Trim"
+expect = "A closed model."
+tip = ""
+video_at = "30:00"
+part = 0
+
+[[steps]]
+title = "Compare with auto"
+body = "Cut the mesh apart and run auto free form (medium, 2000 target quads)."
+menu_path = "Auto surface"
+expect = "Many more quads, harder to edit."
+tip = "Auto surface is still fully editable."
+video_at = "39:00"
+part = 0
+
+[[quiz]]
+q = "Why use few quads in manual free form?"
+choices = ["For smoother surfaces", "For a bigger file", "It's required"]
+answer = 0
+
+[[quiz]]
+q = "What does Increase resolution do?"
+choices = ["Exports the surface", "Subdivides every quad", "Hides the mesh"]
+answer = 1

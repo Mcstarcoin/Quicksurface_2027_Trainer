@@ -1,0 +1,205 @@
+slug = "sketch-to-surface"
+title = "From sketch to surface"
+module = "sketch-2d"
+site_group = "2D sketch"
+order = 36
+minutes = 36
+difficulty = "intermediate"
+summary = "Turn 2D sketches into extruded and revolved surfaces and fit primitives in the sketch."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=2d-sketching-revolved-and-extruded-surfaces"
+video = { youtube_id = "1dGqnUftV4M" }
+tools = ["Mesh selection", "Create sketch", "Stacked sections", "Line", "Arc", "Modify", "Snapping", "Shift-paint fit", "Tangent arc", "Curve", "Control points", "Tolerance display", "Fit primitives mode", "Fit line", "Fit arc / circle", "Auto sketcher", "Splines mode"]
+samples = []
+builtin_example = ""
+prereqs = ["sections-and-outlines"]
+replaces = ["2d-sketching-revolved-and-extruded-surfaces", "fit-primitives-in-2D-sketch-mode"]
+status = "draft"
+
+[[parts]]
+title = "2D Sketching, Revolved and Extruded surfaces"
+youtube_id = "1dGqnUftV4M"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=2d-sketching-revolved-and-extruded-surfaces"
+minutes = 26
+
+[[parts]]
+title = "Fit primitives in 2D Sketch mode"
+youtube_id = "YpTJ2dHkpFI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fit-primitives-in-2D-sketch-mode"
+minutes = 10
+
+[[steps]]
+title = "Select and section"
+body = "Select the area of interest on the mesh, then create a revolved 2D sketch using selected points only and stacked sections."
+menu_path = "2D sketch > Create sketch"
+expect = "Dense, representative section points in sketch edit mode."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Draw lines and arcs"
+body = "Draw a line from the toolbar or right-click menu; click an end point to chain the next one. A 3-click arc works the same way."
+menu_path = "2D sketch > Line / Arc"
+expect = "Orange end points are open; black ones are snapped together."
+tip = "Open (orange) ends become surface edges."
+video_at = "01:30"
+part = 0
+
+[[steps]]
+title = "Modify and snap"
+body = "In Modify mode drag end points; they snap to points and to vertical/horizontal alignments. Hold Ctrl for angle helper lines, Alt to turn snapping off."
+menu_path = "2D sketch > Modify"
+expect = "Precise placement, e.g. an exact 45° line."
+tip = "Snap distance and angle step are set in the panel."
+video_at = "03:00"
+part = 0
+
+[[steps]]
+title = "Type exact values"
+body = "Select a line and type its length (64 mm in the video)."
+menu_path = "2D sketch > Modify > length"
+expect = "The line takes that exact size."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Paint to fit lines"
+body = "In Modify mode hold Shift and paint over points to fit lines fast."
+menu_path = "Shift + paint"
+expect = "Lines within 0.5° of horizontal or vertical are made exactly so."
+tip = ""
+video_at = "08:00"
+part = 0
+
+[[steps]]
+title = "Close and check the surface"
+body = "Snap the profile ends onto the revolve axis, then Close. Double-click the surface to edit the sketch again."
+menu_path = "2D sketch > Close"
+expect = "A closed revolved surface."
+tip = ""
+video_at = "10:30"
+part = 0
+
+[[steps]]
+title = "Add tangent arcs"
+body = "Pull the line ends slightly past the fillet, then Tangent arc from one end to the other; round the radius (e.g. 2.2 mm)."
+menu_path = "2D sketch > Tangent arc"
+expect = "A smooth fillet with a clean radius."
+tip = "Place end points first for a good result."
+video_at = "12:00"
+part = 0
+
+[[steps]]
+title = "Draw free curves"
+body = "Use Curve for organic profiles; double-click to add points and turn on control points to adjust smoothness and tangency."
+menu_path = "2D sketch > Curve"
+expect = "A smooth curve joining lines tangentially."
+tip = "Lower snap distance for finer control."
+video_at = "16:00"
+part = 0
+
+[[steps]]
+title = "Check against tolerance"
+body = "Set the tolerance display (e.g. 50 µm) and use pass/fail colours while dragging."
+menu_path = "2D sketch > Tolerance display"
+expect = "Green where the profile is within tolerance, red where not."
+tip = "Hold Alt to move very precisely."
+video_at = "20:30"
+part = 0
+
+[[steps]]
+title = "Quick fit with Shift"
+body = "In a sketch with one section, hold Shift and paint over section points."
+menu_path = "2D sketch (Shift + paint)"
+expect = "A best-fit line or arc appears automatically."
+tip = "Click an arc's R to convert it to a full circle."
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Fit primitives mode"
+body = "For tricky areas enter Fit primitives mode (first item on the left) and paint the points you trust."
+menu_path = "2D sketch > Fit primitives"
+expect = "Points are marked but not fitted yet."
+tip = "Hold Alt and paint to unmark."
+video_at = "01:30"
+part = 1
+
+[[steps]]
+title = "Fit on request"
+body = "Right-click and choose Fit line, Fit arc or Fit circle."
+menu_path = "Right-click > Fit line / arc / circle"
+expect = "A primitive fitted to just those points."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Make a single revolve profile"
+body = "Create a sketch for a revolved surface so you get one clean profile."
+menu_path = "2D sketch > Create sketch > Revolved"
+expect = "One section profile."
+tip = "Auto sketcher works best on a single profile."
+video_at = "03:30"
+part = 1
+
+[[steps]]
+title = "Run the auto sketcher"
+body = "Press the auto sketcher button. Red points will become lines, white ones arcs."
+menu_path = "2D sketch > Auto sketcher"
+expect = "Points are segmented by curvature."
+tip = "Use the join option to bridge small scan gaps."
+video_at = "04:30"
+part = 1
+
+[[steps]]
+title = "Tune and preview"
+body = "Adjust the segmentation and noise sliders (mid is a good start), then Preview."
+menu_path = "Auto sketcher > Sliders, Preview"
+expect = "Lines and arcs are fitted where possible."
+tip = ""
+video_at = "05:30"
+part = 1
+
+[[steps]]
+title = "Guide it by painting"
+body = "Paint points to force lines (Alt to unpaint), Preview again, then Accept."
+menu_path = "Auto sketcher > paint"
+expect = "A better split into lines and arcs. Reset clears it."
+tip = ""
+video_at = "06:30"
+part = 1
+
+[[steps]]
+title = "Finish with tangent arcs"
+body = "Close remaining gaps with the Tangent arc tool."
+menu_path = "2D sketch > Tangent arc"
+expect = "A connected profile."
+tip = ""
+video_at = "08:00"
+part = 1
+
+[[steps]]
+title = "Free form profiles"
+body = "For organic shapes use Splines mode, set a tolerance or a fixed point count, Preview and Accept."
+menu_path = "Auto sketcher > Splines"
+expect = "One spline curve with editable handles."
+tip = ""
+video_at = "09:00"
+part = 1
+
+[[quiz]]
+q = "In a 2D sketch, what does an orange end point mean?"
+choices = ["It is selected", "It is on the axis", "It is not connected to another entity"]
+answer = 2
+
+[[quiz]]
+q = "What does holding Shift while painting in a 2D sketch do?"
+choices = ["Deletes points", "Fits a line or arc through the painted points straight away", "Pans the view"]
+answer = 1
+
+[[quiz]]
+q = "Which key turns snapping off while you drag?"
+choices = ["Shift", "Ctrl", "Alt"]
+answer = 2

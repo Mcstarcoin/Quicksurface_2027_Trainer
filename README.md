@@ -1,6 +1,6 @@
 # Quicksurface 2027 Trainer
 
-A guided course for [QUICKSURFACE](https://www.quicksurface.com/?p=quicksurface8_tutorials), written in Rust. It turns the official video tutorials into 146 lessons in 13 modules, with written step-by-step instructions, quizzes, one-command sample-file downloads and a game-style progress tracker (XP, levels, streaks and badges).
+A guided course for [QUICKSURFACE](https://www.quicksurface.com/?p=quicksurface8_tutorials), written in Rust. It turns the 146 official video tutorials into 57 richer lessons in 13 modules (29 course lessons and 28 projects), with written step-by-step instructions, quizzes, one-command sample-file downloads and a game-style progress tracker (XP, levels, streaks and badges).
 
 > Unofficial learning aid, not affiliated with QUICKSURFACE. Videos and sample files belong to their owners. The trainer downloads them from the official sites when you need them and never bundles them.
 
@@ -89,7 +89,7 @@ The installer is written to `target\distrib\qs-app-x86_64-pc-windows-msvc.msi`. 
 | `crates/qs-progress` | Progress tracker: XP, levels, streaks, badges (`badges.toml`) and stats |
 | `content/modules.toml` | The 13 modules and 3 learning paths |
 | `content/samples.toml` | Every sample ZIP with its download URLs and checksum |
-| `content/lessons/<slug>.toml` | One file per lesson |
+| `content/lessons/<slug>.toml` | One file per lesson; a lesson can combine several tutorials as parts |
 | `tools/gen-content` | Makes lesson stubs from a captured site catalog |
 | `tools/sync-catalog` | Crawls the tutorials site and reports what changed |
 | `assets/`, `tools/make-icon` | App icon and the script that draws it |
@@ -118,7 +118,9 @@ choices = ["Brush", "Extrude", "Fillet"]
 answer = 0
 ```
 
-Aim for 4 to 12 steps and 2 to 3 questions. Use `verified` only for lessons tried step by step in QUICKSURFACE. Check your work with `qs-trainer --content content validate`; `--content` reads lessons from disk instead of the copy built into the binary.
+**Combining tutorials.** A lesson can cover several official tutorials. List each video as a `[[parts]]` entry (`title`, `youtube_id`, `official_url`, `minutes`) and give each step `part = <index>` (from 0) so its video button opens the right video. Put the old lesson slugs in `replaces = [...]`: learners who finished one of them keep it as done.
+
+Aim for 4 to 12 steps per tutorial and 2 to 3 questions. Use `verified` only for lessons tried step by step in QUICKSURFACE. Check your work with `qs-trainer --content content validate`; `--content` reads lessons from disk instead of the copy built into the binary.
 
 **Keeping up with the site.** On a computer that can reach quicksurface.com, `cargo run -p sync-catalog -- --content content --out sync-report.md` lists new and changed tutorials. `python3 tools/gen-content/gen_content.py <catalog.json>` adds stubs for new ones and never overwrites lessons that are already written.
 

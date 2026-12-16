@@ -5,13 +5,15 @@
 //!
 //! - `content/modules.toml`: modules (`[[module]]`) and learning paths (`[[path]]`)
 //! - `content/samples.toml`: downloadable sample files (`[[sample]]`)
-//! - `content/lessons/<slug>.toml`: one lesson each
+//! - `content/lessons/<slug>.toml`: one lesson each; a lesson can combine
+//!   several tutorial videos as `[[parts]]`
 //!
 //! ```
 //! let catalog = qs_catalog::Catalog::load_embedded().unwrap();
 //! assert!(catalog.validate().is_ok());
-//! let lesson = catalog.lesson("fillet").unwrap();
+//! let lesson = catalog.lesson("fillets-chamfers-helixes").unwrap();
 //! assert_eq!(catalog.module(&lesson.module).unwrap().id, "cad-features");
+//! assert_eq!(lesson.parts.len(), 3);
 //! ```
 
 mod model;
@@ -24,8 +26,8 @@ use std::path::{Path, PathBuf};
 use include_dir::{include_dir, Dir};
 
 pub use model::{
-    parse_timestamp, Difficulty, LearningPath, Lesson, LessonStatus, Module, QuizQuestion, Sample,
-    Step, Video,
+    parse_timestamp, Difficulty, LearningPath, Lesson, LessonStatus, Module, Part, QuizQuestion,
+    Sample, Step, Video,
 };
 pub use search::Filter;
 pub use validate::{Issue, Severity, ValidationReport};

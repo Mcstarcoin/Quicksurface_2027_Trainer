@@ -1,0 +1,178 @@
+slug = "project-roll-unroll-and-decals"
+title = "Project: roll-unroll and decals"
+module = "workshops"
+site_group = "Workshops"
+order = 113
+minutes = 70
+difficulty = "advanced"
+summary = "Unroll curved surfaces and place decals on a car door."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=how-to-use-roll-unroll-feature-in-QUICKSURFACE"
+video = { youtube_id = "jlnnvFkOmx8" }
+tools = ["Fit cylinder", "Plane", "Align by coordinate system", "Unroll", "2D sketch", "Roll sketch", "Loft", "Trim", "Circular pattern", "Edit scan > Hide selected", "3D sketch", "Fill surface", "Fit options", "Show hidden", "Blend curve", "Cut", "Flatten", "Export DXF"]
+samples = ["cardoor"]
+builtin_example = ""
+prereqs = ["project-hybrid-modelling"]
+replaces = ["how-to-use-roll-unroll-feature-in-QUICKSURFACE", "car-door-decal"]
+status = "draft"
+
+[[parts]]
+title = "How to use Roll-Unroll feature in QUICKSURFACE"
+youtube_id = "jlnnvFkOmx8"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=how-to-use-roll-unroll-feature-in-QUICKSURFACE"
+minutes = 59
+
+[[parts]]
+title = "Creating decals on a car door"
+youtube_id = "q-pkNtcjACY"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=car-door-decal"
+minutes = 11
+
+[[steps]]
+title = "Align"
+body = "Fit a cylinder, a perpendicular plane and a sketch from a cut-out as the third reference; align."
+menu_path = "Extract primitives, Align"
+expect = "The part is aligned."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Unroll"
+body = "Unroll the scan on the cylinder, pick the start position and preview."
+menu_path = "Scan data > Unroll"
+expect = "A flat mesh of the groove."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Sketch the groove"
+body = "On the unrolled mesh, sketch the groove at the top and the deepest part (Shift fits, Ctrl connects)."
+menu_path = "2D sketch"
+expect = "Groove curves."
+tip = "Decide whether differences are wear or design."
+video_at = "06:30"
+part = 0
+
+[[steps]]
+title = "Roll back"
+body = "Roll the sketches back onto the part (3D sketches can be rolled too)."
+menu_path = "Roll sketch"
+expect = "Curves in 3D."
+tip = ""
+video_at = "12:00"
+part = 0
+
+[[steps]]
+title = "Loft and trim"
+body = "Loft the closed loops with 5 mm expand and trim until it is a solid."
+menu_path = "Loft, Trim"
+expect = "A solid; hide parts to find leftovers if it says multiple surfaces."
+tip = ""
+video_at = "15:00"
+part = 0
+
+[[steps]]
+title = "Holes"
+body = "Sketch circles on a good section, extrude and cut; snap to old circle centres."
+menu_path = "2D sketch, Cut"
+expect = "Mounting holes."
+tip = ""
+video_at = "21:00"
+part = 0
+
+[[steps]]
+title = "Circular pattern trick"
+body = "Use a circular pattern with an odd angle to repeat a feature."
+menu_path = "CAD > Circular pattern"
+expect = "Repeated features."
+tip = ""
+video_at = "30:00"
+part = 0
+
+[[steps]]
+title = "Unrolled is simpler"
+body = "An unrolled feature is often just a straight extrusion; the cylinder can be any cylindrical face."
+menu_path = "Unroll"
+expect = "Easier modelling."
+tip = "Roll back with the same frame you unrolled with."
+video_at = "39:00"
+part = 0
+
+[[steps]]
+title = "Hide the opening"
+body = "Auto surface doesn't work here. In Edit scan, brush and hide the door handle area."
+menu_path = "Edit scan > Hide selected"
+expect = "A smooth door area."
+tip = ""
+video_at = "00:40"
+part = 1
+
+[[steps]]
+title = "Draw the outline"
+body = "With 3D sketching, click curves on the scan to draw the decal outline as four curves."
+menu_path = "Surfacing > 3D sketch"
+expect = "The decal outline on the door."
+tip = "Keep the shape simple enough to flatten."
+video_at = "01:20"
+part = 1
+
+[[steps]]
+title = "Fill the surface"
+body = "Fill the four curves with Select edge chain on. Edit it: remove smoothing and max degree, raise the resolution."
+menu_path = "Surfacing > Fill surface"
+expect = "The surface lies on the scan."
+tip = ""
+video_at = "02:40"
+part = 1
+
+[[steps]]
+title = "Cut the opening"
+body = "Show hidden triangles, draw the handle opening with 3D curves and blend curves, then cut it from the surface."
+menu_path = "Show hidden, 3D sketch, Cut"
+expect = "A decal shape with a hole."
+tip = ""
+video_at = "04:00"
+part = 1
+
+[[steps]]
+title = "Flatten"
+body = "Save, then Surfacing > Flatten (Refined method keeps holes), pick a corner point."
+menu_path = "Surfacing > Flatten"
+expect = "A flat pattern."
+tip = ""
+video_at = "06:40"
+part = 1
+
+[[steps]]
+title = "Check stretch"
+body = "Turn on analysis: stretch and shrink colours, e.g. 1% okay, 3% max for vinyl."
+menu_path = "Flatten > Analysis"
+expect = "You know the vinyl will fit."
+tip = ""
+video_at = "08:00"
+part = 1
+
+[[steps]]
+title = "Export"
+body = "Edit the 2D sketch, reposition with the manipulator and export as DXF for the printer."
+menu_path = "File > Export"
+expect = "A cut file for the vinyl printer."
+tip = ""
+video_at = "09:20"
+part = 1
+
+[[quiz]]
+q = "What does Unroll do?"
+choices = ["Flattens a cylindrical scan onto a plane", "Deletes the mesh", "Mirrors the part"]
+answer = 0
+
+[[quiz]]
+q = "Which flatten method keeps inner holes better?"
+choices = ["Refined", "Simple", "Fast"]
+answer = 0
+
+[[quiz]]
+q = "What must you use when rolling back?"
+choices = ["A new plane", "The same cylinder frame you unrolled with", "The Z axis"]
+answer = 1

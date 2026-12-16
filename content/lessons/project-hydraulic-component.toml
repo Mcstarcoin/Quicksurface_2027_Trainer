@@ -1,0 +1,113 @@
+slug = "project-hydraulic-component"
+title = "Project: hydraulic component"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 134
+minutes = 23
+difficulty = "advanced"
+summary = "Reverse engineer a hydraulic component."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=hydraulic_component"
+video = { youtube_id = "iMGXIR9Yxbg" }
+tools = ["Fit cylinder", "Plane", "Align by coordinate system", "Chamfer", "Fit hexagon", "Revolve", "Linear pattern", "Cylinder from face", "Helix", "Auto adjust", "Sweep", "Cut from selected solid", "Fillet"]
+samples = ["hydraulic_fitting"]
+builtin_example = ""
+prereqs = ["project-steering-wheel-insert"]
+replaces = ["hydraulic_component"]
+status = "draft"
+
+[[parts]]
+title = "Hydraulic component"
+youtube_id = "iMGXIR9Yxbg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=hydraulic_component"
+minutes = 23
+
+[[steps]]
+title = "Align"
+body = "Fit a cylinder and a perpendicular plane, plus a third plane; align by coordinate system."
+menu_path = "Extract primitives, Align"
+expect = "The fitting is aligned."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Body and chamfer"
+body = "Extend the cylinder, add a 38° chamfer."
+menu_path = "Extend, Chamfer"
+expect = "Main body."
+tip = ""
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Hexagon"
+body = "Select slice points and Fit hexagon, extrude oversized, then trim with revolved profiles on both sides."
+menu_path = "Fit hexagon, Extrude, Revolve, Trim"
+expect = "The hex nut shape."
+tip = ""
+video_at = "02:45"
+part = 0
+
+[[steps]]
+title = "Grooves by pattern"
+body = "Sketch one groove and linear pattern it along a line through the groove bottoms (spacing about 3.6)."
+menu_path = "2D sketch > Linear pattern"
+expect = "Patterned grooves on a conical part."
+tip = ""
+video_at = "06:15"
+part = 0
+
+[[steps]]
+title = "Combine"
+body = "Revolve, combine with the body. Rely on scan dimensions when you have no drawing."
+menu_path = "Revolve, Combine"
+expect = "One solid."
+tip = ""
+video_at = "10:00"
+part = 0
+
+[[steps]]
+title = "Thread blank"
+body = "Construct a cylinder from a face, set a rounded diameter, revolve an oversized blank with the run-out."
+menu_path = "Cylinder, Revolve"
+expect = "A blank ready for the thread."
+tip = "Real threads are turned oversize, then cut."
+video_at = "11:15"
+part = 0
+
+[[steps]]
+title = "Helix"
+body = "Make a helix where the thread is complete; Auto adjust position and set the pitch (1.8)."
+menu_path = "Surfacing > Helix"
+expect = "The thread path."
+tip = ""
+video_at = "16:15"
+part = 0
+
+[[steps]]
+title = "Sweep and cut"
+body = "Sketch the thread profile, sweep it with edge chain, and Cut from selected solid."
+menu_path = "Sweep, Cut from selected solid"
+expect = "The thread."
+tip = ""
+video_at = "18:45"
+part = 0
+
+[[steps]]
+title = "Finish"
+body = "Combine, fillet (0.75-1 mm) and cut the bore (11 mm)."
+menu_path = "Combine, Fillet, Cut"
+expect = "The finished fitting."
+tip = ""
+video_at = "21:15"
+part = 0
+
+[[quiz]]
+q = "What does Auto adjust do on a helix?"
+choices = ["Deletes it", "Mirrors it", "Fits its position and pitch to the scan"]
+answer = 2
+
+[[quiz]]
+q = "How do you pattern grooves on a cone?"
+choices = ["Circular pattern", "Copy by hand", "Linear pattern along a line through the grooves"]
+answer = 2

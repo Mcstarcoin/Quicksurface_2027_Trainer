@@ -1,0 +1,104 @@
+slug = "project-nozzle"
+title = "Project: nozzle prototype"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 124
+minutes = 14
+difficulty = "advanced"
+summary = "Model a nozzle prototype."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=nozzle-prototype"
+video = { youtube_id = "SPmpuzSdcJ0" }
+tools = ["Symmetry plane", "Mesh outline", "Middle line", "Align by coordinate system", "2D sketch", "Dimension", "Revolve", "Offset", "Sweep", "Trim", "Fillet"]
+samples = ["nozzle_prototype"]
+builtin_example = ""
+prereqs = ["project-shifter-knob"]
+replaces = ["nozzle-prototype"]
+status = "draft"
+
+[[parts]]
+title = "Nozzle Prototype"
+youtube_id = "SPmpuzSdcJ0"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=nozzle-prototype"
+minutes = 14
+
+[[steps]]
+title = "Understand the prototype"
+body = "A handmade nozzle of welded, bent pipes. Make it planar but keep the nozzle's curve."
+menu_path = ""
+expect = "Design goals."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Symmetry plane"
+body = "Draw an approximate symmetry plane and rebuild it."
+menu_path = "Construct > Symmetry plane"
+expect = "Symmetry plane on the pipe."
+tip = ""
+video_at = "01:40"
+part = 0
+
+[[steps]]
+title = "Axis from lines"
+body = "Outline the base, fit two lines and make the middle line as the axis."
+menu_path = "Mesh outline, Middle line"
+expect = "A reference axis."
+tip = ""
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Align"
+body = "Align by coordinate system: symmetry plane primary, middle line secondary."
+menu_path = "Align"
+expect = "The nozzle is aligned."
+tip = ""
+video_at = "03:20"
+part = 0
+
+[[steps]]
+title = "Revolved fittings"
+body = "Sketch with logical dimensions (26 mm pipe: radius 13; 18.75 radius), add radii and revolve."
+menu_path = "2D sketch, Dimension, Revolve"
+expect = "The base fittings."
+tip = "Use logical pipe sizes."
+video_at = "04:10"
+part = 0
+
+[[steps]]
+title = "Centre line of the bend"
+body = "Draw a line on the old axis and tangent arcs along the pipe, measure half the pipe (8.62) and offset to get the centre line."
+menu_path = "2D sketch, Offset"
+expect = "The sweep path."
+tip = ""
+video_at = "06:40"
+part = 0
+
+[[steps]]
+title = "Sweep the pipe"
+body = "Sketch an 18.75 mm circle at the path start and sweep."
+menu_path = "Surfacing > Sweep"
+expect = "The bent pipe."
+tip = "Ask the owner about real pipe sizes."
+video_at = "09:10"
+part = 0
+
+[[steps]]
+title = "Trim and finish"
+body = "Trim with the revolve, add a fillet, sketch the slash cut and trim."
+menu_path = "Trim, Fillet"
+expect = "A STEP-ready nozzle for tube benders."
+tip = ""
+video_at = "11:40"
+part = 0
+
+[[quiz]]
+q = "How do you get a pipe's centre line?"
+choices = ["Offset the outline by half the pipe diameter", "Use the mesh edge", "Mirror it"]
+answer = 0
+
+[[quiz]]
+q = "Which feature makes a bent pipe from a profile and a path?"
+choices = ["Extrude", "Sweep", "Revolve"]
+answer = 1

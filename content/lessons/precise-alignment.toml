@@ -1,0 +1,265 @@
+slug = "precise-alignment"
+title = "Precise alignment"
+module = "alignment"
+site_group = "Aligning objects in space"
+order = 22
+minutes = 27
+difficulty = "intermediate"
+summary = "Match a scan to CAD or to another scan with N points, then refine with fine alignment."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=n-points-alignment"
+video = { youtube_id = "JaKijy4iJAA" }
+tools = ["Align interactive", "Align by N points", "Fine alignment", "Fast compare", "Extract Primitives", "Cut solids", "2D sketch", "Compare", "Fine align reference mesh", "Mesh selection", "Extract primitives", "Segmentation", "Fit plane", "Deviation", "Mesh sketch", "Middle line", "Align by coordinate system"]
+samples = ["npointsalign"]
+builtin_example = ""
+prereqs = ["square-a-scan"]
+replaces = ["n-points-alignment", "fine-alignment-of-reference-mesh", "align-two-incomplete-scans-of-one-liner-part"]
+status = "draft"
+
+[[parts]]
+title = "N Points alignment"
+youtube_id = "JaKijy4iJAA"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=n-points-alignment"
+minutes = 12
+
+[[parts]]
+title = "Fine alignment of reference mesh"
+youtube_id = "RC4xVJQnXIE"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fine-alignment-of-reference-mesh"
+minutes = 5
+
+[[parts]]
+title = "Align two incomplete scans of one liner part"
+youtube_id = "lsOGizKHhjA"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=align-two-incomplete-scans-of-one-liner-part"
+minutes = 10
+
+[[steps]]
+title = "Load scan and CAD"
+body = "Open the scan, then import the original CAD model of the part that was later modified."
+menu_path = "Main button > Open / Import"
+expect = "Scan and CAD sit in different places."
+tip = "The idea: update existing CAD to match the modified part."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Rough placement by view"
+body = "Select the mesh, Align interactive, put the CAD in top view and orient the mesh the same way on screen, then Align to current view."
+menu_path = "Align > Align interactive > Current view"
+expect = "Mesh and CAD face the same way."
+tip = "Park the mesh to one side for a clear view."
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Pick N points"
+body = "Start Align by N points. Click a point on the moving mesh, then the same spot on the reference, in the same order."
+menu_path = "Align > Align by N points"
+expect = "Numbered markers on both objects."
+tip = "At least 3 pairs, roughly placed, spread out in space, not in a line."
+video_at = "02:00"
+part = 0
+
+[[steps]]
+title = "Preview and fix"
+body = "Press Preview. If points were in a line the fit is bad: Reset, remove points and pick more spread-out ones."
+menu_path = "Align by N points > Preview / Reset"
+expect = "The mesh snaps close to the CAD. Press OK."
+tip = ""
+video_at = "03:00"
+part = 0
+
+[[steps]]
+title = "Check with compare"
+body = "Run Fast compare to see the deviation."
+menu_path = "Analysis > Fast compare"
+expect = "Colour map: close, but not perfect."
+tip = ""
+video_at = "04:00"
+part = 0
+
+[[steps]]
+title = "Run fine alignment"
+body = "Run Fine alignment with the default 3 mm look-up distance."
+menu_path = "Align > Fine alignment"
+expect = "A best fit over all points."
+tip = "Needs the scan to be already close."
+video_at = "04:30"
+part = 0
+
+[[steps]]
+title = "Fit only trusted areas"
+body = "Edit the mesh, select only reliable areas (main planes), close, then run Fine alignment again."
+menu_path = "Edit scan (select), Align > Fine alignment"
+expect = "The fit uses only the selection and lands better."
+tip = ""
+video_at = "05:00"
+part = 0
+
+[[steps]]
+title = "Model the changes"
+body = "Extract a cylinder and plane, make the cylinder solid and cut it from the CAD body; add a sketch-and-extrude for the other cut."
+menu_path = "Extract Primitives, Cut solids, 2D sketch"
+expect = "The CAD now matches the modified scan."
+tip = ""
+video_at = "06:30"
+part = 0
+
+[[steps]]
+title = "Report the deviation"
+body = "Compare again, click to place labels and copy the image to the clipboard for a report."
+menu_path = "Analysis > Copy image"
+expect = "A deviation image ready to paste into Word."
+tip = ""
+video_at = "08:30"
+part = 0
+
+[[steps]]
+title = "Align scan to scan"
+body = "Same tool works for two partial scans: select the mesh to move, pick matching marker points on both, Preview, OK, then Fine alignment with a smaller distance (0.5 mm)."
+menu_path = "Align > Align by N points, Fine alignment"
+expect = "The two scans overlap."
+tip = ""
+video_at = "09:30"
+part = 0
+
+[[steps]]
+title = "Finish your CAD model"
+body = "Build the model with clean design intent: perfect lines, dimensions, revolve."
+menu_path = "2D sketch, Revolve"
+expect = "A perfect CAD model over the scan."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Compare"
+body = "Press Compare to see how the scan deviates from your model."
+menu_path = "Analysis > Compare"
+expect = "Colour map shows some offset: misalignment or a deformed part."
+tip = ""
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Fine align the reference mesh"
+body = "Start Fine align reference mesh and set the search tolerance."
+menu_path = "Align > Fine align reference mesh"
+expect = "Only scan points within that envelope around the CAD are used."
+tip = "Keeps unmodelled areas (like a shank) out of the fit."
+video_at = "01:30"
+part = 1
+
+[[steps]]
+title = "Apply and compare again"
+body = "Press OK, then Compare."
+menu_path = "Analysis > Compare"
+expect = "The scan moved closer; your CAD is not changed."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Prioritise key surfaces"
+body = "Select the important areas on the mesh (top face, a cylinder) with mesh selection."
+menu_path = "Edit scan > Select"
+expect = "Those areas are highlighted."
+tip = ""
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "Run it on the selection"
+body = "Run Fine align reference mesh again, e.g. 0.5 mm tolerance."
+menu_path = "Align > Fine align reference mesh"
+expect = "The fit uses only the selected areas; key surfaces fall within tolerance."
+tip = "Do this as the last step of every project."
+video_at = "03:30"
+part = 1
+
+[[steps]]
+title = "Pick a shared surface"
+body = "Choose a flat surface that both scans share to use as the base."
+menu_path = ""
+expect = "You know your base surface."
+tip = "Point-pair alignment fails when scans barely overlap."
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Fit the base plane"
+body = "In Extract primitives, drag the segmentation slider, pick segments and Fit plane. Check deviation and refit if needed."
+menu_path = "Extract primitives > Fit plane"
+expect = "A good base plane on scan 1."
+tip = ""
+video_at = "00:30"
+part = 2
+
+[[steps]]
+title = "Sketch features"
+body = "Create a mesh sketch on the plane, slide the section, fit and connect lines, and add a middle line between two lines."
+menu_path = "2D sketch > Middle line"
+expect = "An axis line for alignment."
+tip = ""
+video_at = "02:30"
+part = 2
+
+[[steps]]
+title = "Align scan 1"
+body = "Align by coordinate system using the plane and two sketch lines."
+menu_path = "Align > Align by coordinate system"
+expect = "Scan 1 sits on the world axes."
+tip = ""
+video_at = "03:45"
+part = 2
+
+[[steps]]
+title = "Repeat for scan 2"
+body = "Hide scan 1, show scan 2; select with the brush, fit a plane, and sketch (Shift-click fits lines, Ctrl-draw connects them)."
+menu_path = "Edit scan > brush, Extract primitives"
+expect = "Plane and lines on scan 2."
+tip = ""
+video_at = "05:00"
+part = 2
+
+[[steps]]
+title = "Set the length"
+body = "Snap the middle line end to a perpendicular line, lock it and set its length to the real part dimension."
+menu_path = "Constraints > Lock / Dimension"
+expect = "The offset that keeps the total length right."
+tip = ""
+video_at = "06:30"
+part = 2
+
+[[steps]]
+title = "Align scan 2"
+body = "Align by coordinate system with the new features, then show both."
+menu_path = "Align > Align by coordinate system"
+expect = "Both scans line up end to end."
+tip = ""
+video_at = "07:30"
+part = 2
+
+[[steps]]
+title = "Check"
+body = "Extend the plane and run deviation on both scans."
+menu_path = "Analysis > Deviation"
+expect = "About 0.7 mm max on a 3 m part."
+tip = ""
+video_at = "08:00"
+part = 2
+
+[[quiz]]
+q = "What is the minimum number of point pairs for N points alignment?"
+choices = ["1", "3", "10"]
+answer = 1
+
+[[quiz]]
+q = "Does Fine align reference mesh change your CAD model?"
+choices = ["Yes, it rebuilds it", "No, it moves only the reference mesh", "It deletes features"]
+answer = 1
+
+[[quiz]]
+q = "What do you align each scan to when they barely overlap?"
+choices = ["Each other's points", "A coordinate system built from shared features", "A sphere"]
+answer = 1

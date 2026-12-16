@@ -1,0 +1,323 @@
+slug = "sections-and-outlines"
+title = "Sections and outlines"
+module = "sketch-2d"
+site_group = "2D sketch"
+order = 34
+minutes = 28
+difficulty = "beginner"
+summary = "Cut sections through the scan, stack them, and take outlines of a mesh."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-section"
+video = { youtube_id = "OIpr0sGNBRo" }
+tools = ["Create sketch", "Section plane", "Offset", "Define interactive", "Sketch on section plane", "Outline mesh", "Section for revolve", "Through selection only", "Stacked sections", "Magic wand", "Small segments removal", "Extrude", "Auto-create surface option", "Export IGES", "QSConnect transfer", "Brush off points", "Fit arc / line", "Corner trim", "Trim", "Offset selected entities", "Export DXF", "Transfer to SOLIDWORKS"]
+samples = []
+builtin_example = ""
+prereqs = []
+replaces = ["mesh-section", "stacked-sections", "mesh-outline", "individual-sketches", "outline-3d-mesh"]
+status = "draft"
+
+[[parts]]
+title = "Mesh section"
+youtube_id = "OIpr0sGNBRo"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-section"
+minutes = 10
+
+[[parts]]
+title = "Stacked Sections"
+youtube_id = "WH7Z0K8Bp-E"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=stacked-sections"
+minutes = 3
+
+[[parts]]
+title = "Mesh Outline"
+youtube_id = "Lbc3Xphjev0"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-outline"
+minutes = 3
+
+[[parts]]
+title = "Individual Sketches"
+youtube_id = "S-SRBb0JDpo"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=individual-sketches"
+minutes = 5
+
+[[parts]]
+title = "Outline 3D mesh"
+youtube_id = "uEJqQAAyVTY"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=outline-3d-mesh"
+minutes = 7
+
+[[steps]]
+title = "Start a sketch"
+body = "Choose Create sketch. Pick section for extruded (a flat slice) or for revolved surfaces."
+menu_path = "2D sketch > Create sketch"
+expect = "The section plane options appear."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Place the section plane"
+body = "Pick a standard plane (bottom, left, front), then drag the plane with the left mouse button."
+menu_path = "Create sketch > Bottom"
+expect = "The offset updates; the green line shows where the mesh is cut."
+tip = "Points are projected onto the sketch plane, so you can slice at one height and sketch at another."
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Other plane choices"
+body = "Make the plane perpendicular to a cylinder, pick a face of the CAD model, or use Define interactive and click on screen."
+menu_path = "Create sketch > Define interactive"
+expect = "A user-defined sketch plane."
+tip = ""
+video_at = "02:00"
+part = 0
+
+[[steps]]
+title = "Sketch where you cut"
+body = "Tick the option to create the sketch on the section plane itself instead of the reference plane."
+menu_path = "Create sketch > sketch on section"
+expect = "The sketch sits at the cut height."
+tip = ""
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Outline the mesh"
+body = "Turn on Outline to take the mesh silhouette seen square to the plane."
+menu_path = "Create sketch > Outline"
+expect = "Outline points of all visible triangles appear."
+tip = ""
+video_at = "04:00"
+part = 0
+
+[[steps]]
+title = "Section for revolve"
+body = "Switch to revolved: dragging rotates the plane around the axis."
+menu_path = "Create sketch > Section for revolved"
+expect = "Sections at any angle, projected onto the start plane."
+tip = ""
+video_at = "04:30"
+part = 0
+
+[[steps]]
+title = "Slice only a selection"
+body = "Select triangles on the mesh first, then tick Through selection only."
+menu_path = "Create sketch > Through selection only"
+expect = "Only selected triangles give section points."
+tip = "Clean profiles on busy parts."
+video_at = "05:00"
+part = 0
+
+[[steps]]
+title = "Start from a CAD face"
+body = "With a solid built, click its face and create a sketch; drag up to the next profile."
+menu_path = "Click face > Create sketch"
+expect = "The sketch uses that face as its plane."
+tip = ""
+video_at = "09:00"
+part = 0
+
+[[steps]]
+title = "Select the area"
+body = "Edit the mesh and magic-wand select the region you want to profile, then close the tool."
+menu_path = "Edit scan > Magic wand"
+expect = "The region is selected."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Create a sketch"
+body = "Start a 2D sketch and drag the plane into place."
+menu_path = "2D sketch > Create sketch"
+expect = "Through selection only is ticked automatically."
+tip = ""
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Turn on stacked sections"
+body = "Tick Stacked sections."
+menu_path = "Create sketch > Stacked sections"
+expect = "The volume of the selection is found and sliced 20 times by default."
+tip = "Untick and re-tick to reset."
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Adjust the range"
+body = "Drag the two box handles to set where the slices start and end."
+menu_path = "Stacked sections > handles"
+expect = "Only the useful part is sliced."
+tip = ""
+video_at = "02:00"
+part = 1
+
+[[steps]]
+title = "Fit on dense data"
+body = "Create the sketch, hide the mesh, and fit a circle through the projected points."
+menu_path = "2D sketch > Fit"
+expect = "Many slices' points make the fit more accurate."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "See why a section isn't enough"
+body = "Try sections at different heights: none gives the full silhouette."
+menu_path = "2D sketch > Create sketch"
+expect = "Each slice catches only part of the outline."
+tip = "Outline mesh exists since version 11."
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Outline the mesh"
+body = "Place the plane anywhere (only its direction matters) and click Outline mesh."
+menu_path = "Create sketch > Outline mesh"
+expect = "The mesh's full silhouette in that direction."
+tip = ""
+video_at = "00:30"
+part = 2
+
+[[steps]]
+title = "Remove small bits"
+body = "Raise Small segments removal (15 in the video) and press Enter."
+menu_path = "Outline mesh > Small segments removal"
+expect = "Small floating pieces disappear."
+tip = ""
+video_at = "01:00"
+part = 2
+
+[[steps]]
+title = "Use it as a sketch"
+body = "Press OK and fit lines, arcs and tangent arcs as usual."
+menu_path = "2D sketch"
+expect = "A clean outline profile."
+tip = ""
+video_at = "01:30"
+part = 2
+
+[[steps]]
+title = "Extrude"
+body = "Close the sketch to make an extrusion, e.g. for packaging."
+menu_path = "2D sketch > Close, Extrude"
+expect = "An extruded outline body."
+tip = ""
+video_at = "02:00"
+part = 2
+
+[[steps]]
+title = "Turn off automatic surfaces"
+body = "When creating a sketch, untick the option that builds the extruded surface on OK."
+menu_path = "2D sketch > Create sketch"
+expect = "The sketch stays a sketch; no surface appears."
+tip = "With the option on, a surface is rebuilt every time you edit."
+video_at = "00:30"
+part = 3
+
+[[steps]]
+title = "Draw the profiles"
+body = "Fit a circle and lines for one sketch, then make a revolved sketch for a second profile."
+menu_path = "2D sketch"
+expect = "Two standalone sketches."
+tip = ""
+video_at = "01:00"
+part = 3
+
+[[steps]]
+title = "Export as IGES"
+body = "Select the sketches and Export, choosing IGES (sketches can't go to STEP)."
+menu_path = "Main button > Export > IGES"
+expect = "An IGES file of curves."
+tip = ""
+video_at = "02:30"
+part = 3
+
+[[steps]]
+title = "Or transfer live with QSConnect"
+body = "In a sketch, set the axis mapping and press Transfer with your CAD package (SOLIDWORKS here) running."
+menu_path = "2D sketch > QS Connect > Transfer"
+expect = "The sketch appears in SOLIDWORKS, ready to dimension and extrude."
+tip = "A revolve sketch arrives with its centre line."
+video_at = "03:30"
+part = 3
+
+[[steps]]
+title = "Outline the aligned scan"
+body = "Create a 2D sketch and click Outline mesh."
+menu_path = "2D sketch > Create sketch > Outline mesh"
+expect = "The outer silhouette of the part."
+tip = "Goal: a foam cut-out for packaging."
+video_at = "00:30"
+part = 4
+
+[[steps]]
+title = "Clean up stray points"
+body = "Brush off reference points you don't need (optional)."
+menu_path = "2D sketch > brush"
+expect = "Only the outline points remain."
+tip = ""
+video_at = "01:00"
+part = 4
+
+[[steps]]
+title = "Fit the shape"
+body = "Use Fit primitives: brush arcs, then switch to Fit line and click line segments."
+menu_path = "2D sketch > Fit primitives"
+expect = "A rough outline of arcs and lines (orange ends are still open)."
+tip = "Rectangles and slots can be fitted too."
+video_at = "01:30"
+part = 4
+
+[[steps]]
+title = "Join everything"
+body = "Snap ends, then Corner trim (brush over end points), Ctrl-brush to fillet, and Trim leftovers."
+menu_path = "2D sketch > Corner trim / Trim"
+expect = "A closed profile with blue (connected) ends."
+tip = ""
+video_at = "03:00"
+part = 4
+
+[[steps]]
+title = "Add clearance"
+body = "Double-click the chain to select it all and use Offset selected entities (0.1-0.2 mm). Delete the inner chain."
+menu_path = "2D sketch > Offset selected entities"
+expect = "An outline slightly larger than the part."
+tip = ""
+video_at = "04:30"
+part = 4
+
+[[steps]]
+title = "Export for the cutter"
+body = "Export as DXF (version 14) or IGES curves, or transfer straight to SOLIDWORKS."
+menu_path = "Export > DXF / Transfer to SOLIDWORKS"
+expect = "A 2D file for the plotter or cutting machine."
+tip = ""
+video_at = "05:30"
+part = 4
+
+[[quiz]]
+q = "What does Through selection only do?"
+choices = ["Selects the whole mesh", "Takes section points only from selected triangles", "Deletes unselected triangles"]
+answer = 1
+
+[[quiz]]
+q = "Why use stacked sections?"
+choices = ["It makes the file smaller", "It aligns the part", "More points from many slices give a more accurate fit"]
+answer = 2
+
+[[quiz]]
+q = "For Outline mesh, what matters about the sketch plane?"
+choices = ["Only its direction", "Its exact height", "Its colour"]
+answer = 0
+
+[[quiz]]
+q = "Which file format must you use to export sketches?"
+choices = ["STEP", "IGES", "STL"]
+answer = 1
+
+[[quiz]]
+q = "Why offset the packaging outline?"
+choices = ["To smooth it", "To give clearance so the part fits the cut-out", "To mirror it"]
+answer = 1

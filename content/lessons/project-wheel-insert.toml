@@ -1,0 +1,113 @@
+slug = "project-wheel-insert"
+title = "Project: wheel insert"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 128
+minutes = 108
+difficulty = "advanced"
+summary = "Model a detailed wheel insert."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=diablo-wheel"
+video = { youtube_id = "_qnBSeMupBs" }
+tools = ["Align", "Fit surface", "Free form", "Loft", "Tangency", "Sweep", "Trim", "Fillet", "Project", "Offset", "Fill surface", "Revolve", "Solid trim"]
+samples = ["rim_insert"]
+builtin_example = ""
+prereqs = ["project-battery-foot"]
+replaces = ["diablo-wheel"]
+status = "draft"
+
+[[parts]]
+title = "Wheel Insert"
+youtube_id = "_qnBSeMupBs"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=diablo-wheel"
+minutes = 108
+
+[[steps]]
+title = "Study the part"
+body = "A cast wheel insert with a curved W shape; scan quality is mixed."
+menu_path = ""
+expect = "A plan."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Align and fit"
+body = "Align to the coordinate system, then fit the main surface again for a cleaner result."
+menu_path = "Align, Fit surface"
+expect = "Main surface."
+tip = ""
+video_at = "05:20"
+part = 0
+
+[[steps]]
+title = "Free form edges"
+body = "Adjust free form vertices and ignore small markers and noise."
+menu_path = "Free form"
+expect = "A clean top."
+tip = ""
+video_at = "10:40"
+part = 0
+
+[[steps]]
+title = "Lofts"
+body = "Loft with tangency; where tangency control isn't enough, edit the free form surface."
+menu_path = "Loft"
+expect = "Smooth transitions."
+tip = ""
+video_at = "16:00"
+part = 0
+
+[[steps]]
+title = "Side surfaces"
+body = "Sweep curved profiles along paths for the curved side faces; pick sections where the scan is clean."
+menu_path = "Sweep"
+expect = "Side surfaces."
+tip = "If one side is a mess, rescan important parts."
+video_at = "26:40"
+part = 0
+
+[[steps]]
+title = "Trim together"
+body = "Extend sweeps so they intersect the free form and trim into a single surface."
+menu_path = "Trim"
+expect = "One surface."
+tip = ""
+video_at = "58:40"
+part = 0
+
+[[steps]]
+title = "Fillets"
+body = "Add fillets (around 4.75, 0.5 mm); if one fails, try a smaller size."
+menu_path = "Fillet"
+expect = "Blended edges."
+tip = "Fillet failures happen in every Parasolid-based CAD."
+video_at = "74:40"
+part = 0
+
+[[steps]]
+title = "Inner features"
+body = "Project edges to a sketch, offset 1 mm, use Fill surface or Loft to rebuild inner faces."
+menu_path = "Project, Offset, Fill surface"
+expect = "Inner faces."
+tip = ""
+video_at = "80:00"
+part = 0
+
+[[steps]]
+title = "Final solid"
+body = "Revolve the last feature and Solid trim; check deviation."
+menu_path = "Revolve, Solid trim"
+expect = "The finished insert."
+tip = ""
+video_at = "101:20"
+part = 0
+
+[[quiz]]
+q = "What should you do with a very bad scan of an important part?"
+choices = ["Model the noise", "Rescan it", "Use auto surface"]
+answer = 1
+
+[[quiz]]
+q = "A fillet fails on a complex corner. What's a first fix?"
+choices = ["Delete the body", "Try a smaller radius", "Export first"]
+answer = 1

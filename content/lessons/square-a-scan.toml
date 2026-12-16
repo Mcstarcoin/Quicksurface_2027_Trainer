@@ -1,0 +1,211 @@
+slug = "square-a-scan"
+title = "Square a scan in space"
+module = "alignment"
+site_group = "Aligning objects in space"
+order = 19
+minutes = 12
+difficulty = "beginner"
+summary = "Align a scan with primitives or by hand, and check symmetry with mirrored points."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=align-with-primitives"
+video = { youtube_id = "D6Wnr3tvaas" }
+tools = ["Coordinate system display", "Extract Primitives", "Align by coordinate system", "Align interactive", "Align to current view", "Show mirrored points", "Drag strength", "Show mirrored mesh"]
+samples = ["basic_part_STL", "aerosol_knob"]
+builtin_example = ""
+prereqs = []
+replaces = ["align-with-primitives", "interactive-alignment", "show-mirrored-points"]
+status = "draft"
+
+[[parts]]
+title = "Align with primitives"
+youtube_id = "D6Wnr3tvaas"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=align-with-primitives"
+minutes = 7
+
+[[parts]]
+title = "Interactive alignment"
+youtube_id = "XOKb6P90ANk"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=interactive-alignment"
+minutes = 3
+
+[[parts]]
+title = "Show Mirrored Points"
+youtube_id = "F3Nk64OeMiU"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=show-mirrored-points"
+minutes = 2
+
+[[steps]]
+title = "Show where the part is"
+body = "Turn on the coordinate system display to see how the scan sits in space."
+menu_path = "View > Coordinate system"
+expect = "The scan is not square to the global axes."
+tip = "Align before you start reverse engineering."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Pick reference features"
+body = "Look for features that define the part: a base plane, a side plane and a cylinder."
+menu_path = ""
+expect = "You know which three features to use."
+tip = ""
+video_at = "00:40"
+part = 0
+
+[[steps]]
+title = "Extract the primitives"
+body = "Select each area and fit a plane, a plane and a cylinder, pressing OK each time."
+menu_path = "Extract Primitives"
+expect = "Three primitives exist."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Open the align tool"
+body = "Start Align by coordinate system. It uses up to three entities (point, line, cylinder axis, plane, sphere or cone axis) as primary, secondary and tertiary."
+menu_path = "Align > Align by coordinate system"
+expect = "The tool waits for the first entity."
+tip = "The order sets the priority."
+video_at = "01:40"
+part = 0
+
+[[steps]]
+title = "Choose the primary feature"
+body = "Click the base plane. Flip if the direction is wrong."
+menu_path = "Align by coordinate system > Primary"
+expect = "The XY plane lies on the base plane; Z shows black (locked)."
+tip = "Black axis = constrained, coloured = still free."
+video_at = "02:20"
+part = 0
+
+[[steps]]
+title = "Add the secondary feature"
+body = "Click the side plane, then pick whether it maps to X or Y."
+menu_path = "Align by coordinate system > Secondary"
+expect = "One axis sits on the intersection of the two planes."
+tip = ""
+video_at = "04:00"
+part = 0
+
+[[steps]]
+title = "Fully constrain"
+body = "Click the cylinder."
+menu_path = "Align by coordinate system > Tertiary"
+expect = "A note at top right says the system is fully defined."
+tip = "Reset starts over; try starting from the cylinder for a Z-up axis."
+video_at = "05:00"
+part = 0
+
+[[steps]]
+title = "Offset if needed and apply"
+body = "Type translation values if you want an offset, then press Apply."
+menu_path = "Align by coordinate system > Apply"
+expect = "Everything moves so the part sits on the global coordinate system."
+tip = ""
+video_at = "06:20"
+part = 0
+
+[[steps]]
+title = "Open interactive align"
+body = "Load the scan and choose Align, then Align interactive."
+menu_path = "Align > Align interactive"
+expect = "A gizmo with arrows, rotation rings and planes appears on the mesh."
+tip = "Needs version 3.129 or newer."
+video_at = "00:20"
+part = 1
+
+[[steps]]
+title = "Line it up on screen first"
+body = "Turn on the coordinate system, rotate the view until the part looks square, using the 90° view arrows."
+menu_path = "View arrows"
+expect = "The part sits roughly square to the screen."
+tip = ""
+video_at = "00:40"
+part = 1
+
+[[steps]]
+title = "Align to the current view"
+body = "Press the current view button, then Align."
+menu_path = "Align interactive > Current view"
+expect = "The coordinate system now matches what you see on screen, roughly."
+tip = ""
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Check symmetry"
+body = "Turn on Show mirrored points to see the mesh mirrored about a standard plane."
+menu_path = "Align interactive > Show mirrored points"
+expect = "A mirrored copy shows how far off the symmetry plane is."
+tip = "Great for symmetric parts."
+video_at = "01:20"
+part = 1
+
+[[steps]]
+title = "Drag and rotate"
+body = "Drag the arrows to move, the rings to rotate, or the planes to slide the mesh."
+menu_path = "Gizmo handles"
+expect = "The mesh moves until the mirror overlaps or it sits on your imported CAD."
+tip = "Numeric fields let you type exact moves."
+video_at = "01:40"
+part = 1
+
+[[steps]]
+title = "Fine tune with drag strength"
+body = "Lower Drag strength from 100% so the mouse moves the mesh slowly."
+menu_path = "Align interactive > Drag strength"
+expect = "Very small, precise adjustments."
+tip = "Combine with Align by coordinate system for a perfect result."
+video_at = "02:20"
+part = 1
+
+[[steps]]
+title = "Start interactive align"
+body = "Open the aerosol knob scan and start Align interactive, placing it roughly by eye."
+menu_path = "Align > Align interactive"
+expect = "The part is nearly square."
+tip = ""
+video_at = "00:10"
+part = 2
+
+[[steps]]
+title = "Turn on the mirror"
+body = "Tick Show mirrored mesh."
+menu_path = "Align interactive > Show mirrored mesh"
+expect = "A copy mirrored about the chosen plane (Left in the video) is drawn over the original."
+tip = "Only useful for symmetric parts."
+video_at = "00:20"
+part = 2
+
+[[steps]]
+title = "Pick the mirror plane"
+body = "Choose which standard plane is used for the mirror."
+menu_path = "Align interactive > plane choice"
+expect = "The mirror updates."
+tip = ""
+video_at = "01:00"
+part = 2
+
+[[steps]]
+title = "Tweak until they overlap"
+body = "Rotate around Z or nudge with the gizmo while watching the deviation between mirror and original."
+menu_path = "Gizmo handles"
+expect = "The two copies sit on top of each other: the symmetry plane is correct."
+tip = ""
+video_at = "00:40"
+part = 2
+
+[[quiz]]
+q = "In Align by coordinate system, what does a black axis mean?"
+choices = ["That axis is missing", "That direction is constrained", "The mesh is hidden"]
+answer = 1
+
+[[quiz]]
+q = "What does lowering Drag strength do?"
+choices = ["Locks the mesh", "Deletes the gizmo", "Makes the mesh move more slowly for fine tuning"]
+answer = 2
+
+[[quiz]]
+q = "What does Show mirrored mesh help you check?"
+choices = ["The polygon count", "The file size", "Whether the symmetry plane is aligned"]
+answer = 2

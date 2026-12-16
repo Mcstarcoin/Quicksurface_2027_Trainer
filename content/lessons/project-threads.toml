@@ -1,0 +1,274 @@
+slug = "project-threads"
+title = "Project: threads"
+module = "workshops"
+site_group = "Workshops"
+order = 103
+minutes = 91
+difficulty = "advanced"
+summary = "Reverse engineer standard, variable pitch and complex threads."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-threads"
+video = { youtube_id = "Mg6HiCPAvic" }
+tools = ["Extract primitives", "Align by coordinate system", "Helix", "Pitch", "Sweep", "Revolve", "Trim", "Fillet", "Fit cylinder", "Unroll", "3D sketch", "Extrapolate", "Roll sketch", "Cut", "Mesh sketch", "Loft", "Extrude"]
+samples = ["variable_thread"]
+builtin_example = ""
+prereqs = []
+replaces = ["reverse-engineering-threads", "variable-pitch-thread", "reverse-engineering-a-complex-thread-with-QUICKSURFACE"]
+status = "draft"
+
+[[parts]]
+title = "Reverse Engineering of Threads"
+youtube_id = "Mg6HiCPAvic"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-threads"
+minutes = 52
+
+[[parts]]
+title = "Variable pitch thread"
+youtube_id = "IOUXruUKusU"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=variable-pitch-thread"
+minutes = 15
+
+[[parts]]
+title = "Complex Thread"
+youtube_id = "nqYrZkQf0Po"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-a-complex-thread-with-QUICKSURFACE"
+minutes = 24
+
+[[steps]]
+title = "Watch the intro"
+body = "The first minutes introduce QuickSurface and the workshop; the modelling starts around 6:00."
+menu_path = ""
+expect = "You know what the session covers."
+tip = "Skip ahead if you like."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Find the axis"
+body = "The part is a warped plastic injection part. Extract a plane and a cylinder (try different diameters for a better fit)."
+menu_path = "Extract primitives"
+expect = "A base plane and a cylinder."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Align"
+body = "Align by coordinate system with the plane and the cylinder axis."
+menu_path = "Align > Align by coordinate system"
+expect = "The part sits on the world axes."
+tip = ""
+video_at = "09:00"
+part = 0
+
+[[steps]]
+title = "Read the thread"
+body = "Look at the profile: the thread climbs all the time and flattens near the ends."
+menu_path = "View"
+expect = "You know where the helix starts and stops."
+tip = "The flat part is a design intent, not a scan error."
+video_at = "12:00"
+part = 0
+
+[[steps]]
+title = "Measure the pitch"
+body = "Create a helix and pick points on the first loop and the middle of the second loop."
+menu_path = "3D sketch > Helix"
+expect = "A pitch is calculated (9.41 mm here); adjust it to fit."
+tip = ""
+video_at = "15:00"
+part = 0
+
+[[steps]]
+title = "Set the ends"
+body = "Choose how the helix ends: straight, radial in, radial out or natural."
+menu_path = "Helix > Extend mode"
+expect = "The helix runs into the body."
+tip = ""
+video_at = "18:00"
+part = 0
+
+[[steps]]
+title = "Profile and sweep"
+body = "Sketch the thread profile, extend its lines so it intersects the body, sweep it along the helix and revolve end caps."
+menu_path = "2D sketch, Sweep, Revolve"
+expect = "A thread body that flows into the main body."
+tip = "No variable helix needed."
+video_at = "21:00"
+part = 0
+
+[[steps]]
+title = "Trim and fillet"
+body = "Extrude cutting surfaces, trim both ends and add fillets."
+menu_path = "CAD > Trim, Fillet"
+expect = "A finished threaded solid."
+tip = ""
+video_at = "27:00"
+part = 0
+
+[[steps]]
+title = "Q&A"
+body = "Listen to the questions: failed trims (leftover holes or surfaces), loft direction arrows, comparing meshes, self-intersecting sweeps (missing black edges)."
+menu_path = ""
+expect = "Tips for your own threads."
+tip = "A solid has black edges all round; a missing one shows a problem."
+video_at = "33:00"
+part = 0
+
+[[steps]]
+title = "Fit a cylinder"
+body = "Use segmentation in Extract primitives, Ctrl-pick segments and Fit cylinder; check the deviation at 50 µm."
+menu_path = "Extract primitives > Fit cylinder"
+expect = "A clean cylinder."
+tip = "This part was 3D printed, then scanned."
+video_at = "01:15"
+part = 1
+
+[[steps]]
+title = "Align"
+body = "Create a plane and align by coordinate system (primary, secondary features)."
+menu_path = "Align > Align by coordinate system"
+expect = "The part is on the axes."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Unroll"
+body = "Slide the cylinder inside the cutting path and Unroll the scan data onto it."
+menu_path = "Scan data > Unroll"
+expect = "The thread groove lies flat."
+tip = ""
+video_at = "03:45"
+part = 1
+
+[[steps]]
+title = "Use the multi-turn output"
+body = "Set the number of turns (6) so the whole path comes out as one controllable profile."
+menu_path = "Unroll > turns"
+expect = "One sketch for the whole path."
+tip = "New in QuickSurface 2026."
+video_at = "05:00"
+part = 1
+
+[[steps]]
+title = "Draw the path"
+body = "Draw a 3D curve along the groove (Ctrl picks the reference point), tidy it and Extrapolate the ends."
+menu_path = "3D sketch, Extrapolate"
+expect = "A long, smooth path curve."
+tip = ""
+video_at = "07:30"
+part = 1
+
+[[steps]]
+title = "Roll it back"
+body = "Roll the sketch back onto the 3D part."
+menu_path = "Right-click > Roll sketch"
+expect = "The variable pitch path in 3D."
+tip = ""
+video_at = "10:00"
+part = 1
+
+[[steps]]
+title = "Profile and sweep"
+body = "Sketch the groove profile (auto join, close it, optional fillet), turn on Select edge chain and sweep along the path."
+menu_path = "2D sketch, Sweep"
+expect = "The groove body."
+tip = ""
+video_at = "11:15"
+part = 1
+
+[[steps]]
+title = "Cut"
+body = "Pre-select the cylinder, Cut and pick the sweep."
+menu_path = "CAD > Cut"
+expect = "The variable pitch groove is cut."
+tip = ""
+video_at = "13:45"
+part = 1
+
+[[steps]]
+title = "Outer shape"
+body = "On a mesh sketch fit and connect entities, extend them, add fillets and revolve: the double-curved outer surface."
+menu_path = "2D sketch > Revolve"
+expect = "Outer surface."
+tip = "Everything on this thread is variable."
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Thread root"
+body = "Slice where the scan is best, fit curves and revolve again; check tolerance."
+menu_path = "2D sketch > Revolve"
+expect = "Root surface."
+tip = ""
+video_at = "03:20"
+part = 2
+
+[[steps]]
+title = "Cylinder for unrolling"
+body = "Fit a cylinder with segmentation, align to Z and extend it past the scan."
+menu_path = "Extract primitives"
+expect = "Unroll cylinder."
+tip = ""
+video_at = "05:00"
+part = 2
+
+[[steps]]
+title = "Unroll"
+body = "Unroll the mesh onto the cylinder and choose the start point."
+menu_path = "Scan data > Unroll"
+expect = "A flat view of the thread flanks."
+tip = ""
+video_at = "06:40"
+part = 2
+
+[[steps]]
+title = "Draw flank curves"
+body = "Draw straight 3D curves snapped to good mesh sections; extend them past the scan."
+menu_path = "3D sketch"
+expect = "Two curves per flank."
+tip = "Snap only to good-quality sections."
+video_at = "08:20"
+part = 2
+
+[[steps]]
+title = "Roll and loft"
+body = "Roll the sketches back, loft each pair with 3 mm expand so it crosses the revolved surfaces. Repeat on the other flank."
+menu_path = "Roll sketch, Loft"
+expect = "Both flank surfaces."
+tip = ""
+video_at = "10:00"
+part = 2
+
+[[steps]]
+title = "Top and trim"
+body = "Fit a top plane, select all and trim away excess."
+menu_path = "Extract primitives, CAD > Trim"
+expect = "A solid body."
+tip = ""
+video_at = "18:20"
+part = 2
+
+[[steps]]
+title = "Keyway"
+body = "Sketch the keyway, extrude and cut. Check tolerance."
+menu_path = "2D sketch, Extrude, Cut"
+expect = "The finished part."
+tip = ""
+video_at = "21:40"
+part = 2
+
+[[quiz]]
+q = "How is the thread pitch found?"
+choices = ["By picking points on the helix loops on the scan", "It's typed from a drawing only", "It's read from the STL header"]
+answer = 0
+
+[[quiz]]
+q = "Which tool flattens a cylindrical scan so you can draw the path?"
+choices = ["Polygon reduction", "Unroll", "Flatten surface"]
+answer = 1
+
+[[quiz]]
+q = "How are the variable thread flanks built?"
+choices = ["3D curves on the unrolled mesh, rolled back and lofted", "One sweep along a helix", "Auto surface"]
+answer = 0

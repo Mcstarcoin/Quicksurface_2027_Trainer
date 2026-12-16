@@ -1,0 +1,193 @@
+slug = "several-scans-of-one-part"
+title = "Several scans of one part"
+module = "mesh-editing"
+site_group = "Mesh editing"
+order = 31
+minutes = 18
+difficulty = "intermediate"
+summary = "Work with several meshes, align scans taken from different sides and merge them into one clean mesh."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=working-with-multiple-meshes"
+video = { youtube_id = "XXPwZLT5MLs" }
+tools = ["Open", "Import mesh", "Align interactive", "Export visible", "Duplicate", "Set colour", "Align by N points", "Set default colour", "Merge", "Re-polygonize", "Measure", "Global fine align", "Wireframe"]
+samples = []
+builtin_example = ""
+prereqs = ["watertight-and-split"]
+replaces = ["working-with-multiple-meshes", "alignment-of-scans-of-the-same-part-taken-from-different-positions", "merge-global-align-and-re-polygonize"]
+status = "draft"
+
+[[parts]]
+title = "Working with multiple meshes"
+youtube_id = "XXPwZLT5MLs"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=working-with-multiple-meshes"
+minutes = 4
+
+[[parts]]
+title = "Alignment of scans of the same part taken from different positions"
+youtube_id = "Wp3Fy5_uJa8"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=alignment-of-scans-of-the-same-part-taken-from-different-positions"
+minutes = 6
+
+[[parts]]
+title = "Merge, Global align and Re-polygonize"
+youtube_id = "OOcL-hVrH0Y"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=merge-global-align-and-re-polygonize"
+minutes = 8
+
+[[steps]]
+title = "Open the first mesh"
+body = "Use Open to load the first STL (top part)."
+menu_path = "Main button > Open"
+expect = "One mesh on screen."
+tip = "Open starts a new document."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Import a second mesh"
+body = "Use Import mesh to add the bottom part and confirm millimetres."
+menu_path = "Main button > Import mesh"
+expect = "Both meshes are in the tree and can be hidden or edited separately."
+tip = ""
+video_at = "00:20"
+part = 0
+
+[[steps]]
+title = "Position one mesh"
+body = "Select the bottom part, Align interactive, and drag with the gimbal and its white square, using top view."
+menu_path = "Align > Align interactive"
+expect = "The two parts sit together like an assembly."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Combine them into one file"
+body = "Show both, select the reference mesh and use Export visible, then import that file."
+menu_path = "Scan data > Export visible"
+expect = "A single mesh containing both parts."
+tip = "There is no separate merge command; this is the way."
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Keep a backup"
+body = "Right-click a mesh and Duplicate before reducing or trimming it."
+menu_path = "Right-click > Duplicate"
+expect = "Your original stays untouched."
+tip = ""
+video_at = "03:00"
+part = 0
+
+[[steps]]
+title = "Load the scans"
+body = "Import the three scans of the same part, taken from different sides."
+menu_path = "Main button > Import mesh"
+expect = "Three overlapping, misplaced meshes."
+tip = "Many scanner programs do this for you; QUICKSURFACE can too."
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Colour them"
+body = "Give each scan its own colour so you can tell them apart."
+menu_path = "Right-click > Colour"
+expect = "Red, blue and default scans."
+tip = ""
+video_at = "00:50"
+part = 1
+
+[[steps]]
+title = "Rough orientation"
+body = "Hide scan 3, select scan 2, Align interactive: park it beside scan 1 and rotate until both look the same way on screen."
+menu_path = "Align > Align interactive"
+expect = "Matching orientation makes points easy to find."
+tip = ""
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "N points align scan 2"
+body = "With scan 2 selected, Align by N points: pick the same features on both (markers, corners), at least 3, spread out."
+menu_path = "Align > Align by N points"
+expect = "Preview shows scan 2 sitting on scan 1. Press OK."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Repeat for scan 3"
+body = "Show scan 3, orient it, then N points align it to the others."
+menu_path = "Align > Align by N points"
+expect = "All three scans overlap."
+tip = "4 or more spread-out points improve the start."
+video_at = "03:30"
+part = 1
+
+[[steps]]
+title = "Reset colours"
+body = "Shift-select all three, right-click and Set default colour."
+menu_path = "Right-click > Set default colour"
+expect = "One combined-looking part, ready to merge."
+tip = ""
+video_at = "05:00"
+part = 1
+
+[[steps]]
+title = "See why plain Merge is not enough"
+body = "Shift-select the aligned scans, right-click Merge (no undo)."
+menu_path = "Right-click > Merge"
+expect = "One entity, but Individual meshes shows overlapping layers: not printable."
+tip = "Reload the aligned scans after trying this."
+video_at = "00:30"
+part = 2
+
+[[steps]]
+title = "Measure the point spacing"
+body = "Zoom in and measure the distance between mesh vertices."
+menu_path = "Measure"
+expect = "About 0.6-0.7 mm on this scan."
+tip = "Going finer than the scan's spacing adds data, not detail."
+video_at = "01:30"
+part = 2
+
+[[steps]]
+title = "Run global fine align first"
+body = "With the scans roughly aligned, run Global fine align with about 0.5 mm search tolerance."
+menu_path = "Edit > Global fine align"
+expect = "All scans shift together into a better fit."
+tip = "Every scan moves, unlike one-to-one alignment."
+video_at = "05:00"
+part = 2
+
+[[steps]]
+title = "Re-polygonize"
+body = "Select the meshes and run Re-polygonize with point resolution 0.6 mm."
+menu_path = "Reference mesh > Re-polygonize"
+expect = "A new single mesh is generated from all scans."
+tip = "0.1 mm only for tiny, inch-sized parts."
+video_at = "02:30"
+part = 2
+
+[[steps]]
+title = "Check the result"
+body = "Delete the old meshes, edit the new one and show the wireframe."
+menu_path = "Edit scan > Wireframe"
+expect = "One clean single mesh, much better than without global align."
+tip = "Then fill holes for a watertight mesh."
+video_at = "07:30"
+part = 2
+
+[[quiz]]
+q = "Which command adds a mesh without replacing the document?"
+choices = ["Open", "Import mesh", "New"]
+answer = 1
+
+[[quiz]]
+q = "In N points alignment, which scan moves?"
+choices = ["All of them", "The selected one; all other visible meshes are the reference", "None"]
+answer = 1
+
+[[quiz]]
+q = "What should the re-polygonize point resolution be close to?"
+choices = ["The point spacing of the scan", "0.01 mm always", "10 mm"]
+answer = 0

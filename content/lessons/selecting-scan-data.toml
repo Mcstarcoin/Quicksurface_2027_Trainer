@@ -1,0 +1,169 @@
+slug = "selecting-scan-data"
+title = "Selecting scan data"
+module = "basics"
+site_group = "Basics"
+order = 16
+minutes = 14
+difficulty = "beginner"
+summary = "Select exactly the triangles you need and filter big scans with the clipping box."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-selection"
+video = { youtube_id = "bxA_NgoXNyc" }
+tools = ["Mesh edit", "Magic wand", "Freehand brush", "Rectangle selection", "Isolate", "Saved selections", "Clipping box", "Show hidden", "Delete non-visible", "Create new mesh"]
+samples = ["basic_part_STL"]
+builtin_example = ""
+prereqs = ["primitives"]
+replaces = ["mesh-selection", "clipping-box"]
+status = "draft"
+
+[[parts]]
+title = "Mesh Selection"
+youtube_id = "bxA_NgoXNyc"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-selection"
+minutes = 10
+
+[[parts]]
+title = "Clipping Box"
+youtube_id = "GEcPNi_551Q"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=clipping-box"
+minutes = 4
+
+[[steps]]
+title = "Open the mesh edit tool"
+body = "Open the sample basic part and choose the mesh edit tool."
+menu_path = "Edit scan"
+expect = "The selection tools appear."
+tip = ""
+video_at = "00:27"
+part = 0
+
+[[steps]]
+title = "Use the magic wand"
+body = "Click an area. Adjust the sensitivity slider, or Ctrl + mouse wheel."
+menu_path = "Edit scan > Magic wand"
+expect = "The selection grows until sharp edges."
+tip = ""
+video_at = "00:44"
+part = 0
+
+[[steps]]
+title = "Clear the selection"
+body = "Use the deselect icon or right-click > Deselect all."
+menu_path = ""
+expect = "Nothing is selected."
+tip = ""
+video_at = "02:03"
+part = 0
+
+[[steps]]
+title = "Paint with the freehand brush"
+body = "Paint over the area. Ctrl + wheel changes brush size. Hold Alt and paint to remove."
+menu_path = "Edit scan > Freehand"
+expect = "Painted triangles are selected or removed."
+tip = ""
+video_at = "02:21"
+part = 0
+
+[[steps]]
+title = "Try lasso, line and rectangle"
+body = "Use freeform lasso, line, or rectangle selection. Turn on Select through to select hidden back faces too."
+menu_path = ""
+expect = "Large regions are selected at once."
+tip = ""
+video_at = "03:07"
+part = 0
+
+[[steps]]
+title = "Grow, shrink, isolate and hide"
+body = "Use enlarge and shrink, Isolate to show only the selection, Hide to hide it, and Inverse selection."
+menu_path = ""
+expect = "You can focus on any part of the mesh."
+tip = ""
+video_at = "04:36"
+part = 0
+
+[[steps]]
+title = "Save selection states"
+body = "Isolate an area and save it with a name. Double-click it later to recall it."
+menu_path = ""
+expect = "Named selections you can switch between."
+tip = "Ctrl+Q selects everything."
+video_at = "06:50"
+part = 0
+
+[[steps]]
+title = "Use the selection in a sketch"
+body = "Create a 2D section with an area selected."
+menu_path = "2D Sketch"
+expect = "The section cuts only through the selected area."
+tip = ""
+video_at = "08:34"
+part = 0
+
+[[steps]]
+title = "Open a large scan"
+body = "Load a room or building scan with stray floating points."
+menu_path = "Main button > Open"
+expect = "The scan shows noise around it."
+tip = ""
+video_at = "00:07"
+part = 1
+
+[[steps]]
+title = "Start the clipping box"
+body = "In the mesh edit toolbar choose Clipping box."
+menu_path = "Edit scan > Clipping box"
+expect = "A box with six handles surrounds the visible scan."
+tip = ""
+video_at = "00:39"
+part = 1
+
+[[steps]]
+title = "Drag the handles"
+body = "Hover over a handle arrow and drag it inwards."
+menu_path = ""
+expect = "Points outside the box are no longer drawn."
+tip = ""
+video_at = "01:05"
+part = 1
+
+[[steps]]
+title = "Accept to hide"
+body = "Press Accept to hide everything outside, like Isolate. Show all hidden to bring it back."
+menu_path = ""
+expect = "Only the box contents stay visible."
+tip = ""
+video_at = "01:36"
+part = 1
+
+[[steps]]
+title = "Delete what is outside"
+body = "Or delete the non-visible points to filter a huge data set."
+menu_path = ""
+expect = "The outside points are removed (Undo brings them back)."
+tip = ""
+video_at = "02:09"
+part = 1
+
+[[steps]]
+title = "Make a new mesh"
+body = "Or click Create new to copy the box contents into a separate mesh and keep the original."
+menu_path = ""
+expect = "A new mesh for the region you care about."
+tip = ""
+video_at = "02:51"
+part = 1
+
+[[quiz]]
+q = "How do you remove triangles from a freehand selection?"
+choices = ["Hold Alt and paint", "Press Delete twice", "Restart"]
+answer = 0
+
+[[quiz]]
+q = "Does Accept delete scan data?"
+choices = ["No, it hides it", "Yes", "Only on export"]
+answer = 0
+
+[[quiz]]
+q = "What does Select through do?"
+choices = ["Also selects triangles behind the visible surface", "Exports the selection", "Rotates the view"]
+answer = 0

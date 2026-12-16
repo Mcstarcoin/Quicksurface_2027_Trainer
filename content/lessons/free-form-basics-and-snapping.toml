@@ -1,0 +1,238 @@
+slug = "free-form-basics-and-snapping"
+title = "Free form basics and snapping"
+module = "freeform"
+site_group = "Free form modelling"
+order = 69
+minutes = 37
+difficulty = "intermediate"
+summary = "Create free form surfaces and snap them to the scan."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=free-form-basics"
+video = { youtube_id = "7RW172PjFJg" }
+tools = ["Free form", "Add face", "Rectangular face", "Selection filter", "Manipulator", "Duplicate edge", "Control net", "Don't move neighbours", "Drag strength", "Zebra", "Mesh display", "Tolerance display", "Symmetry", "Snap mode", "Bridge edges", "Merge edges", "Split", "Snap all to mesh", "Smooth", "Brush smooth", "Increase resolution", "Align horizontally / vertically", "Tangent extend", "Snapping type", "Closest point", "Ray projection", "Hide selected"]
+samples = ["aerosol_knob"]
+builtin_example = ""
+prereqs = []
+replaces = ["free-form-basics", "snap-mode", "snap-mode-options"]
+status = "draft"
+
+[[parts]]
+title = "Free Form Basics"
+youtube_id = "7RW172PjFJg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=free-form-basics"
+minutes = 15
+
+[[parts]]
+title = "Snap Mode"
+youtube_id = "NgiR5Q-PDWI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=snap-mode"
+minutes = 17
+
+[[parts]]
+title = "Snap Mode Options"
+youtube_id = "sKpW7eZOdaQ"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=snap-mode-options"
+minutes = 5
+
+[[steps]]
+title = "Enter free form"
+body = "Align the aerosol knob, then click Free form on the main toolbar."
+menu_path = "Free form"
+expect = "Free form tools and options appear."
+tip = "Symmetric, curvy parts suit free form."
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Make a first face"
+body = "Use Add face (click 4 points) or Rectangular face (2 corners)."
+menu_path = "Free form > Add face / Rectangular face"
+expect = "One quad face."
+tip = ""
+video_at = "01:20"
+part = 0
+
+[[steps]]
+title = "Select and move"
+body = "Choose a selection filter (points, edges, faces or all), click an element and drag the manipulator arrows or plane squares."
+menu_path = "Free form > Manipulator"
+expect = "Points, edges or faces move in space."
+tip = "Manipulator can follow world, screen or local (surface normal) axes."
+video_at = "02:15"
+part = 0
+
+[[steps]]
+title = "Grow the surface"
+body = "Drag an edge's duplicate icon, or hold Alt while dragging, to extrude a new row; double-click to select a whole edge chain."
+menu_path = "Free form > duplicate edge"
+expect = "The patch extends."
+tip = ""
+video_at = "04:30"
+part = 0
+
+[[steps]]
+title = "Rotate and scale"
+body = "Box-select several points and use the manipulator's circles and scale handles."
+menu_path = "Free form > Manipulator"
+expect = "The selection rotates or scales."
+tip = ""
+video_at = "05:30"
+part = 0
+
+[[steps]]
+title = "Control net vs points"
+body = "Toggle the control net; use Don't move neighbours to keep nearby points fixed and lower Drag strength for fine moves."
+menu_path = "Free form > options"
+expect = "Precise local shaping."
+tip = ""
+video_at = "07:00"
+part = 0
+
+[[steps]]
+title = "Check quality"
+body = "Turn on zebra (G2 between patches, G1 at extraordinary points), mesh behind or transparent, and tolerance display (0.5 mm)."
+menu_path = "Free form > Display"
+expect = "Live smoothness and deviation feedback."
+tip = ""
+video_at = "09:00"
+part = 0
+
+[[steps]]
+title = "Use symmetry"
+body = "Turn on symmetry about a main plane, double-click the edge chain on the plane and set it On symmetry plane."
+menu_path = "Free form > Symmetry"
+expect = "Both halves change together, with a smooth join on the green symmetry line."
+tip = "The part must be aligned first."
+video_at = "11:45"
+part = 0
+
+[[steps]]
+title = "Start fresh in snap mode"
+body = "Delete all faces, turn symmetry off, make sure Snap mode is on and add a rectangle face."
+menu_path = "Free form > Snap mode, Add face"
+expect = "All points sit on the mesh."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Wrap around the part"
+body = "Double-click edge chains and Alt-drag to extend around the knob; Space toggles edit/preview."
+menu_path = "Free form > duplicate edge"
+expect = "A patch network following the scan."
+tip = "Turn on zebra and the deviation analyser as you go."
+video_at = "01:20"
+part = 1
+
+[[steps]]
+title = "Fix irregular points"
+body = "Click a warning point to move it inside the surface; close gaps with Bridge edges or by dragging a duplicated edge onto another to merge."
+menu_path = "Free form > More tools > Bridge edges"
+expect = "Continuous surface without creases."
+tip = ""
+video_at = "02:40"
+part = 1
+
+[[steps]]
+title = "Mirror the half"
+body = "Turn on symmetry and set the edge chain on the symmetry plane."
+menu_path = "Free form > Symmetry"
+expect = "A full part from half the work."
+tip = ""
+video_at = "04:40"
+part = 1
+
+[[steps]]
+title = "Add detail where needed"
+body = "Lower the tolerance, click an edge and Split (S key); Snap all to mesh re-projects points."
+menu_path = "Right-click > Split, Snap all to mesh"
+expect = "More patches where deviation is high."
+tip = "Don't move neighbours affects how points follow."
+video_at = "05:20"
+part = 1
+
+[[steps]]
+title = "Smooth"
+body = "Select an edge chain and Smooth (Q), or hold Ctrl+Shift for the brush (wheel sets size)."
+menu_path = "More tools > Smooth / Ctrl+Shift brush"
+expect = "A smoother surface that stays on the mesh."
+tip = ""
+video_at = "08:20"
+part = 1
+
+[[steps]]
+title = "Increase resolution"
+body = "Right-click > More tools > Increase resolution to split every quad in four."
+menu_path = "More tools > Increase resolution"
+expect = "Closer fit, but more noise; choose with design intent."
+tip = "White lines are patch boundaries; fewer patches export more cleanly."
+video_at = "10:00"
+part = 1
+
+[[steps]]
+title = "Straighten edges"
+body = "Use Align horizontally or vertically on an edge chain."
+menu_path = "More tools > Align horizontally"
+expect = "A straight, neat edge, snapped back on the mesh."
+tip = ""
+video_at = "13:00"
+part = 1
+
+[[steps]]
+title = "Extend tangentially"
+body = "Hold Ctrl+Alt while duplicating an edge to extend along the tangent, past a trimming surface."
+menu_path = "Ctrl+Alt + drag"
+expect = "The surface overshoots cleanly for trimming."
+tip = ""
+video_at = "15:40"
+part = 1
+
+[[steps]]
+title = "See the problem"
+body = "On a part with a prismatic top and free form body, build a free form patch: points near the top snap to the wrong (closest) area."
+menu_path = "Free form > Snap mode"
+expect = "Edges get pulled onto the prismatic area you plan to trim."
+tip = "Snapping type option exists since version 1.0.54."
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Hide the area"
+body = "Leave free form, select the prismatic area on the mesh and Hide selected."
+menu_path = "Edit scan > Hide selected"
+expect = "Only the free form region is visible."
+tip = ""
+video_at = "02:00"
+part = 2
+
+[[steps]]
+title = "Switch to ray projection"
+body = "Back in free form, set Snapping type to Ray projection."
+menu_path = "Free form > Snapping type > Ray projection"
+expect = "Points project along the surface normal; where nothing is hit, they stay put."
+tip = "Closest point still snaps to hidden data."
+video_at = "02:40"
+part = 2
+
+[[steps]]
+title = "Shape freely"
+body = "Move points over the hidden area and use Snap all to mesh."
+menu_path = "Free form > Snap all to mesh"
+expect = "The surface follows the visible scan and extends freely past it."
+tip = ""
+video_at = "03:30"
+part = 2
+
+[[quiz]]
+q = "What does Alt-drag on an edge do in free form?"
+choices = ["Deletes it", "Duplicates the edge to extend the surface", "Creases it"]
+answer = 1
+
+[[quiz]]
+q = "With snap mode on, where do free form points go?"
+choices = ["Onto the mesh", "Into empty space", "Onto the grid"]
+answer = 0
+
+[[quiz]]
+q = "With Ray projection, a point over a hole..."
+choices = ["Jumps to the nearest point", "Is deleted", "Stays where you put it"]
+answer = 2

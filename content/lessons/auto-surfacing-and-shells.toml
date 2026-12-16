@@ -1,0 +1,196 @@
+slug = "auto-surfacing-and-shells"
+title = "Auto surfacing and solid shells"
+module = "freeform"
+site_group = "Free form modelling"
+order = 75
+minutes = 30
+difficulty = "intermediate"
+summary = "Surface a whole scan automatically and turn free form surfaces into printable shells."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=automatic-surfacing"
+video = { youtube_id = "f2Ld8ulfPWU" }
+tools = ["Auto surface", "Resolution", "Target quad count", "Symmetry", "Deviation", "Offset by reference surfaces", "Automatic trimming", "Thicken", "Duplicate", "Offset", "Smooth brush", "Flip", "Merge", "Bridge edges", "Crease"]
+samples = []
+builtin_example = ""
+prereqs = ["shaping-free-form"]
+replaces = ["automatic-surfacing", "1-creating-solid-shell-of-free-form-surfaces-with-QUICKSURFACE", "2-creating-solid-shell-of-free-form-surfaces-with-QUICKSURFACE"]
+status = "draft"
+
+[[parts]]
+title = "Automatic Surfacing"
+youtube_id = "f2Ld8ulfPWU"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=automatic-surfacing"
+minutes = 20
+
+[[parts]]
+title = "Creating solid shell of free form surfaces with QUICKSURFACE"
+youtube_id = "6r-PE8TBEyQ"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=1-creating-solid-shell-of-free-form-surfaces-with-QUICKSURFACE"
+minutes = 10
+
+[[steps]]
+title = "Start Auto surface"
+body = "Load an organic scan and open Auto surface."
+menu_path = "Free form > Auto surface"
+expect = "A preview of the quad layout appears."
+tip = "Best for organic shapes with no clear features."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Choose a resolution"
+body = "Pick a resolution level such as Balanced or High, or set a target quad count."
+menu_path = "Auto surface > Resolution"
+expect = "More quads follow the scan closer but are harder to edit."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Use symmetry"
+body = "If the part is symmetric, turn on the symmetry option."
+menu_path = "Auto surface > Symmetry"
+expect = "The quad layout is mirrored."
+tip = ""
+video_at = "02:00"
+part = 0
+
+[[steps]]
+title = "Render and check"
+body = "Press Space to render, then check the deviation colour map."
+menu_path = "Space"
+expect = "Most of the surface is inside about 20 µm."
+tip = ""
+video_at = "03:00"
+part = 0
+
+[[steps]]
+title = "Edit the result"
+body = "The result is normal free form: use snap, brush smooth and close gaps to tidy it."
+menu_path = "Free form > Snap / Brush smooth"
+expect = "A clean surface."
+tip = ""
+video_at = "04:30"
+part = 0
+
+[[steps]]
+title = "Hybrid model"
+body = "For a part that also has prismatic areas, offset by reference surfaces (for example 0.5 mm)."
+menu_path = "Offset by reference surfaces"
+expect = "A thickened shape that meets the CAD faces."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Trim with CAD"
+body = "Use automatic trimming with a cylinder to cut the free form body."
+menu_path = "CAD > Automatic trimming"
+expect = "A combined solid."
+tip = ""
+video_at = "07:30"
+part = 0
+
+[[steps]]
+title = "Export"
+body = "Export the NURBS result as a solid."
+menu_path = "File > Export"
+expect = "A STEP solid ready for CAD."
+tip = ""
+video_at = "08:30"
+part = 0
+
+[[steps]]
+title = "See why plain thicken fails"
+body = "Thicken a complex free form surface 3 mm outwards and look at the result."
+menu_path = "Free form > Thicken"
+expect = "The offset faces overlap and self-intersect, so the body is not printable."
+tip = "Delete that body before you start the shell method."
+video_at = "00:20"
+part = 1
+
+[[steps]]
+title = "Duplicate the surface"
+body = "Right-click the surface and choose Duplicate, then hide the original."
+menu_path = "Right-click > Duplicate"
+expect = "An identical second surface appears."
+tip = ""
+video_at = "01:20"
+part = 1
+
+[[steps]]
+title = "Offset the copy"
+body = "Edit the copy and use Offset, outward or inward by the sign, 3 mm in the video."
+menu_path = "Edit surface > Commands > Offset"
+expect = "An offset surface 3 mm away."
+tip = ""
+video_at = "01:40"
+part = 1
+
+[[steps]]
+title = "Smooth the problem areas"
+body = "Open the Smooth brush mode, set circle size and strength, and brush the concave areas where the offset folds."
+menu_path = "Surface toolbar > Brush mode"
+expect = "The inner skin is smooth and keeps at least 3 mm spacing."
+tip = "Ctrl+wheel resizes the brush; it only works on visible points, so rotate to the back."
+video_at = "02:20"
+part = 1
+
+[[steps]]
+title = "Flip one surface"
+body = "Right-click the offset surface and choose Flip so the two skins face opposite ways."
+menu_path = "Right-click > Flip"
+expect = "Blue (front) and orange (back) sides swap."
+tip = "Orientation matters for joining the two skins."
+video_at = "05:00"
+part = 1
+
+[[steps]]
+title = "Merge the two skins"
+body = "Select one surface, Ctrl+click the other, right-click and choose Merge."
+menu_path = "Right-click > Merge"
+expect = "One surface object with two skins."
+tip = ""
+video_at = "05:40"
+part = 1
+
+[[steps]]
+title = "Mark sharp edges"
+body = "In edit mode set selection to boundary, select both boundaries and mark the edges as Crease."
+menu_path = "Edit surface > Crease"
+expect = "Creased edges turn orange."
+tip = "Without crease the bridge comes out rounded."
+video_at = "07:00"
+part = 1
+
+[[steps]]
+title = "Bridge the boundaries"
+body = "With both boundary chains selected (Ctrl+click), run Bridge edges."
+menu_path = "Edit surface > Bridge edges"
+expect = "A closed, clean shell solid ready for printing."
+tip = "Both chains need the same number of edges."
+video_at = "07:40"
+part = 1
+
+[[steps]]
+title = "Keep sharp corners"
+body = "Switch to edge selection, pick corner edges and mark them Crease too."
+menu_path = "Edit surface > Crease"
+expect = "Corners stay sharp instead of rounded."
+tip = ""
+video_at = "08:20"
+part = 1
+
+[[quiz]]
+q = "Auto surface works best on..."
+choices = ["Flat plates", "Organic shapes", "2D sketches"]
+answer = 1
+
+[[quiz]]
+q = "Why does a plain thicken often fail on complex free form shapes?"
+choices = ["It only works on planes", "It deletes the surface", "The offset faces overlap and self-intersect"]
+answer = 2
+
+[[quiz]]
+q = "Which key renders the auto surface preview?"
+choices = ["Space", "Enter", "Tab"]
+answer = 0

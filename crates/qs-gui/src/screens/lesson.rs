@@ -51,22 +51,49 @@ pub fn show(app: &mut TrainerApp, ui: &mut Ui, slug: &str) {
         ui.label(theme::aside(ui, l.summary.clone(), 16.0));
     }
     ui.add_space(4.0);
-    ui.horizontal(|ui| {
-        if let Some(id) = &l.youtube_id {
-            if ui
-                .add(widgets::primary_button(
-                    "▶  Watch the video",
-                    widgets::bad(),
-                ))
-                .clicked()
-            {
-                app.os(OsAction::OpenUrl(youtube_url(id, None)));
+    if l.parts.is_empty() {
+        ui.horizontal(|ui| {
+            if let Some(id) = &l.youtube_id {
+                if ui
+                    .add(widgets::primary_button(
+                        "▶  Watch the video",
+                        widgets::bad(),
+                    ))
+                    .clicked()
+                {
+                    app.os(OsAction::OpenUrl(youtube_url(id, None)));
+                }
             }
+            if ui.button("🌐  Official lesson page").clicked() {
+                app.os(OsAction::OpenUrl(l.official_url.clone()));
+            }
+        });
+    } else {
+        ui.label(
+            RichText::new(format!(
+                "This lesson covers {} official tutorials:",
+                l.parts.len()
+            ))
+            .color(widgets::muted()),
+        );
+        for (i, part) in l.parts.iter().enumerate() {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(RichText::new(format!("Part {}.", i + 1)).strong());
+                ui.label(&part.title);
+                if part.minutes > 0 {
+                    ui.label(
+                        RichText::new(widgets::minutes_label(part.minutes)).color(widgets::muted()),
+                    );
+                }
+                if ui.small_button("▶ video").clicked() {
+                    app.os(OsAction::OpenUrl(youtube_url(&part.youtube_id, None)));
+                }
+                if !part.official_url.is_empty() && ui.small_button("🌐 page").clicked() {
+                    app.os(OsAction::OpenUrl(part.official_url.clone()));
+                }
+            });
         }
-        if ui.button("🌐  Official lesson page").clicked() {
-            app.os(OsAction::OpenUrl(l.official_url.clone()));
-        }
-    });
+    }
     ui.add_space(12.0);
 
     before_you_start(app, ui, &l);
@@ -235,10 +262,13 @@ fn guided(app: &mut TrainerApp, ui: &mut Ui, l: &Lesson) {
                 ui.set_width(ui.available_width());
                 ui.horizontal(|ui| {
                     widgets::kicker(ui, &format!("Step {} of {}", s + 1, l.steps.len()), col);
+                    if let Some(part) = step.part.and_then(|p| l.parts.get(p)) {
+                        widgets::chip(ui, &part.title, widgets::muted());
+                    }
                     if done {
                         widgets::chip(ui, "✔ done", widgets::good());
                     }
-                    if let (Some(id), false) = (&l.youtube_id, step.video_at.is_empty()) {
+                    if let (Some(id), false) = (&step.youtube_id, step.video_at.is_empty()) {
                         ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                             if ui
                                 .small_button(format!("▶ video at {}", step.video_at))
@@ -689,7 +719,19 @@ fn steps(app: &mut TrainerApp, ui: &mut Ui, l: &Lesson) {
         );
     }
 
+    let mut last_part = None;
     for (i, step) in l.steps.iter().enumerate() {
+        if step.part.is_some() && step.part != last_part {
+            last_part = step.part;
+            if let Some(part) = step.part.and_then(|p| l.parts.get(p)) {
+                ui.add_space(6.0);
+                ui.label(theme::title(
+                    ui,
+                    format!("Part {}: {}", step.part.unwrap_or(0) + 1, part.title),
+                    18.0,
+                ));
+            }
+        }
         let checked = p.steps_checked.contains(&i);
         widgets::card(ui, |ui| {
             ui.set_width(ui.available_width());
@@ -717,7 +759,7 @@ fn steps(app: &mut TrainerApp, ui: &mut Ui, l: &Lesson) {
                     };
                     app.record(ev);
                 }
-                if let (Some(id), false) = (&l.youtube_id, step.video_at.is_empty()) {
+                if let (Some(id), false) = (&step.youtube_id, step.video_at.is_empty()) {
                     ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                         if ui
                             .small_button(format!("▶ {}", step.video_at))

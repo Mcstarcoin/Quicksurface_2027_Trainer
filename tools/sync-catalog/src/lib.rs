@@ -36,6 +36,10 @@ pub struct LocalLesson {
     pub minutes: u32,
     pub youtube_id: String,
     pub samples: Vec<String>,
+    /// Set when this page is one part of a combined lesson: the lesson's
+    /// slug. Its samples are the whole lesson's, so a sample missing from
+    /// this one page is not reported.
+    pub part_of: Option<String>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -203,6 +207,10 @@ pub fn diff(
             });
             continue;
         };
+        if ours.part_of.is_some() && ours.title.is_empty() {
+            // A page folded into a lesson without a part of its own.
+            continue;
+        }
         if !page.title.is_empty() && !normalize(&ours.title).eq_ignore_ascii_case(&page.title) {
             out.push(Change::TitleChanged {
                 slug: page.slug.clone(),
@@ -248,7 +256,7 @@ pub fn diff(
                 });
             }
         }
-        for id in &ours.samples {
+        for id in ours.samples.iter().filter(|_| ours.part_of.is_none()) {
             let urls = local.samples.get(id).cloned().unwrap_or_default();
             let shown = urls
                 .iter()
@@ -351,6 +359,29 @@ struct LessonFile {
     video: Option<VideoFile>,
     #[serde(default)]
     samples: Vec<String>,
+    #[serde(default)]
+    parts: Vec<PartFile>,
+    #[serde(default)]
+    replaces: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct PartFile {
+    #[serde(default)]
+    title: String,
+    #[serde(default)]
+    youtube_id: String,
+    #[serde(default)]
+    official_url: String,
+    #[serde(default)]
+    minutes: u32,
+}
+
+/// The hub topic a lesson page URL points at.
+fn topic_of(url: &str) -> Option<&str> {
+    url.split(['?', '&'])
+        .find_map(|kv| kv.strip_prefix("topic="))
+        .filter(|t| !t.is_empty())
 }
 
 #[derive(Deserialize)]
@@ -395,16 +426,48 @@ pub fn load_content(dir: &Path) -> Result<LocalContent, String> {
             std::fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
         let l: LessonFile =
             toml::from_str(&text).map_err(|e| format!("{}: {e}", path.display()))?;
-        content.lessons.insert(
-            l.slug.clone(),
-            LocalLesson {
-                slug: l.slug,
-                title: l.title,
-                minutes: l.minutes,
-                youtube_id: l.video.map(|v| v.youtube_id).unwrap_or_default(),
-                samples: l.samples,
-            },
-        );
+        if l.parts.is_empty() {
+            content.lessons.insert(
+                l.slug.clone(),
+                LocalLesson {
+                    slug: l.slug,
+                    title: l.title,
+                    minutes: l.minutes,
+                    youtube_id: l.video.map(|v| v.youtube_id).unwrap_or_default(),
+                    samples: l.samples,
+                    part_of: None,
+                },
+            );
+            continue;
+        }
+        // A combined lesson: each part is one page on the site.
+        for part in &l.parts {
+            let Some(topic) = topic_of(&part.official_url) else {
+                continue;
+            };
+            content.lessons.insert(
+                topic.to_string(),
+                LocalLesson {
+                    slug: topic.to_string(),
+                    title: part.title.clone(),
+                    minutes: part.minutes,
+                    youtube_id: part.youtube_id.clone(),
+                    samples: l.samples.clone(),
+                    part_of: Some(l.slug.clone()),
+                },
+            );
+        }
+        // Pages that only repeat another part's video are folded in too.
+        for old in &l.replaces {
+            content
+                .lessons
+                .entry(old.clone())
+                .or_insert_with(|| LocalLesson {
+                    slug: old.clone(),
+                    part_of: Some(l.slug.clone()),
+                    ..Default::default()
+                });
+        }
     }
     Ok(content)
 }

@@ -1,0 +1,305 @@
+slug = "shaping-free-form"
+title = "Shaping free form surfaces"
+module = "freeform"
+site_group = "Free form modelling"
+order = 72
+minutes = 17
+difficulty = "intermediate"
+summary = "Crease, wrap, isolate, merge and slice free form surfaces."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=crease-edges"
+video = { youtube_id = "9tz4JTQF16E" }
+tools = ["Crease", "Remove crease", "More tools", "Free form", "Wrap surface", "Mesh selection", "Resolution", "Increase resolution", "Hide selected", "Show hidden", "Isolate", "Merge surfaces", "Edit", "Plane", "Select by line", "Select through", "Trim"]
+samples = []
+builtin_example = ""
+prereqs = ["free-form-basics-and-snapping"]
+replaces = ["crease-edges", "wrap-surface", "isolate-hide-show", "merge-quad-surfaces", "slicing-free-form-surfaces"]
+status = "draft"
+
+[[parts]]
+title = "Crease edges"
+youtube_id = "9tz4JTQF16E"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=crease-edges"
+minutes = 3
+
+[[parts]]
+title = "Wrap Surface"
+youtube_id = "21FBU7HicnI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=wrap-surface"
+minutes = 3
+
+[[parts]]
+title = "Isolate / Hide / Show"
+youtube_id = "Z1tCBevvfGc"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=isolate-hide-show"
+minutes = 3
+
+[[parts]]
+title = "Merge Quad Surfaces"
+youtube_id = "A-kpzsZf5Ww"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=merge-quad-surfaces"
+minutes = 2
+
+[[parts]]
+title = "Slicing free form surfaces"
+youtube_id = "-DZP0cDnUqo"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=slicing-free-form-surfaces"
+minutes = 6
+
+[[steps]]
+title = "Find a sharp feature"
+body = "In a free form surface, look for an edge that should stay sharp instead of rounded."
+menu_path = "Free form"
+expect = "You know which edges need a crease."
+tip = "Subdivision surfaces round every edge by default."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Select the edges"
+body = "Select the edges (or a single point) along the sharp feature."
+menu_path = "Free form > select edges"
+expect = "The edges are highlighted."
+tip = "Double-click to pick an edge loop."
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Crease them"
+body = "Right-click and choose Crease."
+menu_path = "Right-click > Crease"
+expect = "The surface keeps a sharp edge there."
+tip = "Crease is also under More tools."
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Crease a point"
+body = "Select one point and crease it to get a sharp corner."
+menu_path = "Right-click > Crease"
+expect = "A pointed corner instead of a smooth one."
+tip = ""
+video_at = "01:45"
+part = 0
+
+[[steps]]
+title = "Undo a crease"
+body = "Select creased edges and choose Remove crease."
+menu_path = "Right-click > Remove crease"
+expect = "The edge is smooth again."
+tip = ""
+video_at = "02:15"
+part = 0
+
+[[steps]]
+title = "Select the cylindrical area"
+body = "In free form enable mesh selection and paint the whole round area, including front and back faces, then OK."
+menu_path = "Free form > Wrap surface > select"
+expect = "The area to wrap is selected."
+tip = "Wrap only works on a selection."
+video_at = "00:20"
+part = 1
+
+[[steps]]
+title = "Run Wrap surface"
+body = "Choose Wrap surface."
+menu_path = "Free form > Wrap surface"
+expect = "A cylinder is fitted and a grid of quads is projected onto the mesh."
+tip = ""
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Pick a resolution"
+body = "Try Low, Medium and Fine (Fine may project to wrong spots; Medium was best here), then Done."
+menu_path = "Wrap surface > Resolution"
+expect = "A starting quad surface around the part."
+tip = ""
+video_at = "01:15"
+part = 1
+
+[[steps]]
+title = "Clean and extend"
+body = "Edit the quad surface, delete stray points and Alt-drag edges to extend."
+menu_path = "Right-click > Edit"
+expect = "The surface covers the part."
+tip = ""
+video_at = "02:00"
+part = 1
+
+[[steps]]
+title = "Refine"
+body = "Check deviation (0.1 mm), Increase resolution and keep shaping."
+menu_path = "More tools > Increase resolution"
+expect = "A close-fitting wrapped surface."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Select an area"
+body = "In a big quad surface, select the faces you want to set aside."
+menu_path = "Free form > select"
+expect = "Faces are highlighted."
+tip = "Huge surfaces can slow your PC."
+video_at = "00:30"
+part = 2
+
+[[steps]]
+title = "Hide them"
+body = "Right-click > Hide selected."
+menu_path = "Right-click > Hide selected"
+expect = "They vanish from view but still exist."
+tip = ""
+video_at = "01:00"
+part = 2
+
+[[steps]]
+title = "Isolate instead"
+body = "Select the area you want to work on and choose Isolate."
+menu_path = "Right-click > Isolate"
+expect = "Everything else is hidden; editing is fast."
+tip = ""
+video_at = "01:30"
+part = 2
+
+[[steps]]
+title = "Bring it back"
+body = "Right-click > Show hidden."
+menu_path = "Right-click > Show hidden"
+expect = "All quads are visible again."
+tip = ""
+video_at = "02:00"
+part = 2
+
+[[steps]]
+title = "Make two patches"
+body = "Model two free form quad surfaces that meet along an edge."
+menu_path = "Free form"
+expect = "Two separate quad surfaces."
+tip = "The facing edges should have the same number of points."
+video_at = "00:00"
+part = 3
+
+[[steps]]
+title = "Select both"
+body = "Select the two quad surfaces in the tree or the view."
+menu_path = "Ctrl+click"
+expect = "Both surfaces are selected."
+tip = ""
+video_at = "00:30"
+part = 3
+
+[[steps]]
+title = "Merge"
+body = "Use the merge option for quad surfaces."
+menu_path = "Free form > Merge"
+expect = "One surface with a smooth join where the two met."
+tip = ""
+video_at = "01:00"
+part = 3
+
+[[steps]]
+title = "Tidy the seam"
+body = "Edit the merged surface and snap or smooth the points along the old seam."
+menu_path = "Right-click > Edit"
+expect = "A single, continuous surface."
+tip = ""
+video_at = "01:30"
+part = 3
+
+[[steps]]
+title = "Render the surface"
+body = "With a finished free form surface, press Space to see it rendered."
+menu_path = "Space"
+expect = "A smooth rendered body, still open at the bottom."
+tip = "You could export now, but slicing gives a clean solid."
+video_at = "00:00"
+part = 4
+
+[[steps]]
+title = "Select points for a plane"
+body = "Use mesh selection, Select by drawing a line, and turn on Select through to catch both sides."
+menu_path = "Mesh selection > Line + Select through"
+expect = "Points across the part are selected."
+tip = ""
+video_at = "01:00"
+part = 4
+
+[[steps]]
+title = "Create the plane"
+body = "Choose Create plane: it fits the best plane through the selected points. Press OK."
+menu_path = "Construct > Plane"
+expect = "A plane cuts across the part."
+tip = "You can also type coordinates, offset another plane or use a mid plane."
+video_at = "02:00"
+part = 4
+
+[[steps]]
+title = "Adjust the plane"
+body = "Select the plane and drag or offset it to the right spot."
+menu_path = "Plane > Offset"
+expect = "The plane sits where you want the cut."
+tip = ""
+video_at = "02:15"
+part = 4
+
+[[steps]]
+title = "Trim"
+body = "Select the auto surface, Ctrl-select the plane and choose Trim. Hide the mesh."
+menu_path = "CAD > Trim"
+expect = "The body is split into regions."
+tip = ""
+video_at = "02:30"
+part = 4
+
+[[steps]]
+title = "Pick what to remove"
+body = "Click the regions to remove and press OK."
+menu_path = "Trim > click regions"
+expect = "A closed solid body (shown in the tree)."
+tip = ""
+video_at = "02:50"
+part = 4
+
+[[steps]]
+title = "Cut in half"
+body = "Make a plane parallel to an axis through the middle, Trim the solid with it and remove one side."
+menu_path = "Construct > Plane, CAD > Trim"
+expect = "Half of the object, ready to export to STEP."
+tip = ""
+video_at = "03:30"
+part = 4
+
+[[steps]]
+title = "Edit the trim"
+body = "Right-click the trim > Edit, Reset, and pick the other half to keep."
+menu_path = "Right-click > Edit > Reset"
+expect = "The other half, without redoing the work."
+tip = "Trims are parametric."
+video_at = "04:50"
+part = 4
+
+[[quiz]]
+q = "What does Crease do to an edge?"
+choices = ["Deletes it", "Keeps it sharp in the smooth surface", "Splits the body"]
+answer = 1
+
+[[quiz]]
+q = "What does Wrap surface start from?"
+choices = ["A 2D sketch", "A cylinder fitted to the selected mesh", "A plane"]
+answer = 1
+
+[[quiz]]
+q = "Does Hide selected delete faces?"
+choices = ["Yes", "Only on export", "No, they are only hidden"]
+answer = 2
+
+[[quiz]]
+q = "Why merge two quad surfaces?"
+choices = ["To make a 2D sketch", "To get one continuous smooth surface", "To delete the mesh"]
+answer = 1
+
+[[quiz]]
+q = "How do you close an open free form body for manufacturing?"
+choices = ["Trim it with a plane", "Export as STL", "Increase resolution"]
+answer = 0

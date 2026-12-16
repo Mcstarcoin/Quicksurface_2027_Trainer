@@ -1,0 +1,303 @@
+slug = "extrude-and-revolve"
+title = "Extrude and revolve"
+module = "cad-features"
+site_group = "CAD features"
+order = 48
+minutes = 29
+difficulty = "intermediate"
+summary = "Build CAD features by extruding, tapering and revolving, and move faces."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extruded-feature"
+video = { youtube_id = "PFKRAqoptdQ" }
+tools = ["2D sketch", "Extrude", "Set sketch", "Draft", "Snap to mesh", "Deviation map", "Cut solids", "Tangent arc", "Compare", "Extrude draft angle", "Flip", "Fit line / arc", "Corner trim", "Revolve", "Section for revolved", "Stacked sections", "Construction line", "Partial revolve", "Snapping", "Inverse", "Sketch assist", "Combine", "Move face", "Analysis", "Offset face"]
+samples = []
+builtin_example = "Help > Examples > Lego block"
+prereqs = []
+replaces = ["extruded-feature", "tapered-extruded-surface", "revolved-feature", "move-face"]
+status = "draft"
+
+[[parts]]
+title = "Extruded feature"
+youtube_id = "PFKRAqoptdQ"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extruded-feature"
+minutes = 8
+
+[[parts]]
+title = "Tapered Extruded Surface"
+youtube_id = "UnH9gZe3xFg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=tapered-extruded-surface"
+minutes = 3
+
+[[parts]]
+title = "Revolved feature"
+youtube_id = "slYwa49rpbI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=revolved-feature"
+minutes = 13
+
+[[parts]]
+title = "Move Face"
+youtube_id = "YIvJUJt1ksU"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=move-face"
+minutes = 5
+
+[[steps]]
+title = "Sketch the feature"
+body = "Take a section where you want to remove material, hide the main body, Shift-paint an arc and click it to make a circle."
+menu_path = "2D sketch > Create sketch"
+expect = "A closed circle profile."
+tip = ""
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Extrude it"
+body = "Select the closed shape and choose Extrude."
+menu_path = "2D sketch > Extrude"
+expect = "A solid extrusion and its edit panel. Right-click > Edit reopens it."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Set depth"
+body = "Choose solid or surface, then drag the top and bottom handles or type a depth."
+menu_path = "Extrude > Depth"
+expect = "The body updates as you change the values."
+tip = ""
+video_at = "01:30"
+part = 0
+
+[[steps]]
+title = "Move the sketch"
+body = "Use Set sketch to move the sketch to the top plane so you can drag further in both directions."
+menu_path = "Extrude > Set sketch"
+expect = "The bottom handle can now pass the old sketch height."
+tip = ""
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Add a draft"
+body = "Type a draft angle and pick its direction; 0° removes it."
+menu_path = "Extrude > Draft"
+expect = "Tapered side walls."
+tip = ""
+video_at = "03:00"
+part = 0
+
+[[steps]]
+title = "Fit the end planes to the scan"
+body = "Select the mesh area of the bottom face, close, then in Extrude send the bottom plane to the selection; repeat for the top."
+menu_path = "Edit scan > Select, Extrude > Bottom/Top to selection"
+expect = "The end planes are placed at the best-fit position."
+tip = ""
+video_at = "03:30"
+part = 0
+
+[[steps]]
+title = "Snap with a deviation map"
+body = "Turn on snapping and drag a handle over the mesh."
+menu_path = "Extrude > Snapping"
+expect = "It snaps to mesh points and colours the deviation so you can find the best spot."
+tip = ""
+video_at = "04:30"
+part = 0
+
+[[steps]]
+title = "Cut the body"
+body = "Press OK and cut the extrusion from the main body."
+menu_path = "Cut solids"
+expect = "Material removed exactly where the scan shows it."
+tip = ""
+video_at = "06:30"
+part = 0
+
+[[steps]]
+title = "Spot the draft"
+body = "Look at the aligned part from the side: the walls lean slightly."
+menu_path = "View > Side"
+expect = "You see a draft angle on some faces."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Sketch one section"
+body = "Create a 2D sketch (no stacked sections needed); Shift-paint the top and side lines and join them with a tangent arc."
+menu_path = "2D sketch"
+expect = "A profile with lines extended for later trimming."
+tip = ""
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Compare"
+body = "Compare the extruded surface with the scan."
+menu_path = "Analysis > Compare"
+expect = "Large deviation on the drafted wall."
+tip = ""
+video_at = "01:30"
+part = 1
+
+[[steps]]
+title = "Add the draft"
+body = "Right-click the extrusion > Edit and type a draft angle (2.5° in the video), flipping it if it leans the wrong way."
+menu_path = "Right-click > Edit > Draft"
+expect = "The wall tilts to match."
+tip = ""
+video_at = "01:45"
+part = 1
+
+[[steps]]
+title = "Compare again"
+body = "Run Compare."
+menu_path = "Analysis > Compare"
+expect = "Much closer fit; trim it with other primitives next."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Check alignment"
+body = "Show the coordinate system: the revolve axis should be a global axis (Z here)."
+menu_path = "View > Coordinate system"
+expect = "The part is aligned."
+tip = "See the alignment lesson first."
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Sketch half the profile"
+body = "Create a sketch on a side plane, hide the mesh and brush-fit lines and arcs for half the profile, plus a line on the axis."
+menu_path = "2D sketch > Fit primitives"
+expect = "Half profile and an axis line."
+tip = "Turn auto fillet off if it gets in the way."
+video_at = "01:00"
+part = 2
+
+[[steps]]
+title = "Close the profile"
+body = "Join ends with Corner trim."
+menu_path = "2D sketch > Corner trim"
+expect = "A closed half profile."
+tip = ""
+video_at = "02:40"
+part = 2
+
+[[steps]]
+title = "Revolve"
+body = "Select the sketch and Revolve (on-screen offer or Construct > Revolved); click the axis line when asked."
+menu_path = "Construct > Revolved"
+expect = "A full revolved solid."
+tip = ""
+video_at = "03:20"
+part = 2
+
+[[steps]]
+title = "Use a section for revolve"
+body = "Instead, create the sketch with For revolved surface: the plane rotates around a chosen axis; add stacked sections."
+menu_path = "2D sketch > Create sketch > Revolved"
+expect = "20 slices around the axis and an automatic construction line."
+tip = ""
+video_at = "04:40"
+part = 2
+
+[[steps]]
+title = "Revolve with the construction line"
+body = "Finish the profile (Ctrl-brush to trim corners) and Revolve."
+menu_path = "Construct > Revolved"
+expect = "With one construction line, it is used as the axis automatically."
+tip = "With several, you are asked to pick."
+video_at = "07:00"
+part = 2
+
+[[steps]]
+title = "Partial revolve"
+body = "For a segment, edit the revolve, choose Partial and drag or type the two angles."
+menu_path = "Right-click > Edit > Partial"
+expect = "Only that angular range is built."
+tip = ""
+video_at = "09:20"
+part = 2
+
+[[steps]]
+title = "Snap angles to the scan"
+body = "Turn on Snapping and drag the angle handles over the mesh."
+menu_path = "Revolve edit > Snapping"
+expect = "Angles land on the scan, with deviation shown."
+tip = "Inverse builds the other part of the circle."
+video_at = "10:40"
+part = 2
+
+[[steps]]
+title = "Build the Lego block"
+body = "Sketch the outer profile with sketch assist and extrude it, Ctrl-snapping top and bottom; sketch the studs (Shift-brush or fit circle), extrude them and Combine all."
+menu_path = "2D sketch > Extrude, Combine"
+expect = "A solid Lego block."
+tip = ""
+video_at = "00:00"
+part = 3
+
+[[steps]]
+title = "Start Move face"
+body = "Pick a face (or pre-select it) and start Move face from the toolbar or CAD workspace."
+menu_path = "CAD > Move face"
+expect = "A manipulator appears on the face."
+tip = ""
+video_at = "01:30"
+part = 3
+
+[[steps]]
+title = "Drag or rotate the face"
+body = "Drag the arrows to move, or the rings to rotate the face."
+menu_path = "Move face manipulator"
+expect = "The body updates live."
+tip = ""
+video_at = "02:00"
+part = 3
+
+[[steps]]
+title = "Watch the deviation"
+body = "Turn on Analysis while dragging."
+menu_path = "Move face > Analysis"
+expect = "A live colour map of distance to the scan."
+tip = ""
+video_at = "02:30"
+part = 3
+
+[[steps]]
+title = "Move more faces"
+body = "Press Create and stay, then pick another face, even a cylindrical one."
+menu_path = "Move face > Create and stay"
+expect = "Several faces adjusted in one session."
+tip = ""
+video_at = "02:40"
+part = 3
+
+[[steps]]
+title = "Offset instead of move"
+body = "Use Offset to push a face parallel to itself; on a cylinder it changes the diameter."
+menu_path = "Move face > Offset"
+expect = "A bigger stud diameter without redrawing."
+tip = "This is direct modelling."
+video_at = "03:30"
+part = 3
+
+[[quiz]]
+q = "What does Set sketch do in the extrude panel?"
+choices = ["Deletes the sketch", "Moves the sketch plane, e.g. to the top plane", "Adds a draft"]
+answer = 1
+
+[[quiz]]
+q = "Where do you set the draft of an extruded surface?"
+choices = ["In Settings", "In the mesh editor", "In its edit dialog (right-click > Edit)"]
+answer = 2
+
+[[quiz]]
+q = "When a sketch has one construction line, Revolve..."
+choices = ["Ignores it", "Fails", "Uses it as the axis automatically"]
+answer = 2
+
+[[quiz]]
+q = "Moving a cylinder face vs. offsetting it: offset..."
+choices = ["Changes its diameter", "Moves it sideways", "Deletes it"]
+answer = 0

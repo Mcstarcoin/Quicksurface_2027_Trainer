@@ -1,0 +1,157 @@
+slug = "free-form-tips"
+title = "Free form tips"
+module = "tips"
+site_group = "Tips and tricks"
+order = 93
+minutes = 14
+difficulty = "intermediate"
+summary = "Extend and offset free form surfaces."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extending-free-form-surface"
+video = { youtube_id = "AHwl-CmJmlk" }
+tools = ["Free form", "Snap mode off", "Alt-drag", "Ctrl+Alt-drag", "Duplicate", "Offset", "Trim", "Auto surface", "Magic wand", "Plane", "Cylinder", "Offset by reference surfaces", "Automatic trimming"]
+samples = []
+builtin_example = ""
+prereqs = ["modelling-tips"]
+replaces = ["extending-free-form-surface", "offset-free-form-surface", "offset-free-form-surface-by-other-primitives"]
+status = "draft"
+
+[[parts]]
+title = "Extending free form surface"
+youtube_id = "AHwl-CmJmlk"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extending-free-form-surface"
+minutes = 3
+
+[[parts]]
+title = "Offset free form surface"
+youtube_id = "fj-3mhXmSKA"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=offset-free-form-surface"
+minutes = 4
+
+[[parts]]
+title = "Offset free form surface by other primitives"
+youtube_id = "ehbGLf2fQ2Y"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=offset-free-form-surface-by-other-primitives"
+minutes = 7
+
+[[steps]]
+title = "Edit the surface"
+body = "Right-click the quad surface > Edit, top view."
+menu_path = "Right-click > Edit"
+expect = "Edit mode."
+tip = ""
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Pick the edge"
+body = "Double-click the edge to select the chain and turn snap mode off."
+menu_path = "Double-click edge"
+expect = "Edge selected; points won't stick to the mesh."
+tip = ""
+video_at = "00:45"
+part = 0
+
+[[steps]]
+title = "Plain extend"
+body = "Alt-drag duplicates the edge straight along one axis. Undo it."
+menu_path = "Alt+drag"
+expect = "A straight, kinked extension."
+tip = ""
+video_at = "01:15"
+part = 0
+
+[[steps]]
+title = "Tangent extend"
+body = "Hold Ctrl+Alt and drag the edge."
+menu_path = "Ctrl+Alt+drag"
+expect = "The surface extends along its tangent, ready to trim."
+tip = ""
+video_at = "02:00"
+part = 0
+
+[[steps]]
+title = "Duplicate"
+body = "Right-click the quad surface > Duplicate."
+menu_path = "Right-click > Duplicate"
+expect = "An identical copy."
+tip = ""
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Offset the copy"
+body = "Edit the copy and use Offset with -1 mm (negative shrinks, positive grows)."
+menu_path = "Free form > Offset"
+expect = "A smaller inner surface."
+tip = "Offset moves control points along their normals."
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Trim into a solid"
+body = "Show the extruded cap surface, select all and Trim, removing unwanted pieces."
+menu_path = "CAD > Trim"
+expect = "A thick, closed solid."
+tip = ""
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "Auto surface the part"
+body = "Run Auto surface (balanced, no symmetry) and OK."
+menu_path = "Free form > Auto surface"
+expect = "A smooth surface everywhere."
+tip = ""
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Fit primitives"
+body = "Fit a plane on top (magic wand) and a cylinder (mesh selection)."
+menu_path = "Extract primitives"
+expect = "Exact CAD faces."
+tip = ""
+video_at = "01:00"
+part = 2
+
+[[steps]]
+title = "Offset by reference surfaces"
+body = "Edit the free form and run Offset by reference surfaces with a 0.5 tolerance; repeat with the cylinder shown."
+menu_path = "Free form > Offset by reference surfaces"
+expect = "Points near the visible primitives move outward so they can be trimmed."
+tip = ""
+video_at = "02:15"
+part = 2
+
+[[steps]]
+title = "Trim"
+body = "Trim all with Automatic trimming, Apply, OK."
+menu_path = "CAD > Trim > Automatic"
+expect = "A hybrid solid: perfect primitives plus free form."
+tip = ""
+video_at = "03:30"
+part = 2
+
+[[steps]]
+title = "Tweak"
+body = "Edit with snap and real-time deviation on (no move neighbours), then Close: everything rebuilds."
+menu_path = "Right-click > Edit"
+expect = "A closer fit."
+tip = ""
+video_at = "04:30"
+part = 2
+
+[[quiz]]
+q = "Which keys extend an edge along its tangent?"
+choices = ["Alt alone", "Ctrl+Alt", "Shift"]
+answer = 1
+
+[[quiz]]
+q = "Offset with a negative value..."
+choices = ["Shrinks the surface", "Grows it", "Deletes it"]
+answer = 0
+
+[[quiz]]
+q = "What does Offset by reference surfaces use?"
+choices = ["The visible primitives", "All hidden objects", "The sketch"]
+answer = 0

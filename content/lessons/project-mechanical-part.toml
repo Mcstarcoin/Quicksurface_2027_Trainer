@@ -1,0 +1,205 @@
+slug = "project-mechanical-part"
+title = "Project: mechanical part"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 114
+minutes = 48
+difficulty = "advanced"
+summary = "Your first complete scan-to-CAD project, in two parts."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=beginner-course-1"
+video = { youtube_id = "Cb_TW6o0plw" }
+tools = ["Help > Example files", "Extract primitives", "Align by coordinate system", "2D sketch", "Fit line", "Corner trim", "Fit rectangle", "Extrude", "Snapping", "Combine", "Fit circle", "Cylinder", "Revolved surface", "Cut", "Fit cylinder", "Project sections", "Fillet", "Dimension", "Helix", "Sweep"]
+samples = ["mechanicalpart"]
+builtin_example = "Help > Example files > Bearing housing"
+prereqs = []
+replaces = ["beginner-course-1", "intermediate-course-2"]
+status = "draft"
+
+[[parts]]
+title = "Mechanical part"
+youtube_id = "Cb_TW6o0plw"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=beginner-course-1"
+minutes = 24
+
+[[parts]]
+title = "Mechanical part 2"
+youtube_id = "BIl7TU4yTSU"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=intermediate-course-2"
+minutes = 24
+
+[[steps]]
+title = "Open the example"
+body = "File > New, then Help > Example files > Bearing housing."
+menu_path = "Help > Example files"
+expect = "The bearing housing scan."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Three planes"
+body = "Extract three planes (angle 3°), check each with analysis, Create and stay."
+menu_path = "Extract primitives > Plane"
+expect = "Three good planes."
+tip = ""
+video_at = "01:15"
+part = 0
+
+[[steps]]
+title = "Align"
+body = "Align by coordinate system with the three planes until it says fully defined, Apply."
+menu_path = "Align > Align by coordinate system"
+expect = "The part is aligned."
+tip = ""
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Base sketch"
+body = "Make a 2D sketch on XY, place the section, fit lines by brushing, corner trim to intersect."
+menu_path = "2D sketch > Fit line, Corner trim"
+expect = "A closed base profile."
+tip = ""
+video_at = "05:00"
+part = 0
+
+[[steps]]
+title = "Extrude with snapping"
+body = "Extrude and snap both ends to the mesh, watching the instant deviation."
+menu_path = "Extrude > Snapping"
+expect = "The base solid."
+tip = ""
+video_at = "08:45"
+part = 0
+
+[[steps]]
+title = "Sketch on a face"
+body = "Sketch on a CAD face, fit a rectangle, erase extra lines, extrude and Combine."
+menu_path = "2D sketch > Fit rectangle, Combine"
+expect = "One combined solid."
+tip = ""
+video_at = "10:00"
+part = 0
+
+[[steps]]
+title = "Holes"
+body = "Fit circles in a sketch, extrude and cut through."
+menu_path = "Fit circle, Extrude, Cut"
+expect = "Two holes."
+tip = ""
+video_at = "15:00"
+part = 0
+
+[[steps]]
+title = "Revolved cut"
+body = "Make a cylinder tied to Z, sketch on it, fit lines with corner trim and auto fillet, close the profile and revolve."
+menu_path = "Cylinder, 2D sketch, Revolve"
+expect = "A revolved cutter."
+tip = ""
+video_at = "16:15"
+part = 0
+
+[[steps]]
+title = "Final cut"
+body = "Cut the revolved body from the housing."
+menu_path = "CAD > Cut"
+expect = "The finished bearing housing."
+tip = ""
+video_at = "22:30"
+part = 0
+
+[[steps]]
+title = "Get the STL"
+body = "Download the mechanical part STL linked from the video page (it doesn't ship with the installer)."
+menu_path = ""
+expect = "The scan is loaded."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Plane and cylinder"
+body = "Fit a plane and a cylinder (auto constrain off for a true best fit)."
+menu_path = "Extract primitives"
+expect = "Features for alignment."
+tip = ""
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Align"
+body = "Align by coordinate system: plane first, then the cylinder. The order matters when they aren't perfectly perpendicular."
+menu_path = "Align > Align by coordinate system"
+expect = "The part is aligned."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Projected rectangle"
+body = "Sketch a section with Project sections onto the start plane, fit lines by painting, extrude."
+menu_path = "2D sketch > Project, Extrude"
+expect = "The square body."
+tip = ""
+video_at = "03:45"
+part = 1
+
+[[steps]]
+title = "Chamfers and pins"
+body = "Fillet/chamfer edges, sketch the two pins, extrude them into the body and Combine."
+menu_path = "Fillet, Extrude, Combine"
+expect = "One body with pins."
+tip = "Drag extrusions slightly inside for clean booleans."
+video_at = "06:15"
+part = 1
+
+[[steps]]
+title = "Holes and boss"
+body = "Sketch holes and Cut; centre the boss circle on the origin, dimension it, extrude and combine."
+menu_path = "Cut, Dimension, Combine"
+expect = "Holes and boss done."
+tip = ""
+video_at = "10:00"
+part = 1
+
+[[steps]]
+title = "Drill the thread hole"
+body = "Instead of copying the thread, drill an 11.4 mm hole using the Extrude Cut option."
+menu_path = "Extrude > Cut"
+expect = "A hole ready for the thread."
+tip = "Cut option saves a separate step."
+video_at = "15:00"
+part = 1
+
+[[steps]]
+title = "Thread profile and helix"
+body = "Make a revolved-surface sketch of the thread profile, close it, and create a helix by picking start and end points (natural end)."
+menu_path = "2D sketch, Surfacing > Helix"
+expect = "Profile and helix."
+tip = ""
+video_at = "17:30"
+part = 1
+
+[[steps]]
+title = "Sweep and cut"
+body = "Sweep the profile along the helix, adjust the sketch radius slightly inward, and cut."
+menu_path = "Sweep, Cut"
+expect = "The finished threaded part."
+tip = ""
+video_at = "21:15"
+part = 1
+
+[[quiz]]
+q = "How many planes does this course use to define the coordinate system?"
+choices = ["One", "Five", "Three"]
+answer = 2
+
+[[quiz]]
+q = "Why does alignment order matter here?"
+choices = ["The plane and cylinder aren't perfectly perpendicular", "It doesn't", "Only for STEP export"]
+answer = 0
+
+[[quiz]]
+q = "What does Corner trim do?"
+choices = ["Deletes the sketch", "Adds a hole", "Extends and intersects two entities"]
+answer = 2

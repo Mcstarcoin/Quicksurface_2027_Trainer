@@ -1,0 +1,104 @@
+slug = "project-shifter-knob"
+title = "Project: gearbox shifter knob"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 123
+minutes = 51
+difficulty = "advanced"
+summary = "Model a gearbox shifter knob."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=gearbox-shifter-knob"
+video = { youtube_id = "g1VC9sa1PEI" }
+tools = ["Symmetry plane", "Align by coordinate system", "Fit sphere", "Cone", "Loft", "Auto surface", "3D sketch", "Fill surface", "Plane", "Mirror", "Trim"]
+samples = ["shifter_knob_mesh"]
+builtin_example = ""
+prereqs = ["project-radio-panel"]
+replaces = ["gearbox-shifter-knob"]
+status = "draft"
+
+[[parts]]
+title = "Gearbox Shifter Knob"
+youtube_id = "g1VC9sa1PEI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=gearbox-shifter-knob"
+minutes = 51
+
+[[steps]]
+title = "Accept a bad scan"
+body = "The scan has many defects; you'll still get useful surfaces."
+menu_path = ""
+expect = "Realistic expectations."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Symmetry and align"
+body = "Rebuild a symmetry plane, sketch a line for Z, align by coordinate system (flip Z)."
+menu_path = "Symmetry plane, Align"
+expect = "The knob is aligned."
+tip = "You may split and mirror one half later."
+video_at = "02:50"
+part = 0
+
+[[steps]]
+title = "Primitive approach"
+body = "Fit a sphere and test a cone; make sections where the scan is good enough to fit circles."
+menu_path = "Extract primitives, 2D sketch"
+expect = "Basic shapes."
+tip = ""
+video_at = "08:30"
+part = 0
+
+[[steps]]
+title = "Loft to the sphere"
+body = "Loft the sections to the sphere with tangency; play with tangency weights."
+menu_path = "Loft"
+expect = "A smooth main shape."
+tip = ""
+video_at = "14:10"
+part = 0
+
+[[steps]]
+title = "Auto surface option"
+body = "Run auto surface with symmetry YZ and a custom low quad count (250) to skip defects."
+menu_path = "Auto surface"
+expect = "A SubD surface that's easy to tweak."
+tip = "Big quads skip scan imperfections."
+video_at = "19:50"
+part = 0
+
+[[steps]]
+title = "3D sketch and fill"
+body = "Trim with planes, draw boundary 3D curves (snapping off at bad corners) and fill the surface on scan data."
+menu_path = "3D sketch, Fill surface"
+expect = "A smooth patch."
+tip = ""
+video_at = "28:20"
+part = 0
+
+[[steps]]
+title = "Mirror and loft"
+body = "Trim with a plane, mirror the surface and loft with tangent/curvature continuity."
+menu_path = "Plane, Mirror, Loft"
+expect = "A symmetric top."
+tip = ""
+video_at = "39:40"
+part = 0
+
+[[steps]]
+title = "Guide curves"
+body = "Add guide curves to the loft; if it fails, check for self-intersection."
+menu_path = "Loft > Guide curves"
+expect = "A clean loft or a lesson in why it fails."
+tip = "Failing lofts usually self-intersect."
+video_at = "45:20"
+part = 0
+
+[[quiz]]
+q = "Why use a low quad count with auto surface on a bad scan?"
+choices = ["It is more accurate", "Big quads skip defects and are easy to tweak", "It's faster to export"]
+answer = 1
+
+[[quiz]]
+q = "A loft with guide curves fails. What's the usual cause?"
+choices = ["The result would self-intersect", "Too few colours", "The mesh is hidden"]
+answer = 0

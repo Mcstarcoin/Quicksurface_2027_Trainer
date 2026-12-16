@@ -242,10 +242,37 @@ impl Catalog {
                     r.error(loc, format!("unknown prerequisite \"{p}\""));
                 }
             }
+            for (i, part) in lesson.parts.iter().enumerate() {
+                let n = i + 1;
+                if part.title.trim().is_empty() {
+                    r.error(loc, format!("part {n} has no title"));
+                }
+                if part.youtube_id.trim().is_empty() {
+                    r.error(loc, format!("part {n} has no YouTube video id"));
+                }
+                if !part.official_url.is_empty() && !valid_url(&part.official_url) {
+                    r.error(loc, format!("part {n}: official_url is not an http(s) URL"));
+                }
+            }
+            for old in &lesson.replaces {
+                if self.lesson(old).is_some() {
+                    r.error(loc, format!("replaces \"{old}\", which is still a lesson"));
+                }
+            }
             for (i, step) in lesson.steps.iter().enumerate() {
                 let n = i + 1;
                 if step.title.trim().is_empty() {
                     r.error(loc, format!("step {n} has no title"));
+                }
+                if step.part > 0 && step.part >= lesson.parts.len() {
+                    r.error(
+                        loc,
+                        format!(
+                            "step {n}: part {} is out of range (the lesson has {} parts)",
+                            step.part,
+                            lesson.parts.len()
+                        ),
+                    );
                 }
                 if !step.video_at.is_empty() && parse_timestamp(&step.video_at).is_none() {
                     r.error(
@@ -291,7 +318,7 @@ impl Catalog {
                         r.warn(
                             loc,
                             format!(
-                                "only {} steps (aim for {MIN_STEPS} to 12)",
+                                "only {} steps (aim for at least {MIN_STEPS})",
                                 lesson.steps.len()
                             ),
                         );

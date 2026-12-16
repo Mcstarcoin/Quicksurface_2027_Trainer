@@ -1,0 +1,213 @@
+slug = "export"
+title = "Export"
+module = "tools-analysis-export"
+site_group = "Tools, analysis and export"
+order = 83
+minutes = 16
+difficulty = "intermediate"
+summary = "Send sketches and finished models to other CAD packages."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=export-sketches-in-dxf-file-format"
+video = { youtube_id = "kTvna6N4DdU" }
+tools = ["2D sketch", "Fit primitives", "Options > DXF R14", "Export", "STEP", "IGES", "QSConnect", "Inventor button", "Extruded surface", "Automatic slot", "Cut body", "Extract primitives", "Export IGES", "3D sketch"]
+samples = []
+builtin_example = ""
+prereqs = ["organise-and-inspect"]
+replaces = ["export-sketches-in-dxf-file-format", "exporting-reconstructed-cad-model-for-use-in-other-packages", "qsconnect-for-autodesk-inventor", "transfer-sketches-to-SOLIDWORKS-with-IGES"]
+status = "draft"
+
+[[parts]]
+title = "Export sketches in DXF file format"
+youtube_id = "kTvna6N4DdU"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=export-sketches-in-dxf-file-format"
+minutes = 3
+
+[[parts]]
+title = "Exporting reconstructed CAD model for use in other packages"
+youtube_id = "H5pzmDO6AgM"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=exporting-reconstructed-cad-model-for-use-in-other-packages"
+minutes = 3
+
+[[parts]]
+title = "QSConnect for Autodesk Inventor"
+youtube_id = "p6dpgjxfUIM"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=qsconnect-for-autodesk-inventor"
+minutes = 3
+
+[[parts]]
+title = "Transfer sketches to SOLIDWORKS with IGES"
+youtube_id = "q5-0FE7mQb0"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=transfer-sketches-to-SOLIDWORKS-with-IGES"
+minutes = 7
+
+[[steps]]
+title = "Make a sketch"
+body = "Create a 2D sketch on the front plane and fit lines with the brush."
+menu_path = "2D sketch > Fit primitives"
+expect = "A closed profile."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Pick the DXF version"
+body = "In Options choose DXF R14 (supports splines)."
+menu_path = "Settings > Options > DXF"
+expect = "R14 is set."
+tip = "Use R12 only for old programs."
+video_at = "00:45"
+part = 0
+
+[[steps]]
+title = "Export"
+body = "With the sketch active, press Export and save."
+menu_path = "File > Export"
+expect = "A .dxf file."
+tip = ""
+video_at = "01:30"
+part = 0
+
+[[steps]]
+title = "Mind the units"
+body = "Open it in another CAD program; DXF data is always in millimetres."
+menu_path = "Other CAD > Import (mm)"
+expect = "The sketch at the right size."
+tip = "Even if you work in inches in QuickSurface."
+video_at = "02:15"
+part = 0
+
+[[steps]]
+title = "Finish the model"
+body = "Have a reconstructed solid or free form surface ready."
+menu_path = ""
+expect = "A CAD model in the tree."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Export"
+body = "Use the Export button or File > Export."
+menu_path = "File > Export"
+expect = "The export dialog opens."
+tip = ""
+video_at = "00:15"
+part = 1
+
+[[steps]]
+title = "Pick a format"
+body = "Choose STEP for solids, or IGES (also fine for free form surfaces)."
+menu_path = "Export > STEP / IGES"
+expect = "The file is written."
+tip = ""
+video_at = "00:45"
+part = 1
+
+[[steps]]
+title = "Open elsewhere"
+body = "Import it in your CAD or CAM package."
+menu_path = "Other CAD > Import"
+expect = "The body appears."
+tip = "Imported STEP/IGES is a dumb body: no parametric history."
+video_at = "01:30"
+part = 1
+
+[[steps]]
+title = "Build the model"
+body = "Sketch the outer profile with fit primitives, extrude it with snapping to the mesh, add a slot with the automatic slot tool and cut it."
+menu_path = "2D sketch, Extrude, Cut body"
+expect = "A parametric solid."
+tip = ""
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Save"
+body = "Save the QuickSurface file."
+menu_path = "File > Save"
+expect = "The file is saved."
+tip = ""
+video_at = "01:50"
+part = 2
+
+[[steps]]
+title = "Transfer"
+body = "With Inventor open, press the Inventor button (QSConnect)."
+menu_path = "QSConnect > Inventor"
+expect = "The full feature tree is rebuilt in Inventor."
+tip = "Needs QSConnect and Inventor installed."
+video_at = "02:00"
+part = 2
+
+[[steps]]
+title = "Edit in Inventor"
+body = "Change a feature, for example a pattern from 5 to 8 instances."
+menu_path = "Inventor > Edit"
+expect = "The model updates parametrically."
+tip = ""
+video_at = "02:30"
+part = 2
+
+[[steps]]
+title = "Sketch a section"
+body = "Make a 2D sketch, brush lines and circles, Ctrl-intersect to close it."
+menu_path = "2D sketch > Extract primitives"
+expect = "A closed profile in 3D space."
+tip = ""
+video_at = "00:00"
+part = 3
+
+[[steps]]
+title = "Export as IGES"
+body = "Export visible curves as IGES (curves need IGES, not STEP). Hide sketches to export them one by one."
+menu_path = "File > Export > IGES"
+expect = "One IGES file per sketch."
+tip = "Export takes whatever is visible."
+video_at = "01:15"
+part = 3
+
+[[steps]]
+title = "Set SolidWorks options"
+body = "In SolidWorks File > Open > Options, enable importing 3D curves and points as a sketch."
+menu_path = "SolidWorks > Open > Options"
+expect = "Curves will import."
+tip = "Without it SolidWorks drops the curves."
+video_at = "02:30"
+part = 3
+
+[[steps]]
+title = "Rebuild in SolidWorks"
+body = "Make a plane through three sketch points, Convert entities and extrude."
+menu_path = "SolidWorks > Plane, Convert entities, Extrude"
+expect = "A solid built on your QuickSurface sketch."
+tip = ""
+video_at = "03:30"
+part = 3
+
+[[steps]]
+title = "3D curves too"
+body = "Draw 3D sketch curves on a free form part and export them as IGES."
+menu_path = "3D sketch, Export IGES"
+expect = "3D curves in SolidWorks for surfacing."
+tip = ""
+video_at = "05:00"
+part = 3
+
+[[quiz]]
+q = "Which DXF version is recommended?"
+choices = ["R14", "R12", "R9"]
+answer = 0
+
+[[quiz]]
+q = "Which format suits a closed solid?"
+choices = ["STEP", "DXF", "STL"]
+answer = 0
+
+[[quiz]]
+q = "What does QSConnect send to Inventor?"
+choices = ["Only a mesh", "A picture", "The parametric feature tree"]
+answer = 2
+
+[[quiz]]
+q = "Which format must you use to export curves?"
+choices = ["STEP", "STL", "IGES"]
+answer = 2
