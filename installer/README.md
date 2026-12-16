@@ -1,6 +1,6 @@
 # QS Trainer installer for Windows
 
-**[Download QS-Trainer-Setup.msi](https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/raw/main/installer/QS-Trainer-Setup.msi)** (version in [`VERSION`](VERSION), about 8 MB)
+**[Download QS-Trainer-Setup.msi](https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/raw/main/installer/QS-Trainer-Setup.msi)** (version in [`VERSION`](VERSION); [what's new](../CHANGELOG.md))
 
 ## Install
 
