@@ -1,0 +1,323 @@
+slug = "organise-and-inspect"
+title = "Organise and inspect"
+module = "tools-analysis-export"
+site_group = "Tools, analysis and export"
+order = 79
+minutes = 25
+difficulty = "intermediate"
+summary = "Organise the feature tree, switch features on and off, and inspect your model against the scan and other CAD."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=organising-objects-explorer"
+video = { youtube_id = "_jaGHYDdrOo" }
+tools = ["Objects explorer", "Show/hide", "Collapse groups", "Disable from next", "Enable to here", "History tree", "Compare", "Tolerance", "Labels", "Zebra stripes", "Draft analysis", "Flip material side", "Straightness", "Positioning digits", "Tilt angle digits", "Diameter digits", "Import CAD", "Align interactive", "N points alignment", "Fine align reference mesh", "Snapshot"]
+samples = []
+builtin_example = ""
+prereqs = []
+replaces = ["organising-objects-explorer", "enabling-disabling-features", "inspecting-cad-model", "straightness", "compare-with-external-cad-models", "compare-scan-data-wit-CAD"]
+status = "draft"
+
+[[parts]]
+title = "Organising objects explorer"
+youtube_id = "_jaGHYDdrOo"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=organising-objects-explorer"
+minutes = 2
+
+[[parts]]
+title = "Enabling / Disabling Features"
+youtube_id = "gfWJP1fHowQ"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=enabling-disabling-features"
+minutes = 3
+
+[[parts]]
+title = "Inspecting CAD model"
+youtube_id = "d_AflZrLy2s"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=inspecting-cad-model"
+minutes = 8
+
+[[parts]]
+title = "Straightness"
+youtube_id = "J2oltNeDp5k"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=straightness"
+minutes = 5
+
+[[parts]]
+title = "Compare with external CAD models"
+youtube_id = "-aCmjPPKhn0"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=compare-with-external-cad-models"
+minutes = 7
+
+[[steps]]
+title = "Open the objects explorer"
+body = "Look at the objects explorer on the left: it lists the mesh, sketches, primitives and CAD features."
+menu_path = "Objects explorer"
+expect = "You see every object in the document."
+tip = "It is shown by default."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Show and hide"
+body = "Click an object's visibility toggle to hide or show it."
+menu_path = "Objects explorer > eye toggle"
+expect = "The object disappears from or returns to the view."
+tip = ""
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Collapse the tree"
+body = "Collapse groups you are not working on to keep the list short."
+menu_path = "Objects explorer > collapse"
+expect = "A tidy tree."
+tip = "Big projects get long fast."
+video_at = "01:15"
+part = 0
+
+[[steps]]
+title = "Find an object"
+body = "Click an object in the explorer to select it in the view, or the other way round."
+menu_path = "Objects explorer > click"
+expect = "The matching object is highlighted."
+tip = ""
+video_at = "01:45"
+part = 0
+
+[[steps]]
+title = "See the slow rebuild"
+body = "Edit an early surface in a finished model and press OK: every later feature rebuilds."
+menu_path = "Right-click > Edit"
+expect = "Rebuilding can take a while."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Disable from next"
+body = "Right-click the feature you want to work on and choose Disable from next."
+menu_path = "Right-click > Disable from next"
+expect = "Later features turn light grey and italic; they still exist but are not applied."
+tip = "Nothing is deleted."
+video_at = "00:45"
+part = 1
+
+[[steps]]
+title = "Edit quickly"
+body = "Edit the surface now; closing it is much faster."
+menu_path = "Right-click > Edit"
+expect = "Fast tweaks on the early feature."
+tip = ""
+video_at = "02:00"
+part = 1
+
+[[steps]]
+title = "Step through the history"
+body = "Right-click a later feature and choose Enable to here to see the model up to that point."
+menu_path = "Right-click > Enable to here"
+expect = "The model rebuilds up to that feature."
+tip = "Great for understanding how someone else built a file."
+video_at = "02:15"
+part = 1
+
+[[steps]]
+title = "Enable the full model"
+body = "Right-click the last feature and Enable to here."
+menu_path = "Right-click > Enable to here"
+expect = "The full model is back."
+tip = ""
+video_at = "02:45"
+part = 1
+
+[[steps]]
+title = "Compare with the mesh"
+body = "With a CAD model and its reference mesh, run Compare."
+menu_path = "Analysis > Compare"
+expect = "A colour map: green inside the tolerance, blue below, red above."
+tip = "Points more than 5x the tolerance are left grey for speed."
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Read values"
+body = "Hover over the mesh to see the distance, change the tolerance (for example 0.5) and Apply."
+menu_path = "Compare > Tolerance"
+expect = "A different colour map."
+tip = ""
+video_at = "01:00"
+part = 2
+
+[[steps]]
+title = "Add labels"
+body = "Click on the mesh to drop distance labels; Clear labels to start again."
+menu_path = "Compare > click / Clear labels"
+expect = "Labels you can screenshot for a report."
+tip = "Distances are measured to the triangulated CAD model."
+video_at = "01:45"
+part = 2
+
+[[steps]]
+title = "Zebra stripes"
+body = "Turn on zebra stripes to check surface continuity; change width, direction and colour."
+menu_path = "Analysis > Zebra"
+expect = "Smooth stripes mean a smooth surface."
+tip = ""
+video_at = "02:30"
+part = 2
+
+[[steps]]
+title = "Draft analysis"
+body = "Run draft analysis and set the pull direction (here the front plane)."
+menu_path = "Analysis > Draft"
+expect = "Red, green, and yellow where a face is exactly vertical and needs draft."
+tip = ""
+video_at = "03:20"
+part = 2
+
+[[steps]]
+title = "Fix the draft"
+body = "Rotate the plane a degree, flip the material side, nudge free form control points or tilt a sketch line, then re-check."
+menu_path = "Edit > Flip material side"
+expect = "The draft map turns green."
+tip = ""
+video_at = "05:00"
+part = 2
+
+[[steps]]
+title = "Build a quick solid"
+body = "On an aligned part, extract planes and cylinders, extend them and trim into a solid."
+menu_path = "Extract primitives, CAD > Trim"
+expect = "A reconstructed solid."
+tip = ""
+video_at = "00:00"
+part = 3
+
+[[steps]]
+title = "Open Straightness"
+body = "Run the Straightness analysis."
+menu_path = "Analysis > Straightness"
+expect = "Faces are coloured green (clean) or orange (warning)."
+tip = "It checks manufacturability, not accuracy."
+video_at = "01:00"
+part = 3
+
+[[steps]]
+title = "Set the precision"
+body = "Set decimal places for positioning, tilt angle and diameter (for example 2, 0 and 2)."
+menu_path = "Straightness > settings"
+expect = "Values are judged against round numbers."
+tip = ""
+video_at = "01:15"
+part = 3
+
+[[steps]]
+title = "Hover for details"
+body = "Hover a face to see what is off: offset, angle or diameter."
+menu_path = "Hover"
+expect = "A tooltip explains the warning."
+tip = ""
+video_at = "02:40"
+part = 3
+
+[[steps]]
+title = "Fix the cylinder"
+body = "Edit the cylinder: set its axis parallel to the closest axis, round the diameter (20) and snap the base point."
+menu_path = "Right-click > Edit"
+expect = "The cylinder turns green."
+tip = ""
+video_at = "03:00"
+part = 3
+
+[[steps]]
+title = "Fix the top plane"
+body = "Edit the plane: make it parallel to the bottom and round the offset (65)."
+menu_path = "Right-click > Edit"
+expect = "Everything is green and ready to export."
+tip = ""
+video_at = "04:00"
+part = 3
+
+[[steps]]
+title = "Import CAD and scan"
+body = "Start a new document, import the design CAD (STEP) and then the scan."
+menu_path = "File > Import"
+expect = "Both are on screen, not aligned."
+tip = "QuickSurface is a reverse engineering tool, but this gives a basic colour comparison."
+video_at = "00:00"
+part = 4
+
+[[steps]]
+title = "Rough placement"
+body = "Use Align interactive to move and rotate the mesh roughly onto the CAD."
+menu_path = "Align > Interactive"
+expect = "The mesh is close to the CAD."
+tip = ""
+video_at = "01:00"
+part = 4
+
+[[steps]]
+title = "N points alignment"
+body = "Pick at least three well spread points on the scan and the same points on the CAD, then Preview and OK."
+menu_path = "Align > N points"
+expect = "The scan lands close on the CAD."
+tip = "More points, more spread = better."
+video_at = "02:00"
+part = 4
+
+[[steps]]
+title = "Fine align"
+body = "Select the mesh and run Fine align to reference mesh with a search tolerance (1 mm)."
+menu_path = "Align > Fine align reference mesh"
+expect = "A best-fit alignment."
+tip = ""
+video_at = "03:00"
+part = 4
+
+[[steps]]
+title = "Align on trusted areas"
+body = "Hide the CAD, select only the trusted areas of the mesh (rectangle with Select through, or the magic wand), then Fine align again."
+menu_path = "Edit scan > select, Align > Fine align"
+expect = "Only the selected points drive the fit."
+tip = ""
+video_at = "04:00"
+part = 4
+
+[[steps]]
+title = "Compare and label"
+body = "Press Compare, click to add labels."
+menu_path = "Analysis > Compare"
+expect = "Green inside tolerance, colours out to 5x, grey beyond."
+tip = ""
+video_at = "05:00"
+part = 4
+
+[[steps]]
+title = "Snapshot"
+body = "Take a snapshot and paste it into your report."
+menu_path = "Analysis > Snapshot"
+expect = "A bitmap of the colour map."
+tip = "There is no GD&T or table of nominals."
+video_at = "06:30"
+part = 4
+
+[[quiz]]
+q = "Where do you see every object in a QuickSurface document?"
+choices = ["The Options dialog", "The Export dialog", "The objects explorer"]
+answer = 2
+
+[[quiz]]
+q = "What does Disable from next do?"
+choices = ["Deletes later features", "Stops applying the features after this one, without deleting them", "Exports the model"]
+answer = 1
+
+[[quiz]]
+q = "In Compare, what colour is a point inside the tolerance?"
+choices = ["Red", "Blue", "Green"]
+answer = 2
+
+[[quiz]]
+q = "What does the Straightness analysis check?"
+choices = ["Mesh holes", "Whether sizes, positions and angles are round, manufacturable numbers", "Draft angles"]
+answer = 1
+
+[[quiz]]
+q = "What must you do before Fine align?"
+choices = ["Delete the CAD", "Put the scan close to the CAD", "Reduce polygons"]
+answer = 1

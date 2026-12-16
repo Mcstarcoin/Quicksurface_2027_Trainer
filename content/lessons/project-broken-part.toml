@@ -1,0 +1,113 @@
+slug = "project-broken-part"
+title = "Project: broken part"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 144
+minutes = 51
+difficulty = "advanced"
+summary = "Reconstruct a broken part."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reconstruction-of-broken-part"
+video = { youtube_id = "tUMtCvB5a68" }
+tools = ["N points alignment", "Flip normals", "Fine align", "Duplicate", "Merge meshes", "Magic wand", "Fit cylinder", "Align by coordinate system", "Revolve", "Snapping", "Circular pattern", "Extrude", "Cut", "Trim"]
+samples = []
+builtin_example = ""
+prereqs = ["project-bracket"]
+replaces = ["reconstruction-of-broken-part"]
+status = "draft"
+
+[[parts]]
+title = "Reconstruction of a broken part"
+youtube_id = "tUMtCvB5a68"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reconstruction-of-broken-part"
+minutes = 51
+
+[[steps]]
+title = "Load both pieces"
+body = "Start an empty project, save it and import the two scans of the broken part."
+menu_path = "File > Import"
+expect = "Two pieces."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Point alignment"
+body = "Pick matching points on both pieces (spread out, not in a line)."
+menu_path = "Align > N points"
+expect = "The pieces roughly fit."
+tip = ""
+video_at = "02:40"
+part = 0
+
+[[steps]]
+title = "Fine align"
+body = "Flip one mesh's normals so both face the same way, then fine align with a lookup distance."
+menu_path = "Flip normals, Fine align reference mesh"
+expect = "A tight fit."
+tip = ""
+video_at = "05:20"
+part = 0
+
+[[steps]]
+title = "Merge copies"
+body = "Duplicate both meshes to keep originals, then merge the copies into one."
+menu_path = "Duplicate, Merge"
+expect = "One mesh."
+tip = ""
+video_at = "08:00"
+part = 0
+
+[[steps]]
+title = "Axis"
+body = "Magic-wand the bore and fit a cylinder (under 50 µm); align by coordinate system and pick the X axis."
+menu_path = "Magic wand, Fit cylinder, Align"
+expect = "The part is aligned."
+tip = ""
+video_at = "10:40"
+part = 0
+
+[[steps]]
+title = "Outer body"
+body = "Revolve a profile (circle and 45° lines), snapping extrude ends to the mesh; round diameters (37.5)."
+menu_path = "2D sketch > Revolve, Snapping"
+expect = "The outer body."
+tip = ""
+video_at = "18:40"
+part = 0
+
+[[steps]]
+title = "Inner cut"
+body = "Revolve the inner profile and cut; extrude a 12 mm centre hole."
+menu_path = "Revolve, Cut"
+expect = "The inner shape."
+tip = ""
+video_at = "32:00"
+part = 0
+
+[[steps]]
+title = "Ribs"
+body = "Sketch one rib with Ctrl intersect and fillet, then circular pattern 24 times."
+menu_path = "2D sketch, Circular pattern"
+expect = "All ribs."
+tip = ""
+video_at = "37:20"
+part = 0
+
+[[steps]]
+title = "Holes and trim"
+body = "Extrude cut-outs and holes, trim sketch lines, and cut from the base."
+menu_path = "Extrude, Cut, Trim"
+expect = "A printable part."
+tip = ""
+video_at = "42:40"
+part = 0
+
+[[quiz]]
+q = "How should alignment points be picked?"
+choices = ["Spread out in space, not in one line", "All close together", "On one edge"]
+answer = 0
+
+[[quiz]]
+q = "Why duplicate meshes before merging?"
+choices = ["To double the size", "To align them", "To keep the originals"]
+answer = 2

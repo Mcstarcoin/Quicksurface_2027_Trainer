@@ -1,0 +1,222 @@
+slug = "qs-ai-and-quick-fixes"
+title = "QS AI and quick fixes"
+module = "ai-troubleshooting"
+site_group = "QUICKSURFACE AI and troubleshooting"
+order = 88
+minutes = 18
+difficulty = "intermediate"
+summary = "Set up QUICKSURFACE AI and fix common solver, brush and auto surface problems."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=qsai-setup"
+video = { youtube_id = "0nBxEOQKfQ8" }
+tools = ["QuickSurface AI", "Settings > Options", "Scan to CAD", "Fast mode", "Extended mode", "2D sketch", "Select over-defining constraints", "Brush selection", "NVIDIA Control Panel", "Auto surface", "Environment variables", "TEMP / TMP"]
+samples = []
+builtin_example = ""
+prereqs = []
+replaces = ["qsai-setup", "solver-results-inconsistent", "selection-with-the-brush-is-not-correct", "autosurface-is-not-working"]
+status = "draft"
+
+[[parts]]
+title = "Setup QUICKSURFACE AI"
+youtube_id = "0nBxEOQKfQ8"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=qsai-setup"
+minutes = 11
+
+[[parts]]
+title = "Solver results inconsistent"
+youtube_id = "xOvs5wkVnRA"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=solver-results-inconsistent"
+minutes = 2
+
+[[parts]]
+title = "Selection with the brush is not correct"
+youtube_id = "RJ20lGFw2pE"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=selection-with-the-brush-is-not-correct"
+minutes = 2
+
+[[parts]]
+title = "Autosurface is not working"
+youtube_id = "NfeYTpfWdZc"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=autosurface-is-not-working"
+minutes = 3
+
+[[steps]]
+title = "Turn on QS AI"
+body = "In Settings > Options enable QuickSurface AI (Pro version only)."
+menu_path = "Settings > Options > QuickSurface AI"
+expect = "The AI section is available."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Pick a provider"
+body = "Choose your AI provider: OpenAI (with Codex installed), Claude (with Claude desktop), or a custom/local LLM. Pick a model and restart."
+menu_path = "Options > AI provider"
+expect = "QuickSurface connects to your own account."
+tip = "Data goes to your provider, or stays local with a local LLM."
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Run Scan to CAD"
+body = "Load a scan and press Scan to CAD. Choose Fast mode (main features, no small roundings)."
+menu_path = "Scan to CAD > Fast"
+expect = "A data and privacy notice appears."
+tip = "Read your provider's terms before you agree."
+video_at = "01:15"
+part = 0
+
+[[steps]]
+title = "Let it work"
+body = "The AI analyses the shape through QuickSurface's MCP interface and builds features."
+menu_path = "Scan to CAD"
+expect = "Profiles, patterns and bodies appear in the tree, even for missing scan areas."
+tip = "Takes about 2 to 15 minutes."
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Check the result"
+body = "When it finishes, compare it with the scan before you trust it."
+menu_path = "Analysis > Compare"
+expect = "You see where it is good and where it needs work."
+tip = "Aim for design intent, not the worn scan."
+video_at = "09:00"
+part = 0
+
+[[steps]]
+title = "Edit the tree"
+body = "Edit any feature (for example make a line vertical); the model rebuilds parametrically."
+menu_path = "Right-click > Edit"
+expect = "A model you fully control."
+tip = ""
+video_at = "10:15"
+part = 0
+
+[[steps]]
+title = "Spot the error"
+body = "Editing a sketch shows \"Solver results inconsistent\": two constraints conflict."
+menu_path = "2D sketch > Edit"
+expect = "You can't keep working on the sketch."
+tip = "Common with files from older versions."
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Find the culprits"
+body = "Run Select over-defining constraints."
+menu_path = "2D sketch > Select over-defining constraints"
+expect = "QuickSurface checks every constraint and reports, e.g., two constraints over-define the sketch."
+tip = "With hundreds of constraints it takes a moment."
+video_at = "00:45"
+part = 1
+
+[[steps]]
+title = "Remove them"
+body = "Answer Yes to delete them, or No to just select them and press Delete."
+menu_path = "Delete"
+expect = "The solver is OK again."
+tip = ""
+video_at = "01:15"
+part = 1
+
+[[steps]]
+title = "See the symptom"
+body = "Brush selection leaves a sparse, spotty selection."
+menu_path = "Mesh selection > Brush"
+expect = "Only some points get selected."
+tip = "The brush uses the graphics card to find points."
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Open the driver settings"
+body = "Close QuickSurface, open the NVIDIA Control Panel > Manage 3D settings."
+menu_path = "NVIDIA Control Panel"
+expect = "The 3D settings list."
+tip = ""
+video_at = "00:45"
+part = 2
+
+[[steps]]
+title = "Let the app control it"
+body = "Set anti-aliasing (and other overrides where possible) to Application-controlled, then Apply."
+menu_path = "Manage 3D settings > Antialiasing"
+expect = "The driver no longer overrides QuickSurface."
+tip = ""
+video_at = "01:15"
+part = 2
+
+[[steps]]
+title = "Try again"
+body = "Restart QuickSurface and brush again."
+menu_path = "Mesh selection > Brush"
+expect = "A solid selection."
+tip = ""
+video_at = "02:00"
+part = 2
+
+[[steps]]
+title = "Capture the error"
+body = "If Auto surface preview shows an error, screenshot the dialog (Ctrl+Alt+Print Screen) for support."
+menu_path = "Free form > Auto surface"
+expect = "You have a copy of the error."
+tip = ""
+video_at = "00:00"
+part = 3
+
+[[steps]]
+title = "Make a temp folder"
+body = "Exit QuickSurface and create a folder such as C:\\temp on a drive with plenty of space."
+menu_path = "File Explorer"
+expect = "A new empty folder."
+tip = ""
+video_at = "00:30"
+part = 3
+
+[[steps]]
+title = "Open environment variables"
+body = "This PC > Properties > Advanced system settings > Environment variables."
+menu_path = "Windows settings"
+expect = "The environment variables dialog."
+tip = ""
+video_at = "01:00"
+part = 3
+
+[[steps]]
+title = "Point TEMP and TMP there"
+body = "Edit your TEMP variable and browse to the new folder, then do the same for TMP. OK everything."
+menu_path = "Environment variables > Edit"
+expect = "Both point to the new folder."
+tip = ""
+video_at = "01:30"
+part = 3
+
+[[steps]]
+title = "Retry"
+body = "Start QuickSurface and run Auto surface again."
+menu_path = "Free form > Auto surface"
+expect = "It runs. If not, contact support."
+tip = ""
+video_at = "02:30"
+part = 3
+
+[[quiz]]
+q = "Which QuickSurface edition has QS AI?"
+choices = ["Lite", "Every edition", "Pro"]
+answer = 2
+
+[[quiz]]
+q = "What causes \"Solver results inconsistent\"?"
+choices = ["A missing mesh", "Too many points", "Conflicting constraints"]
+answer = 2
+
+[[quiz]]
+q = "What usually causes a spotty brush selection?"
+choices = ["A bad scan", "Wrong units", "The graphics driver overriding anti-aliasing"]
+answer = 2
+
+[[quiz]]
+q = "Which variables do you change to fix Auto surface?"
+choices = ["PATH", "TEMP and TMP", "HOME"]
+answer = 1

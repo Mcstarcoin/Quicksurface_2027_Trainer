@@ -1,0 +1,104 @@
+slug = "project-parametric-freeform-surfacing"
+title = "Project: parametric and free form surfacing"
+module = "workshops"
+site_group = "Workshops"
+order = 106
+minutes = 65
+difficulty = "advanced"
+summary = "Combine parametric CAD features with free form surfaces."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=parametric-freeform-surfacing"
+video = { youtube_id = "Ogi3bupRccE" }
+tools = ["Fit surface", "Curvature shader", "Variable fillet", "Loft", "Extrude", "Free form", "Sweep", "3D sketch", "Duplicate"]
+samples = []
+builtin_example = ""
+prereqs = ["project-warped-and-deformed-parts"]
+replaces = ["parametric-freeform-surfacing"]
+status = "draft"
+
+[[parts]]
+title = "Parametric & Freeform Surfacing"
+youtube_id = "Ogi3bupRccE"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=parametric-freeform-surfacing"
+minutes = 65
+
+[[steps]]
+title = "Intro"
+body = "Costa introduces; Victors starts on a motorcycle part at about 6:00."
+menu_path = ""
+expect = "Context."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Fit a surface"
+body = "Select a polygon area and Fit surface; keep U/V low for a smooth result."
+menu_path = "Fit surface"
+expect = "A smooth main surface."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Find blends"
+body = "Use reflections or the curvature shader to see where fillets start."
+menu_path = "Analysis > Curvature"
+expect = "Orange zones show blends."
+tip = ""
+video_at = "12:00"
+part = 0
+
+[[steps]]
+title = "Variable fillet"
+body = "Add a variable fillet with analysis on; switch to curvature continuous for a better fit."
+menu_path = "Fillet > Variable"
+expect = "A close fillet."
+tip = ""
+video_at = "15:00"
+part = 0
+
+[[steps]]
+title = "Loft from sections"
+body = "Fit a plane, make three section sketches, loft them and extend the result."
+menu_path = "2D sketch, Loft"
+expect = "A second surface."
+tip = "Use 2D deviation while sketching."
+video_at = "18:00"
+part = 0
+
+[[steps]]
+title = "Extrude from a middle line"
+body = "Fit two lines, make the middle line and extrude it."
+menu_path = "Middle line, Extrude"
+expect = "A symmetric surface."
+tip = ""
+video_at = "30:00"
+part = 0
+
+[[steps]]
+title = "Free form detail"
+body = "Use free form with curvature mode to model the last blend and extend it past its neighbours."
+menu_path = "Free form"
+expect = "All surfaces intersect."
+tip = ""
+video_at = "33:00"
+part = 0
+
+[[steps]]
+title = "Sweep and blend"
+body = "Duplicate surfaces, sweep a profile, trim with 3D sketch lines and loft a tangent blend between surfaces."
+menu_path = "Sweep, 3D sketch, Loft"
+expect = "A smooth A-surface style result."
+tip = ""
+video_at = "42:00"
+part = 0
+
+[[quiz]]
+q = "Why keep fit surface U/V low?"
+choices = ["For a smoother surface", "For a smaller file", "It's required"]
+answer = 0
+
+[[quiz]]
+q = "Which shader shows where fillets start?"
+choices = ["Zebra", "Curvature", "Deviation"]
+answer = 1

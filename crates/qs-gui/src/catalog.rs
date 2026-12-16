@@ -134,9 +134,9 @@ mod tests {
     fn fixture_loads_whole_course() {
         let c = load_course();
         assert_eq!(c.modules.len(), 13);
-        assert_eq!(c.lessons.len(), 146);
+        assert_eq!(c.lessons.len(), 57);
         assert_eq!(c.paths.len(), 3);
-        assert_eq!(c.path("full").unwrap().lessons.len(), 146);
+        assert_eq!(c.path("full").unwrap().lessons.len(), 57);
         // Every sample id a lesson uses is known.
         for l in &c.lessons {
             for s in &l.samples {
@@ -150,15 +150,20 @@ mod tests {
     fn beginner_path_ends_with_academy_projects() {
         let c = load_course();
         let p = c.path("beginner").unwrap();
-        assert_eq!(p.lessons.first().unwrap(), "get-started-lesson-1");
-        assert_eq!(p.lessons.last().unwrap(), "intermediate-course-2");
+        assert_eq!(p.lessons.first().unwrap(), "get-started-part-1");
+        assert_eq!(p.lessons.last().unwrap(), "project-mechanical-part");
     }
 
     #[test]
     fn first_lesson_has_steps_and_quiz() {
         let c = load_course();
-        let l = c.lesson("get-started-lesson-1").unwrap();
+        let l = c.lesson("get-started-part-1").unwrap();
         assert!(!l.steps.is_empty());
+        assert_eq!(l.parts.len(), 3);
+        assert!(l
+            .steps
+            .iter()
+            .all(|s| s.youtube_id.is_some() && s.part.is_some()));
         assert!(l.quiz.iter().all(|q| q.answer < q.choices.len()));
     }
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Fewer, richer lessons.** The 146 one-video lessons are now 57: 29 course lessons that each combine a few related tutorials, and 28 projects built from the workshops and QUICKSURFACE Academy. Every lesson has written steps with video timestamps, tools and a quiz.
+- **Lessons in parts.** A lesson lists its tutorial videos as parts; each step's video button opens the right one.
+- Lessons you already finished carry over to the lesson that now holds them.
+- The "Finish 73 lessons" badge now asks for 28.
+
 ## 0.2.0 (2026-12-15)
 
 - **New look.** A dark "chalkboard" theme with serif headings and a faint grid, and a light "paper" theme in the same colours. Accent colours unlock as you level up.

@@ -1,0 +1,86 @@
+slug = "project-bracket"
+title = "Project: bracket"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 139
+minutes = 24
+difficulty = "advanced"
+summary = "Reverse engineer a bracket."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=bracket"
+video = { youtube_id = "8gz4U2Z12gk" }
+tools = ["Extract primitives", "Align by coordinate system", "2D sketch", "Extrude", "Cut", "Fillet", "Mirror"]
+samples = ["Bracket2"]
+builtin_example = ""
+prereqs = ["project-bumper-insert"]
+replaces = ["bracket"]
+status = "draft"
+
+[[parts]]
+title = "Bracket"
+youtube_id = "8gz4U2Z12gk"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=bracket"
+minutes = 24
+
+[[steps]]
+title = "Load the scan"
+body = "Load the bracket scan and study its flat faces, holes and bends."
+menu_path = ""
+expect = "A plan."
+tip = "This video has no captions; follow the screen."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Align"
+body = "Fit planes on the main faces (and a hole cylinder) and align by coordinate system."
+menu_path = "Extract primitives, Align"
+expect = "The bracket is aligned."
+tip = ""
+video_at = "02:00"
+part = 0
+
+[[steps]]
+title = "Base profile"
+body = "Sketch the main profile from a section and extrude it with snapping."
+menu_path = "2D sketch, Extrude"
+expect = "The base body."
+tip = ""
+video_at = "05:00"
+part = 0
+
+[[steps]]
+title = "Other faces"
+body = "Sketch and extrude the remaining walls; combine."
+menu_path = "2D sketch, Extrude, Combine"
+expect = "The full bracket shape."
+tip = ""
+video_at = "10:00"
+part = 0
+
+[[steps]]
+title = "Holes and slots"
+body = "Fit circles and slots, extrude and cut. Mirror features where the part is symmetric."
+menu_path = "Fit circle, Cut, Mirror"
+expect = "Holes in place."
+tip = ""
+video_at = "15:00"
+part = 0
+
+[[steps]]
+title = "Finish"
+body = "Add fillets with live deviation and compare with the scan."
+menu_path = "Fillet, Compare"
+expect = "The finished bracket."
+tip = ""
+video_at = "20:00"
+part = 0
+
+[[quiz]]
+q = "What is a good way to align a bracket?"
+choices = ["Use the scanner origin", "Auto surface", "Fit planes on its main faces"]
+answer = 2
+
+[[quiz]]
+q = "How do you repeat a feature on a symmetric part?"
+choices = ["Model it twice", "Scale it", "Mirror it"]
+answer = 2

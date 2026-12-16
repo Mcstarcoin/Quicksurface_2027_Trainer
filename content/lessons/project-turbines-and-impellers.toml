@@ -1,0 +1,265 @@
+slug = "project-turbines-and-impellers"
+title = "Project: turbines and impellers"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 118
+minutes = 90
+difficulty = "advanced"
+summary = "Model a turbine and impellers, including one from incomplete data."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-turbine"
+video = { youtube_id = "hnRLSB6b_z4" }
+tools = ["Mesh selection", "Stacked sections", "Revolved surface", "Corner trim", "Isolate", "3D sketch", "Blend curve", "Loft", "Mesh outline", "Extrude", "Fillet", "Circular pattern", "Combine", "Extract primitives", "Auto fillet", "Tangent arc", "Spline", "Fit surface", "Magic wand", "Trim", "Align by coordinate system", "Unroll", "Curvature shader", "Sweep"]
+samples = ["turbine", "Impellerv2_mesh"]
+builtin_example = "Help > Example files (impeller scan, no download needed)"
+prereqs = ["project-plastic-cap"]
+replaces = ["reverse-engineering-of-turbine", "reverse-engineering-of-impeller", "turbine-impeller", "reverse-engineering-of-impeller-better3dlab"]
+status = "draft"
+
+[[parts]]
+title = "Turbine"
+youtube_id = "hnRLSB6b_z4"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-turbine"
+minutes = 22
+
+[[parts]]
+title = "Impeller remodelling from incomplete data"
+youtube_id = "SgLY5HED_ls"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-impeller"
+minutes = 16
+
+[[parts]]
+title = "Turbine impeller"
+youtube_id = "rCDabCChODw"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=turbine-impeller"
+minutes = 52
+
+[[steps]]
+title = "Plan"
+body = "Model the hub and one blade, then pattern the blade. Work with solids."
+menu_path = ""
+expect = "A plan."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Select the hub"
+body = "In top view, paint the hub with mesh selection (select through off)."
+menu_path = "Mesh selection"
+expect = "The hub area is selected."
+tip = ""
+video_at = "01:10"
+part = 0
+
+[[steps]]
+title = "Revolve the hub"
+body = "Sketch with stacked sections, fit lines (instant fit), corner trim, revolve. Round values for design intent."
+menu_path = "2D sketch > Revolved"
+expect = "The hub solid."
+tip = ""
+video_at = "03:30"
+part = 0
+
+[[steps]]
+title = "Isolate a blade"
+body = "Paint one blade with select through on and Isolate."
+menu_path = "Mesh selection > Isolate"
+expect = "Only one blade shows."
+tip = ""
+video_at = "09:20"
+part = 0
+
+[[steps]]
+title = "Blade curves"
+body = "Draw bottom and top curves with 3D sketch and blend curves; watch the deviation."
+menu_path = "Surfacing > 3D sketch, Blend curve"
+expect = "Two guide curves."
+tip = "Don't pick points on the far side."
+video_at = "10:30"
+part = 0
+
+[[steps]]
+title = "Loft"
+body = "Loft the two curves with 2 mm extension."
+menu_path = "Surfacing > Loft"
+expect = "The blade surface."
+tip = ""
+video_at = "14:00"
+part = 0
+
+[[steps]]
+title = "Trim outline"
+body = "Outline the mesh, add a circle as the trimming curve, extrude it and trim the loft into a solid."
+menu_path = "Mesh outline, Extrude, Trim"
+expect = "One blade solid."
+tip = ""
+video_at = "16:20"
+part = 0
+
+[[steps]]
+title = "Fillet and pattern"
+body = "Fillet the blade edges, then circular pattern it and combine with the hub."
+menu_path = "Fillet, Circular pattern, Combine"
+expect = "The finished turbine."
+tip = "Fillet before patterning."
+video_at = "18:40"
+part = 0
+
+[[steps]]
+title = "Load the example"
+body = "Open the impeller scan from the built-in example files; it's already aligned."
+menu_path = "Help > Example files"
+expect = "The impeller scan."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Revolved profile"
+body = "Start a revolved-surface sketch, fit lines (auto fit off) and draw a spline for the bottom spine."
+menu_path = "2D sketch > Revolved, Extract primitives"
+expect = "Profile entities."
+tip = "A dashed white line shows a line is exactly horizontal."
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Close the profile"
+body = "Corner trim corners, brush corners for auto fillets from the scan, add a tangent arc, make the spline tangent."
+menu_path = "Corner trim, Tangent arc, Make tangent"
+expect = "A closed, smooth profile."
+tip = ""
+video_at = "04:00"
+part = 1
+
+[[steps]]
+title = "Revolve"
+body = "Revolve the sketch."
+menu_path = "Revolved"
+expect = "The main body."
+tip = ""
+video_at = "07:00"
+part = 1
+
+[[steps]]
+title = "Blade outline"
+body = "Sketch the blade outline with fit lines, extrude it so it snaps into the body."
+menu_path = "2D sketch, Extrude"
+expect = "An outline solid."
+tip = ""
+video_at = "08:00"
+part = 1
+
+[[steps]]
+title = "Blade surfaces"
+body = "Fit surface with the magic wand (1.5°) on both blade faces."
+menu_path = "Fit surface"
+expect = "Two blade surfaces."
+tip = "Don't change Expand by 40°."
+video_at = "10:00"
+part = 1
+
+[[steps]]
+title = "Trim to a solid"
+body = "Select all and Trim, clicking away pieces until the status says solid body."
+menu_path = "CAD > Trim"
+expect = "One blade solid."
+tip = ""
+video_at = "12:00"
+part = 1
+
+[[steps]]
+title = "Pattern and combine"
+body = "Circular pattern the blade (10), then Combine with the main body."
+menu_path = "Circular pattern, Combine"
+expect = "One impeller solid."
+tip = ""
+video_at = "14:00"
+part = 1
+
+[[steps]]
+title = "Assess the part"
+body = "The impeller is worn, twisted and broken: decide what to trust."
+menu_path = ""
+expect = "A plan."
+tip = ""
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Axis from features"
+body = "Fit a plane and a perpendicular cylinder; check with sketch circles and an extrusion as the centre axis."
+menu_path = "Extract primitives, 2D sketch"
+expect = "A reliable axis."
+tip = ""
+video_at = "02:30"
+part = 2
+
+[[steps]]
+title = "Align"
+body = "Align by coordinate system: plane (flip Z), then the axis extrusion."
+menu_path = "Align > Align by coordinate system"
+expect = "The part is aligned."
+tip = ""
+video_at = "07:30"
+part = 2
+
+[[steps]]
+title = "Revolved sections"
+body = "Make 90° revolved sketches with outline mesh; aim between max and min of worn areas."
+menu_path = "2D sketch > Revolved, Mesh outline"
+expect = "Hub and shroud bodies."
+tip = "Keep one section location so dimensions stay consistent."
+video_at = "10:00"
+part = 2
+
+[[steps]]
+title = "Blade prep"
+body = "Create a cylinder on the axis, separate one blade and hide the rest."
+menu_path = "Cylinder, Edit scan"
+expect = "One blade to work on."
+tip = ""
+video_at = "30:00"
+part = 2
+
+[[steps]]
+title = "Blade curves"
+body = "Draw 3D curves as feature lines with the curvature shader on, avoiding fillet regions; check deviation."
+menu_path = "3D sketch, Curvature"
+expect = "Blade boundary curves."
+tip = ""
+video_at = "37:30"
+part = 2
+
+[[steps]]
+title = "Blade surface"
+body = "Build the blade surface so it fully intersects the hub and shroud (about 1.8 mm thick)."
+menu_path = "Loft"
+expect = "One blade."
+tip = ""
+video_at = "42:30"
+part = 2
+
+[[steps]]
+title = "Cut the base"
+body = "Make a 3D sketch line and sweep a profile to cut the base, then pattern and merge."
+menu_path = "Sweep, Circular pattern"
+expect = "The rebuilt impeller."
+tip = "Ask your customer what accuracy is needed."
+video_at = "45:00"
+part = 2
+
+[[quiz]]
+q = "Why fillet one blade before patterning?"
+choices = ["It's required", "So every copy already has the fillet", "To save the mesh"]
+answer = 1
+
+[[quiz]]
+q = "When is a trim finished?"
+choices = ["After one click", "When the mesh hides", "When the status says solid body"]
+answer = 2
+
+[[quiz]]
+q = "On a worn part, where should a section sit between max and min?"
+choices = ["Near the middle, for an average", "At the max", "At the min"]
+answer = 0

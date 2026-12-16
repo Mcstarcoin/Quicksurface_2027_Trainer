@@ -1,0 +1,104 @@
+slug = "project-quest-controller"
+title = "Project: game controller"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 136
+minutes = 89
+difficulty = "advanced"
+summary = "Model a game controller shell."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=game-controller"
+video = { youtube_id = "YhnoikZOdTI" }
+tools = ["Align", "Fit surface", "Free form", "Thicken", "Plane", "Trim", "Extrude", "Loft", "Fillet", "Combine", "Chamfer", "Offset"]
+samples = []
+builtin_example = ""
+prereqs = ["project-hydraulic-component"]
+replaces = ["game-controller"]
+status = "draft"
+
+[[parts]]
+title = "Quest controller"
+youtube_id = "YhnoikZOdTI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=game-controller"
+minutes = 89
+
+[[steps]]
+title = "Align"
+body = "Align the Quest 3 controller cover scan."
+menu_path = "Align"
+expect = "Aligned scan."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Main surface"
+body = "A single fit surface curls and misses corners, so shape a surface by dragging vertices and ignoring unwanted features."
+menu_path = "Fit surface, Free form"
+expect = "A close main surface."
+tip = ""
+video_at = "04:30"
+part = 0
+
+[[steps]]
+title = "Thicken"
+body = "Thicken the surface with analysis on until the deviation turns green."
+menu_path = "Surfacing > Thicken"
+expect = "Front and back skins."
+tip = ""
+video_at = "13:30"
+part = 0
+
+[[steps]]
+title = "Side planes"
+body = "Extend fitted planes so they intersect both skins, trim the small ones first, then trim all."
+menu_path = "Plane, Trim"
+expect = "A closed body."
+tip = ""
+video_at = "18:00"
+part = 0
+
+[[steps]]
+title = "Extruded features"
+body = "Use a cross-section plane to get the extrude direction, sketch and extrude snapped to the mesh, then combine."
+menu_path = "2D sketch, Extrude, Combine"
+expect = "Features added."
+tip = "Some side faces have draft."
+video_at = "36:00"
+part = 0
+
+[[steps]]
+title = "Lofted tabs"
+body = "Loft section sketches (lines, fillets, tangent arcs) between planes and trim."
+menu_path = "Loft, Trim"
+expect = "Tabs in place."
+tip = ""
+video_at = "49:30"
+part = 0
+
+[[steps]]
+title = "Thick edge"
+body = "A chamfer fails on the curved corner, so sketch on the face, offset curves and rebuild the faces."
+menu_path = "2D sketch, Offset"
+expect = "The thickened edge."
+tip = ""
+video_at = "67:30"
+part = 0
+
+[[steps]]
+title = "Repair and fillet"
+body = "Find the extrusion that broke the edge, sew faces back into a solid and add final fillets (0.5-1 mm)."
+menu_path = "Surfaces to solid, Fillet"
+expect = "The finished cover."
+tip = ""
+video_at = "81:00"
+part = 0
+
+[[quiz]]
+q = "How do you give a free form skin wall thickness?"
+choices = ["Thicken it with analysis on", "Extrude it", "Mirror it"]
+answer = 0
+
+[[quiz]]
+q = "A chamfer fails on a curved corner. What can you do?"
+choices = ["Rebuild the faces from a sketch and offset curves", "Give up", "Scale the part"]
+answer = 0

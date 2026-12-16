@@ -1,0 +1,113 @@
+slug = "project-metal-frame"
+title = "Project: metal frame"
+module = "workshops"
+site_group = "Workshops"
+order = 108
+minutes = 71
+difficulty = "advanced"
+summary = "Reverse engineer a metal frame."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-a-metal-frame"
+video = { youtube_id = "c67kSi3F2ug" }
+tools = ["Extract primitives", "Fit line", "Align by coordinate system", "2D sketch", "Extrude", "Cut", "Chamfer", "Mirror", "Combine", "Clipping"]
+samples = []
+builtin_example = ""
+prereqs = ["project-industrial-part"]
+replaces = ["reverse-engineering-a-metal-frame"]
+status = "draft"
+
+[[parts]]
+title = "Reverse Engineering a Metal Frame"
+youtube_id = "c67kSi3F2ug"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-a-metal-frame"
+minutes = 71
+
+[[steps]]
+title = "Intro"
+body = "Costa explains the workflow and that any STL works, even noisy or not watertight."
+menu_path = ""
+expect = "Context."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Align"
+body = "The frame isn't square, so fit a line on one edge as the X axis and align by coordinate system."
+menu_path = "Extract primitives > Fit line, Align"
+expect = "The frame is aligned."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Outer profile"
+body = "Fit arcs and lines, Ctrl-drag around ends to intersect, extrude with snapping."
+menu_path = "2D sketch, Extrude"
+expect = "The main body."
+tip = ""
+video_at = "09:00"
+part = 0
+
+[[steps]]
+title = "Bottom cut"
+body = "Sketch a bottom profile, mirror curves for symmetry, drag the extrude arrow with Ctrl to snap to a plane."
+menu_path = "2D sketch, Extrude"
+expect = "Big chunks removed."
+tip = "Ctrl snaps even without snapping on."
+video_at = "12:00"
+part = 0
+
+[[steps]]
+title = "Chamfers"
+body = "Add chamfers using the real-time deviation."
+menu_path = "Chamfer"
+expect = "Chamfers that fit the scan."
+tip = ""
+video_at = "18:00"
+part = 0
+
+[[steps]]
+title = "Bump and combine"
+body = "Sketch a circle, extrude it up to the surface (Ctrl snap) and Combine."
+menu_path = "Extrude, Combine"
+expect = "The boss is added."
+tip = ""
+video_at = "24:00"
+part = 0
+
+[[steps]]
+title = "Pockets"
+body = "Pockets have different depths, so sketch them separately; mirror entities across a construction line."
+menu_path = "2D sketch > Mirror, Cut"
+expect = "All pockets cut."
+tip = "Mirroring needs a construction line."
+video_at = "33:00"
+part = 0
+
+[[steps]]
+title = "Repeat"
+body = "Sketch, extrude, cut for the remaining cut-outs; try 3-point arcs where lines don't align."
+menu_path = "Sketch, Extrude, Cut"
+expect = "The finished frame."
+tip = "Tolerance 0.1 mm is fine here; 30-50 µm for precision parts."
+video_at = "48:00"
+part = 0
+
+[[steps]]
+title = "Edit parametrically"
+body = "Change a sketch dimension (7 to 8) and watch the model rebuild."
+menu_path = "Right-click > Edit"
+expect = "Parametric editing."
+tip = ""
+video_at = "63:00"
+part = 0
+
+[[quiz]]
+q = "What do you need to mirror sketch entities?"
+choices = ["A plane", "A cylinder", "A construction line"]
+answer = 2
+
+[[quiz]]
+q = "How do you snap an extrude to a face without snapping turned on?"
+choices = ["Press Space", "Double-click", "Hold Ctrl while dragging the arrow"]
+answer = 2

@@ -75,22 +75,22 @@ fn embedded_content_loads_and_validates() {
     let errs: Vec<_> = report.errors().map(|i| i.to_string()).collect();
     assert!(errs.is_empty(), "validation errors:\n{}", errs.join("\n"));
     assert_eq!(c.modules().len(), 13);
-    assert_eq!(c.lessons().len(), 146);
+    assert_eq!(c.lessons().len(), 57);
     assert_eq!(c.paths().len(), 3);
     assert!(c.samples().len() >= 28);
-    assert_eq!(c.lessons_in_module("academy").count(), 33);
-    assert_eq!(c.lessons()[0].slug, "get-started-lesson-1");
-    // radio_panel is shared by two lessons and listed once.
-    assert_eq!(c.lessons_using_sample("radio_panel").count(), 2);
+    assert_eq!(c.lessons_in_module("academy").count(), 18);
+    assert_eq!(c.lessons()[0].slug, "get-started-part-1");
+    // Both radio panel videos are parts of one project lesson.
+    assert_eq!(c.lessons_using_sample("radio_panel").count(), 1);
 }
 
 #[test]
 fn embedded_beginner_path() {
     let c = Catalog::load_embedded().unwrap();
     let path = c.lessons_in_path("beginner");
-    assert_eq!(path.len(), 5 + 13 + 5 + 2);
-    assert_eq!(path.last().unwrap().title, "Mechanical part 2");
-    assert_eq!(c.lessons_in_path("full").len(), 146);
+    assert_eq!(path.len(), 2 + 4 + 2 + 1);
+    assert_eq!(path.last().unwrap().slug, "project-mechanical-part");
+    assert_eq!(c.lessons_in_path("full").len(), 57);
 }
 
 #[test]

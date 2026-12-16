@@ -3,7 +3,7 @@ title = "Get started, part 1"
 module = "quickstart"
 site_group = "Quickstart"
 order = 1
-minutes = 0
+minutes = 18
 difficulty = "beginner"
 summary = "Install, open a built-in example and make your first primitives and surfaces."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-1"
@@ -19,19 +19,19 @@ status = "draft"
 title = "Get started - Lesson 1"
 youtube_id = "jeZB-PZDdmg"
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-1"
-minutes = 0
+minutes = 9
 
 [[parts]]
 title = "Get started - Lesson 2"
 youtube_id = "J6wAHjMxChg"
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-2"
-minutes = 0
+minutes = 2
 
 [[parts]]
 title = "Get started - Lesson 3"
 youtube_id = "vsT4MOloAiI"
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-3"
-minutes = 0
+minutes = 7
 
 [[steps]]
 title = "Start a new project"

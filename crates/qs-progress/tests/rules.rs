@@ -31,6 +31,7 @@ fn course() -> CourseInfo {
             },
         ],
         shared_video: vec![vec!["shell-a".into(), "shell-b".into()]],
+        renamed: Default::default(),
     }
 }
 
@@ -308,6 +309,28 @@ fn save_reload_round_trip() {
 }
 
 #[test]
+fn progress_on_merged_lessons_carries_over() {
+    let dir = tempfile::tempdir().unwrap();
+    let mut old = course();
+    old.modules[0].lessons.push(LessonInfo {
+        slug: "qs-old".into(),
+        minutes: 3,
+    });
+    let mut s = ProgressStore::open_in(dir.path(), old).unwrap();
+    s.record_at(done("qs-old"), noon(14)).unwrap();
+    drop(s);
+    let mut new = course();
+    new.renamed.insert("qs-old".into(), "qs-2".into());
+    let again = ProgressStore::open_in(dir.path(), new).unwrap();
+    let done: Vec<String> = again
+        .data()
+        .completed_lessons(again.course())
+        .into_iter()
+        .collect();
+    assert_eq!(done, vec!["qs-2".to_string()]);
+}
+
+#[test]
 fn newer_schema_and_corrupt_files_are_refused() {
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("progress.json");
@@ -433,6 +456,7 @@ fn builtin_badges_match_real_module_ids() {
             })
             .collect(),
         shared_video: vec![],
+        renamed: Default::default(),
     };
     assert_eq!(
         badges::validate(&badges::builtin(), &course),
@@ -451,10 +475,13 @@ fn real_catalog_course() {
             .iter()
             .map(|m| m.lessons.len())
             .sum::<usize>(),
-        146
+        57
     );
-    assert_eq!(course.shared_video.len(), 2, "{:?}", course.shared_video);
-    assert_eq!(course.distinct_lessons().len(), 144);
+    assert!(course.shared_video.is_empty(), "{:?}", course.shared_video);
+    assert_eq!(course.distinct_lessons().len(), 57);
+    // Every old one-video lesson maps to the lesson that now holds it.
+    assert_eq!(course.renamed.len(), 144);
+    assert_eq!(course.current_slug("loft"), "3d-sketch-surfaces");
     assert_eq!(
         badges::validate(&badges::builtin(), &course),
         Vec::<String>::new()

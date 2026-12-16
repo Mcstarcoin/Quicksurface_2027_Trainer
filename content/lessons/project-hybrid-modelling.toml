@@ -1,0 +1,247 @@
+slug = "project-hybrid-modelling"
+title = "Project: hybrid modelling"
+module = "workshops"
+site_group = "Workshops"
+order = 112
+minutes = 104
+difficulty = "advanced"
+summary = "Mix scan mesh and CAD in one part, on three examples."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=how-to-do-hybrid-modelling-with-QUICKSURFACE"
+video = { youtube_id = "1QutnLkd560" }
+tools = ["Extract primitives", "Plane", "Split mesh", "Revolve", "Auto surface", "Free form", "Trim", "Cut from selected solid", "Align by coordinate system", "Intersect with other primitives", "Edit scan", "Fill holes", "Revolved surface", "Stacked sections", "Extrude", "2D sketch", "Fillet"]
+samples = ["spindle", "carmirrorbracket"]
+builtin_example = ""
+prereqs = ["project-fan-base"]
+replaces = ["how-to-do-hybrid-modelling-with-QUICKSURFACE", "hybrid-modelling", "car-mirror-bracket"]
+status = "draft"
+
+[[parts]]
+title = "How to do Hybrid Modelling with QUICKSURFACE"
+youtube_id = "1QutnLkd560"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=how-to-do-hybrid-modelling-with-QUICKSURFACE"
+minutes = 64
+
+[[parts]]
+title = "Hybrid modelling"
+youtube_id = "brzY28_w6ic"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=hybrid-modelling"
+minutes = 28
+
+[[parts]]
+title = "Mirror bracket (hybrid modeling)"
+youtube_id = "9F-IIE--EwI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=car-mirror-bracket"
+minutes = 12
+
+[[steps]]
+title = "Plan the split"
+body = "The part is simple on one side and organic on the other. Fit planes (parallel to earlier ones) to use as cutters."
+menu_path = "Extract primitives"
+expect = "Cutting planes."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Revolve cutters"
+body = "Make a revolved mesh sketch using the circular faces as references; extend and trim the cutters. Remove machining features like countersinks from the mesh."
+menu_path = "2D sketch > Revolve"
+expect = "Cutters for the mesh."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Split the mesh"
+body = "Cut the mesh with the surfaces; keep only the organic part."
+menu_path = "Scan data > Split mesh"
+expect = "Three meshes; keep one."
+tip = ""
+video_at = "12:00"
+part = 0
+
+[[steps]]
+title = "Auto free form"
+body = "Run auto free form on the organic mesh with Improve boundaries."
+menu_path = "Free form > Auto surface"
+expect = "A quad surface."
+tip = ""
+video_at = "15:00"
+part = 0
+
+[[steps]]
+title = "Extend boundaries"
+body = "Edit the free form, select the boundary and Alt-drag to add a row of quads past the cut."
+menu_path = "Free form > Alt+drag"
+expect = "Oversized free form."
+tip = "It's a SubD model, so it's easy to adapt."
+video_at = "21:00"
+part = 0
+
+[[steps]]
+title = "Trim together"
+body = "Trim the free form with the prismatic surfaces until it is a single surface."
+menu_path = "CAD > Trim"
+expect = "One surface."
+tip = "Trim several at once to avoid recalculating."
+video_at = "30:00"
+part = 0
+
+[[steps]]
+title = "Revolved body and holes"
+body = "Revolve the round area from the first cylinder, trim to a solid, then cut holes with Cut from selected solid."
+menu_path = "Revolve, Cut from selected solid"
+expect = "The hybrid solid."
+tip = "Keep analysis on: one \"cylinder\" was really a cone."
+video_at = "36:00"
+part = 0
+
+[[steps]]
+title = "Q&A"
+body = "Cut vs trim, Lite vs standalone, licences."
+menu_path = ""
+expect = "Answers to common questions."
+tip = ""
+video_at = "45:00"
+part = 0
+
+[[steps]]
+title = "Set your goal"
+body = "Look at the real part: machined faces must be accurate, the casting can be about 0.1 mm."
+menu_path = ""
+expect = "You know where accuracy matters."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Fit the main plane"
+body = "Extract a plane with the dihedral angle setting and check it at 50 µm."
+menu_path = "Extract primitives > Plane"
+expect = "A good plane."
+tip = ""
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "Align"
+body = "Align by coordinate system: plane as primary, the cylinder for the Z axis."
+menu_path = "Align > Align by coordinate system"
+expect = "The part is aligned."
+tip = ""
+video_at = "06:00"
+part = 1
+
+[[steps]]
+title = "Split off the casting"
+body = "Create a plane and use Intersect with other primitives in Edit scan to split the mesh."
+menu_path = "Edit scan > Intersect with other primitives"
+expect = "The organic area is separate."
+tip = ""
+video_at = "07:30"
+part = 1
+
+[[steps]]
+title = "Prepare for auto surface"
+body = "Open the thread to a plain cylinder, fill holes and markers, cut away areas with a fitted surface, and check the hole count."
+menu_path = "Edit scan > Fill holes"
+expect = "A clean mesh with good boundaries."
+tip = "Auto surface needs clean boundaries."
+video_at = "10:30"
+part = 1
+
+[[steps]]
+title = "Auto surface"
+body = "Run auto surface and extend its edges."
+menu_path = "Free form > Auto surface"
+expect = "Oversized free form."
+tip = ""
+video_at = "19:30"
+part = 1
+
+[[steps]]
+title = "Revolved top"
+body = "Make a revolved surface with stacked sections for the high-quality faces; treat the thread as a straight line."
+menu_path = "2D sketch > Revolved"
+expect = "Accurate machined faces."
+tip = ""
+video_at = "21:00"
+part = 1
+
+[[steps]]
+title = "Trim and cut"
+body = "Trim the revolved and free form surfaces together; outline, fit a circle and extrude to cut the bore."
+menu_path = "CAD > Trim, Extrude"
+expect = "A hybrid solid ready for STEP."
+tip = ""
+video_at = "24:00"
+part = 1
+
+[[steps]]
+title = "Load and inspect"
+body = "Load the mirror bracket scan and find the flat mounting faces and the organic arm."
+menu_path = ""
+expect = "A plan for prismatic vs free form areas."
+tip = "The video has no narration; follow along visually."
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Align"
+body = "Fit planes or a cylinder on the mounting features and align by coordinate system."
+menu_path = "Align > Align by coordinate system"
+expect = "The bracket is aligned."
+tip = ""
+video_at = "01:00"
+part = 2
+
+[[steps]]
+title = "Mounting features"
+body = "Sketch and extrude the mounting base and holes."
+menu_path = "2D sketch, Extrude"
+expect = "Accurate prismatic features."
+tip = ""
+video_at = "03:00"
+part = 2
+
+[[steps]]
+title = "Organic arm"
+body = "Model the arm with free form surfaces snapped to the scan, oversized past the base."
+menu_path = "Free form"
+expect = "A smooth arm surface."
+tip = ""
+video_at = "05:00"
+part = 2
+
+[[steps]]
+title = "Combine"
+body = "Trim the free form against the base to make one solid."
+menu_path = "CAD > Trim"
+expect = "A hybrid solid."
+tip = ""
+video_at = "08:00"
+part = 2
+
+[[steps]]
+title = "Finish"
+body = "Add fillets and compare with the scan."
+menu_path = "Fillet, Analysis > Compare"
+expect = "The finished bracket."
+tip = ""
+video_at = "10:00"
+part = 2
+
+[[quiz]]
+q = "Why split the mesh before auto surfacing?"
+choices = ["To save the file", "So auto surface only covers the organic part", "It aligns it"]
+answer = 1
+
+[[quiz]]
+q = "Where should you be most accurate on a cast part?"
+choices = ["Everywhere equally", "The rough casting", "Machined mounting faces"]
+answer = 2
+
+[[quiz]]
+q = "Which parts of a mirror bracket suit free form?"
+choices = ["The bolt holes", "The flat base", "The organic arm"]
+answer = 2

@@ -7,7 +7,7 @@ use egui::{Event as InputEvent, Key, Modifiers, RawInput};
 use qs_gui::backend::Event;
 use qs_gui::catalog;
 
-const FIRST: &str = "get-started-lesson-1";
+const FIRST: &str = "get-started-part-1";
 use qs_gui::progress::StoreEngine;
 use qs_gui::stub::fetch::StubDownloader;
 use qs_gui::{Screen, Settings, TrainerApp};
@@ -70,7 +70,7 @@ fn every_screen_draws() {
     screens.extend(course.modules.iter().map(|m| Screen::Module(m.id.clone())));
     // A lesson with a built-in example, one with samples, one with neither.
     screens.push(Screen::Lesson(FIRST.into()));
-    screens.push(Screen::Lesson("reverse-engineering-of-turbine".into()));
+    screens.push(Screen::Lesson("project-turbines-and-impellers".into()));
     screens.push(Screen::Lesson("reverse-engineering-threads".into()));
     for s in screens {
         a.go(s);
@@ -87,7 +87,7 @@ fn every_screen_draws() {
     // The checklist view of a lesson, in a bigger text size.
     a.settings.lesson_view = qs_gui::app::LessonView::Checklist;
     a.settings.ui_scale = 1.75;
-    a.go(Screen::Lesson("get-started-lesson-2".into()));
+    a.go(Screen::Lesson("get-started-part-2".into()));
     for _ in 0..3 {
         draw(&ctx, &mut a, input());
     }
@@ -103,7 +103,7 @@ fn learner_journey_pick_download_tick_finish() {
     assert_eq!(a.continue_target().as_deref(), Some(FIRST));
 
     // Opening a lesson with a sample starts its download.
-    let slug = "reverse-engineering-of-turbine";
+    let slug = "project-turbines-and-impellers";
     a.go(Screen::Lesson(slug.into()));
     assert!(a.lesson_download_state(slug).is_some());
     for _ in 0..200 {
@@ -163,9 +163,9 @@ fn keyboard_navigation() {
 
     a.go(Screen::Lesson(FIRST.into()));
     draw(&ctx, &mut a, key(Key::ArrowRight, Modifiers::COMMAND));
-    assert_eq!(a.screen, Screen::Lesson("get-started-lesson-2".into()));
+    assert_eq!(a.screen, Screen::Lesson("get-started-part-2".into()));
     draw(&ctx, &mut a, key(Key::Enter, Modifiers::COMMAND));
-    assert!(a.progress.lesson("get-started-lesson-2").completed);
+    assert!(a.progress.lesson("get-started-part-2").completed);
 }
 
 #[test]
@@ -188,11 +188,11 @@ fn video_and_folder_buttons_queue_os_actions() {
 fn notes_persist_to_disk() {
     let dir = tempfile::tempdir().unwrap();
     let mut a = app(dir.path());
-    a.notes_mut("fit-surface")
+    a.notes_mut("primitives")
         .push_str("remember the brush size");
-    a.save_notes("fit-surface");
+    a.save_notes("primitives");
     let mut b = app(dir.path());
-    assert_eq!(b.notes_mut("fit-surface"), "remember the brush size");
+    assert_eq!(b.notes_mut("primitives"), "remember the brush size");
 }
 
 #[test]
@@ -216,14 +216,20 @@ fn guided_lesson_walks_steps_quiz_and_finish_with_enter() {
     let dir = tempfile::tempdir().unwrap();
     let mut a = app(dir.path());
     let ctx = egui::Context::default();
-    let slug = "get-started-lesson-2";
+    let slug = "get-started-part-2";
     let lesson = catalog::load_course().lesson(slug).unwrap().clone();
     assert!(!lesson.steps.is_empty() && !lesson.quiz.is_empty());
     a.go(Screen::Lesson(slug.into()));
     draw(&ctx, &mut a, input());
 
     // Enter ticks the step on show and moves on, building a combo.
+    // Longer lessons can level you up halfway: Enter closes those cards first.
     for _ in 0..lesson.steps.len() {
+        let mut guard = 0;
+        while !a.celebrate.cards.is_empty() && guard < 20 {
+            draw(&ctx, &mut a, key(Key::Enter, Modifiers::NONE));
+            guard += 1;
+        }
         draw(&ctx, &mut a, key(Key::Enter, Modifiers::NONE));
     }
     let p = a.progress.lesson(slug);
@@ -239,7 +245,8 @@ fn guided_lesson_walks_steps_quiz_and_finish_with_enter() {
         })
         .collect();
     assert_eq!(combos.first(), Some(&1));
-    assert!(combos.windows(2).all(|w| w[1] == w[0] + 1), "{combos:?}");
+    // A level-up on the way plays its own sound instead of that step's.
+    assert!(combos.windows(2).all(|w| w[1] > w[0]), "{combos:?}");
 
     // Now on the quiz checkpoint: answer everything right first time.
     for (qi, q) in lesson.quiz.iter().enumerate() {
@@ -288,7 +295,7 @@ fn guided_lesson_walks_steps_quiz_and_finish_with_enter() {
 fn wrong_quiz_answer_can_be_retried_but_is_not_flawless() {
     let dir = tempfile::tempdir().unwrap();
     let mut a = app(dir.path());
-    let slug = "get-started-lesson-2";
+    let slug = "get-started-part-2";
     let lesson = catalog::load_course().lesson(slug).unwrap().clone();
     for i in 0..lesson.steps.len() {
         a.record(Event::StepChecked {

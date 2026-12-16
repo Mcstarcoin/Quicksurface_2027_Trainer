@@ -1,0 +1,104 @@
+slug = "project-plastic-cap"
+title = "Project: plastic cap"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 116
+minutes = 55
+difficulty = "advanced"
+summary = "Reverse engineer a plastic cap."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-plastic-cap"
+video = { youtube_id = "jRUqmwagOoo" }
+tools = ["Align by coordinate system", "Revolved surface", "Thicken", "Move face", "Extrude", "Offset", "Solid trim", "Fillet"]
+samples = ["plasticcap2"]
+builtin_example = ""
+prereqs = ["project-mechanical-part"]
+replaces = ["reverse-engineering-of-plastic-cap"]
+status = "draft"
+
+[[parts]]
+title = "Reverse engineering of plastic cap"
+youtube_id = "jRUqmwagOoo"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-plastic-cap"
+minutes = 55
+
+[[steps]]
+title = "Align"
+body = "The cap is cylindrical with patterned features; align it by coordinate system first."
+menu_path = "Align > Align by coordinate system"
+expect = "The cap is aligned."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Main shell"
+body = "Revolve a section, then thicken it (2.1 mm) or sketch both walls; use Move face with analysis to fix the bottom."
+menu_path = "2D sketch > Revolve, Thicken, Move face"
+expect = "The main body."
+tip = ""
+video_at = "02:50"
+part = 0
+
+[[steps]]
+title = "Cut-outs"
+body = "Sketch the cut-outs (dimension angles like 35.5°), extrude and check deviation."
+menu_path = "2D sketch, Extrude"
+expect = "Cut-out bodies."
+tip = ""
+video_at = "11:20"
+part = 0
+
+[[steps]]
+title = "Make them meet"
+body = "Extend sketch entities so bodies fully intersect; offset pairs (25) to match."
+menu_path = "2D sketch > Offset"
+expect = "Bodies ready to trim."
+tip = ""
+video_at = "14:10"
+part = 0
+
+[[steps]]
+title = "Two fixes for gaps"
+body = "Either offset faces with Move face until they blend, or undo and re-trim."
+menu_path = "Move face / Trim"
+expect = "A clean result."
+tip = "Always have a backup plan."
+video_at = "22:40"
+part = 0
+
+[[steps]]
+title = "Bottom and inner features"
+body = "Revolve more sections and extrude features, snapping ends to surfaces and cutting."
+menu_path = "Revolve, Extrude > Cut"
+expect = "Inner details."
+tip = ""
+video_at = "28:20"
+part = 0
+
+[[steps]]
+title = "Solid trim"
+body = "Use Solid trim to remove pieces while keeping one solid."
+menu_path = "CAD > Solid trim"
+expect = "One solid body."
+tip = ""
+video_at = "39:40"
+part = 0
+
+[[steps]]
+title = "Fillets"
+body = "Add fillets with analysis (0.6, 1, 1.5, 0.2 mm); rebuild where fillets overflow."
+menu_path = "Fillet"
+expect = "The finished cap."
+tip = ""
+video_at = "45:20"
+part = 0
+
+[[quiz]]
+q = "What does Thicken do to a revolved surface?"
+choices = ["Smooths it", "Gives it wall thickness", "Deletes it"]
+answer = 1
+
+[[quiz]]
+q = "Why use Solid trim?"
+choices = ["It's the only trim", "It keeps the result one solid with fewer leftover pieces", "It exports faster"]
+answer = 1

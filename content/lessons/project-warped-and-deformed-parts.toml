@@ -1,0 +1,187 @@
+slug = "project-warped-and-deformed-parts"
+title = "Project: warped and deformed parts"
+module = "workshops"
+site_group = "Workshops"
+order = 105
+minutes = 123
+difficulty = "advanced"
+summary = "Model the intended shape of warped and deformed parts."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=warped-part"
+video = { youtube_id = "LUiHnGKpObY" }
+tools = ["Align interactive", "2D sketch", "Offset", "Extrude", "Extract primitives", "Middle plane", "Mirror", "Fillet", "Cut", "Segmentation", "Align by coordinate system", "Mesh outline", "Cut from selected solid", "Combine"]
+samples = []
+builtin_example = ""
+prereqs = ["project-automotive-light-lens"]
+replaces = ["warped-part", "reverse-engineering-a-deformed-part-with-QUICKSURFACE"]
+status = "draft"
+
+[[parts]]
+title = "Reverse Engineering Warped Plastic Parts"
+youtube_id = "LUiHnGKpObY"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=warped-part"
+minutes = 62
+
+[[parts]]
+title = "Reverse Engineering a deformed part with QUICKSURFACE"
+youtube_id = "trNCtTfbXjk"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-a-deformed-part-with-QUICKSURFACE"
+minutes = 61
+
+[[steps]]
+title = "Intro"
+body = "Costa explains where 3D scanning and QuickSurface fit; Victors starts at about 9:00."
+menu_path = ""
+expect = "Context."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Inspect the damage"
+body = "Find the crack and the bulge on the warped part; decide which side is trustworthy."
+menu_path = "View"
+expect = "You know what to copy and what to ignore."
+tip = "Model design intent, not the damage."
+video_at = "09:00"
+part = 0
+
+[[steps]]
+title = "Align by eye"
+body = "Use Align interactive to make the part roughly vertical."
+menu_path = "Align > Interactive"
+expect = "A usable orientation."
+tip = ""
+video_at = "15:00"
+part = 0
+
+[[steps]]
+title = "Sketch the profile"
+body = "Fit lines and tangent arcs, offset a line by about 10.5 mm, keep walls vertical."
+menu_path = "2D sketch, Offset"
+expect = "A clean profile from the good side."
+tip = ""
+video_at = "18:00"
+part = 0
+
+[[steps]]
+title = "Extrude and trim"
+body = "Extrude the profile and trim it with fitted planes made parallel for constant thickness."
+menu_path = "Extrude, Extract primitives, Trim"
+expect = "A blank of the right thickness."
+tip = "The bulge was about 0.6 mm."
+video_at = "24:00"
+part = 0
+
+[[steps]]
+title = "Mirror the good half"
+body = "Fit planes on two cut faces, construct a middle plane, mirror the solid."
+menu_path = "Construct > Middle plane, Mirror"
+expect = "A symmetric part."
+tip = ""
+video_at = "33:00"
+part = 0
+
+[[steps]]
+title = "Fillets and cut-outs"
+body = "Add fillets (start from the cleaner side), sketch a cutter with tangent arcs and cut."
+menu_path = "Fillet, Cut"
+expect = "Details in place."
+tip = ""
+video_at = "36:00"
+part = 0
+
+[[steps]]
+title = "Q&A"
+body = "Why not auto surface: it only wraps the scan; parametric gives dimensions. Measuring with Ctrl-click."
+menu_path = ""
+expect = "When to use each approach."
+tip = "Auto surface is for organic shapes."
+video_at = "45:00"
+part = 0
+
+[[steps]]
+title = "Pick a reference area"
+body = "Find the least deformed area and fit a plane with segmentation."
+menu_path = "Extract primitives > Segmentation"
+expect = "A trusted plane."
+tip = ""
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "Axis from circles"
+body = "Sketch circles on the good holes and use their centres to make an axis line."
+menu_path = "2D sketch"
+expect = "An axis line."
+tip = ""
+video_at = "06:00"
+part = 1
+
+[[steps]]
+title = "Align"
+body = "Align by coordinate system: plane, line and a point."
+menu_path = "Align > Align by coordinate system"
+expect = "The part is aligned."
+tip = ""
+video_at = "07:30"
+part = 1
+
+[[steps]]
+title = "Reference sketch"
+body = "Build a reference sketch of the main radii (Ctrl-drag around corners joins with a radius)."
+menu_path = "2D sketch"
+expect = "One set of radii to reuse everywhere."
+tip = "Reusing it avoids steps between features."
+video_at = "09:00"
+part = 1
+
+[[steps]]
+title = "Cutters by mirror"
+body = "Sketch one cutter (1.3 mm radii), extrude and mirror it across the planes instead of a circular pattern."
+menu_path = "Extrude, Mirror"
+expect = "All cutters in place."
+tip = ""
+video_at = "18:00"
+part = 1
+
+[[steps]]
+title = "Cut the blank"
+body = "Select the blank, Cut from selected solid, pick the cutter."
+menu_path = "Cut from selected solid"
+expect = "Material removed."
+tip = ""
+video_at = "27:00"
+part = 1
+
+[[steps]]
+title = "Final features"
+body = "Add the last extrusions, combine solids, measure the cone angle (30° per side) in a sketch on a face."
+menu_path = "Combine selected solids"
+expect = "The rebuilt part."
+tip = ""
+video_at = "39:00"
+part = 1
+
+[[steps]]
+title = "Q&A"
+body = "Closed loops make solids, open ones surfaces; meshes vs other inputs."
+menu_path = ""
+expect = "Answers to common questions."
+tip = ""
+video_at = "51:00"
+part = 1
+
+[[quiz]]
+q = "On a warped part, what should you copy?"
+choices = ["The undamaged side and the design intent", "Every bump", "Only the crack"]
+answer = 0
+
+[[quiz]]
+q = "Why build a reference sketch first?"
+choices = ["To align the mesh", "So every feature reuses the same radii", "To export DXF"]
+answer = 1
+
+[[quiz]]
+q = "How do you get a symmetry plane from two faces?"
+choices = ["Use the Z axis", "Fit planes on both and construct a middle plane", "Guess"]
+answer = 1

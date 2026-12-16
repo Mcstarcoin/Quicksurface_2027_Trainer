@@ -1,0 +1,113 @@
+slug = "project-motor-casing"
+title = "Project: motor casing"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 126
+minutes = 22
+difficulty = "advanced"
+summary = "Reverse engineer a motor casing."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=motor-casing"
+video = { youtube_id = "jpSonla2OQA" }
+tools = ["Properties", "Polygon reduction", "Symmetry plane", "Segments", "Fit cylinder", "Align", "Sketch assist", "Revolve", "Unroll", "Project", "Roll sketch", "Loft", "Trim", "Circular pattern", "Extrude", "Cut"]
+samples = ["MotorCasing"]
+builtin_example = ""
+prereqs = ["project-nozzle"]
+replaces = ["motor-casing"]
+status = "draft"
+
+[[parts]]
+title = "Motor casing"
+youtube_id = "jpSonla2OQA"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=motor-casing"
+minutes = 22
+
+[[steps]]
+title = "Check units"
+body = "Right-click the mesh > Properties: about 20x20 mm, so millimetres are right."
+menu_path = "Right-click > Properties"
+expect = "Correct units."
+tip = "File from Shining 3D, linked in the video."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Reduce polygons"
+body = "Reduce by 50% while 100% of points stay within 30 µm."
+menu_path = "Scan data > Reduce polygons"
+expect = "A lighter mesh."
+tip = "It replaces the file; keep the original."
+video_at = "02:20"
+part = 0
+
+[[steps]]
+title = "Align"
+body = "Click two points for a rough symmetry plane and rebuild; fit a cylinder from segments (auto constrain off) and a plane; align."
+menu_path = "Symmetry plane, Segments, Align"
+expect = "The casing is aligned."
+tip = ""
+video_at = "04:40"
+part = 0
+
+[[steps]]
+title = "Revolve with sketch assist"
+body = "Make a 2D sketch and let Sketch assist build the profile and fillets, then Revolve."
+menu_path = "2D sketch > Sketch assist, Revolve"
+expect = "The main body."
+tip = ""
+video_at = "08:10"
+part = 0
+
+[[steps]]
+title = "Unroll"
+body = "Unroll the mesh on the cylinder and preview."
+menu_path = "Scan data > Unroll"
+expect = "A flat view of the grooves."
+tip = ""
+video_at = "11:40"
+part = 0
+
+[[steps]]
+title = "Groove sketches"
+body = "Sketch on the unrolled mesh with sketch assist, Ctrl to intersect and fillet; Project to copy the contour into a second sketch."
+menu_path = "2D sketch, Project"
+expect = "Two groove sketches."
+tip = ""
+video_at = "12:50"
+part = 0
+
+[[steps]]
+title = "Roll and loft"
+body = "Roll the sketches back and loft each pair with 3 mm extend."
+menu_path = "Roll sketch, Loft"
+expect = "Cutter surfaces."
+tip = ""
+video_at = "16:20"
+part = 0
+
+[[steps]]
+title = "Trim"
+body = "Trim the main body with the cutters until it says solid body."
+menu_path = "CAD > Trim"
+expect = "The grooves are cut."
+tip = ""
+video_at = "17:30"
+part = 0
+
+[[steps]]
+title = "Pattern and cut"
+body = "Sketch the last features, circular pattern (6), extrude through and Cut."
+menu_path = "Circular pattern, Extrude, Cut"
+expect = "The finished casing."
+tip = ""
+video_at = "19:50"
+part = 0
+
+[[quiz]]
+q = "How do you check a scan's units?"
+choices = ["Export it", "Right-click > Properties and look at its size", "Guess"]
+answer = 1
+
+[[quiz]]
+q = "What does Sketch assist do?"
+choices = ["Aligns the scan", "Reduces polygons", "Builds a profile with fillets from the section"]
+answer = 2

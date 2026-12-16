@@ -1,0 +1,113 @@
+slug = "project-battery-foot"
+title = "Project: battery foot"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 127
+minutes = 37
+difficulty = "advanced"
+summary = "Model a power tool battery foot."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=bosch-drill"
+video = { youtube_id = "jcGsDuY7DUA" }
+tools = ["Edit scan", "Symmetry plane", "Extract primitives", "Align", "Free form", "Duplicate", "Project sketch", "Offset", "Fillet", "Spline", "Loft", "Extrude", "Cut"]
+samples = ["bosch_battery"]
+builtin_example = ""
+prereqs = ["project-motor-casing"]
+replaces = ["bosch-drill"]
+status = "draft"
+
+[[parts]]
+title = "Battery Foot"
+youtube_id = "jcGsDuY7DUA"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=bosch-drill"
+minutes = 37
+
+[[steps]]
+title = "The goal"
+body = "Design a wider snap-on foot so the drill battery stands on a table."
+menu_path = ""
+expect = "A design brief, not a full reverse engineering job."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Symmetry plane"
+body = "Draw an approximate symmetry line and rebuild; deselect bad regions with the brush and rebuild again."
+menu_path = "Construct > Symmetry plane"
+expect = "A good symmetry plane."
+tip = ""
+video_at = "02:00"
+part = 0
+
+[[steps]]
+title = "Bottom plane and align"
+body = "Fit a bottom plane from a segment and align."
+menu_path = "Extract primitives, Align"
+expect = "The battery is aligned."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Mating surfaces"
+body = "Build quick free form surfaces on the battery sides as mating faces; align edge loops horizontally."
+menu_path = "Free form"
+expect = "Mating surfaces."
+tip = ""
+video_at = "08:00"
+part = 0
+
+[[steps]]
+title = "Clip groove"
+body = "Duplicate the surface, extend it down, project a rectangle sketch onto it, offset (0.9) and fillet (0.6)."
+menu_path = "Duplicate, Project sketch, Offset, Fillet"
+expect = "The clip that snaps into the groove."
+tip = ""
+video_at = "12:00"
+part = 0
+
+[[steps]]
+title = "Foot shape"
+body = "On the bottom plane, draw the foot outline with a spline around a construction axis."
+menu_path = "2D sketch > Spline"
+expect = "The foot profile."
+tip = ""
+video_at = "20:00"
+part = 0
+
+[[steps]]
+title = "Loft the body"
+body = "Loft the mating surface to the foot with guide curves from cross-sections."
+menu_path = "Loft"
+expect = "The foot body."
+tip = ""
+video_at = "22:00"
+part = 0
+
+[[steps]]
+title = "Thickness"
+body = "Extrude the bottom profile 3 mm as a new solid and add fillets."
+menu_path = "Extrude, Fillet"
+expect = "A solid foot."
+tip = ""
+video_at = "30:00"
+part = 0
+
+[[steps]]
+title = "Flex cut-outs"
+body = "Sketch and extrude cut-outs so the printed clip can flex; add 0.5 mm fillets."
+menu_path = "Extrude > Cut, Fillet"
+expect = "A printable snap-on foot."
+tip = ""
+video_at = "32:00"
+part = 0
+
+[[quiz]]
+q = "Why add cut-outs to the clip?"
+choices = ["To save weight only", "For looks", "So the printed part can flex over the battery"]
+answer = 2
+
+[[quiz]]
+q = "What do mating surfaces do in a design like this?"
+choices = ["Align the scan", "Make the new part fit the scanned part", "Export STL"]
+answer = 1

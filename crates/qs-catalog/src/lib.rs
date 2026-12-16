@@ -5,13 +5,15 @@
 //!
 //! - `content/modules.toml`: modules (`[[module]]`) and learning paths (`[[path]]`)
 //! - `content/samples.toml`: downloadable sample files (`[[sample]]`)
-//! - `content/lessons/<slug>.toml`: one lesson each
+//! - `content/lessons/<slug>.toml`: one lesson each; a lesson can combine
+//!   several tutorial videos as `[[parts]]`
 //!
 //! ```
 //! let catalog = qs_catalog::Catalog::load_embedded().unwrap();
 //! assert!(catalog.validate().is_ok());
-//! let lesson = catalog.lesson("fillet").unwrap();
+//! let lesson = catalog.lesson("fillets-chamfers-helixes").unwrap();
 //! assert_eq!(catalog.module(&lesson.module).unwrap().id, "cad-features");
+//! assert_eq!(lesson.parts.len(), 3);
 //! ```
 
 mod model;

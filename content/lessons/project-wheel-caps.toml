@@ -1,0 +1,178 @@
+slug = "project-wheel-caps"
+title = "Project: wheel caps"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 120
+minutes = 79
+difficulty = "advanced"
+summary = "Reverse engineer a truck wheel cap and a car wheel cap."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=truck-wheel-cap"
+video = { youtube_id = "sRGduVmFzFo" }
+tools = ["Fit circle", "Align", "Revolved surface", "Mesh outline", "Circular pattern", "Extrude", "Draft", "Fillet", "Loft", "Move face", "Mirror", "Trim", "Cut"]
+samples = ["HubCap_Wheel_Truck"]
+builtin_example = ""
+prereqs = ["project-motorcycle-fairing"]
+replaces = ["truck-wheel-cap", "wheel-cap"]
+status = "draft"
+
+[[parts]]
+title = "Truck Wheel Cap"
+youtube_id = "sRGduVmFzFo"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=truck-wheel-cap"
+minutes = 65
+
+[[parts]]
+title = "Wheel cap"
+youtube_id = "2JSqNVJR7So"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=wheel-cap"
+minutes = 14
+
+[[steps]]
+title = "Understand the part"
+body = "A cap in a cap: a housing over the lug nuts and a centre cap. Pick the nominal (best) region."
+menu_path = ""
+expect = "A plan."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Axis and alignment"
+body = "Select points and fit a circle (slightly deformed, ~0.1 mm) to get the axis; align."
+menu_path = "Fit circle, Align"
+expect = "The cap is aligned."
+tip = ""
+video_at = "03:20"
+part = 0
+
+[[steps]]
+title = "Outline revolve"
+body = "Use outline mesh on a revolved sketch, fit diagnostic entities and revolve."
+menu_path = "2D sketch > Revolved, Mesh outline"
+expect = "The main body."
+tip = "Mark your nominal region so you don't lose it."
+video_at = "06:40"
+part = 0
+
+[[steps]]
+title = "Refine"
+body = "Adjust the top, round illogical dimensions (under 2 mm is likely flat)."
+menu_path = "Edit sketch"
+expect = "A cleaner revolve."
+tip = ""
+video_at = "10:00"
+part = 0
+
+[[steps]]
+title = "Cutters and pattern"
+body = "Sketch arcs with tangent lines on the nominal side, pattern 6 times, extrude other cutters with 10-12° draft."
+menu_path = "2D sketch, Circular pattern, Extrude > Draft"
+expect = "Patterned cutters."
+tip = ""
+video_at = "16:40"
+part = 0
+
+[[steps]]
+title = "Fillets"
+body = "Try tangent vs regular fillets (9 mm, 2 mm)."
+menu_path = "Fillet"
+expect = "Rounded edges."
+tip = ""
+video_at = "26:40"
+part = 0
+
+[[steps]]
+title = "Centre cap"
+body = "Loft two section sketches for the centre, add fillets (1.5, 1, 1.75 mm)."
+menu_path = "Loft, Fillet"
+expect = "The centre cap."
+tip = ""
+video_at = "33:20"
+part = 0
+
+[[steps]]
+title = "Compensate warping"
+body = "Move face 0.6 mm on the warped side, mirror and trim."
+menu_path = "Move face, Mirror, Trim"
+expect = "Indents that fit."
+tip = ""
+video_at = "50:00"
+part = 0
+
+[[steps]]
+title = "Finish"
+body = "Extrude and cut the last holes, fillet 0.8 mm; deviation is green on the nominal region."
+menu_path = "Extrude > Cut, Fillet"
+expect = "The finished cap."
+tip = "Revolved + patterned features keep dimensions right even on a twisted part."
+video_at = "60:00"
+part = 0
+
+[[steps]]
+title = "Load the scan"
+body = "Load the wheel cap scan and look for the revolved body and repeated features."
+menu_path = ""
+expect = "A plan."
+tip = "This video has no captions; follow along visually."
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Align"
+body = "Fit a plane and the centre axis and align by coordinate system."
+menu_path = "Extract primitives, Align"
+expect = "The cap is aligned."
+tip = ""
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Revolve"
+body = "Make a revolved sketch of the profile and revolve it."
+menu_path = "2D sketch > Revolved"
+expect = "The main body."
+tip = ""
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "One feature"
+body = "Sketch and extrude one repeated cut-out or spoke."
+menu_path = "2D sketch, Extrude"
+expect = "One feature."
+tip = ""
+video_at = "06:00"
+part = 1
+
+[[steps]]
+title = "Pattern"
+body = "Circular pattern the feature around the axis."
+menu_path = "CAD > Circular pattern"
+expect = "All features."
+tip = ""
+video_at = "08:00"
+part = 1
+
+[[steps]]
+title = "Trim and fillet"
+body = "Trim/cut into one solid and add fillets; compare with the scan."
+menu_path = "Trim, Fillet, Compare"
+expect = "The finished cap."
+tip = ""
+video_at = "11:00"
+part = 1
+
+[[quiz]]
+q = "Why choose a nominal region on a warped part?"
+choices = ["To build dimensions from the most trustworthy area", "To speed up rendering", "To align faster"]
+answer = 0
+
+[[quiz]]
+q = "What's the fastest way to model repeated features on a cap?"
+choices = ["Model one and use a circular pattern", "Model each one", "Auto surface"]
+answer = 0
+
+[[quiz]]
+q = "What's a quick fix for one warped side?"
+choices = ["Delete it", "Move face by the offset, then mirror", "Scale the mesh"]
+answer = 1

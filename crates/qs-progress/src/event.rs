@@ -3,7 +3,7 @@
 use serde::{Deserialize, Serialize};
 
 pub const XP_STEP: u64 = 10;
-pub const XP_LESSON: u64 = 100;
+pub const XP_LESSON: u64 = 50;
 pub const XP_QUIZ: u64 = 20;
 pub const XP_MODULE: u64 = 200;
 /// Bonus for finishing a lesson with every step ticked and every quiz

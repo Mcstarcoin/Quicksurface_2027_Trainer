@@ -1,0 +1,104 @@
+slug = "project-motorcycle-fairing"
+title = "Project: motorcycle fairing"
+module = "academy"
+site_group = "QUICKSURFACE Academy projects"
+order = 119
+minutes = 80
+difficulty = "advanced"
+summary = "Surface a motorcycle fairing."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=winglet"
+video = { youtube_id = "atlXnNk6GVk" }
+tools = ["Symmetry plane", "Fit surface", "Control points", "Mirror", "Loft", "Fillet", "3D sketch", "Free form", "Increase resolution", "Trim"]
+samples = ["Z900_Cowl"]
+builtin_example = ""
+prereqs = ["project-turbines-and-impellers"]
+replaces = ["winglet"]
+status = "draft"
+
+[[parts]]
+title = "Motorcycle fairing"
+youtube_id = "atlXnNk6GVk"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=winglet"
+minutes = 80
+
+[[steps]]
+title = "Symmetry"
+body = "Create the symmetry plane and reposition the scan as the right plane."
+menu_path = "Construct > Symmetry plane"
+expect = "A symmetric setup."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Read the surfaces"
+body = "Use reflections to split the part into main surfaces and blends (3 surfaces, 2 blends here)."
+menu_path = "View > Reflections"
+expect = "A surface plan."
+tip = "Auto surface would not be smooth enough."
+video_at = "04:00"
+part = 0
+
+[[steps]]
+title = "Fit surfaces"
+body = "Fit surfaces with few control points (about 5x5, ratio to the face shape)."
+menu_path = "Fit surface"
+expect = "Smooth main faces."
+tip = ""
+video_at = "08:00"
+part = 0
+
+[[steps]]
+title = "Symmetric surfaces"
+body = "Mirror half a surface and loft both halves with curvature constraint."
+menu_path = "Mirror, Loft"
+expect = "A symmetric smooth surface."
+tip = ""
+video_at = "16:00"
+part = 0
+
+[[steps]]
+title = "Tweak control points"
+body = "Move control points where deviation is above 0.1 mm."
+menu_path = "Edit > control points"
+expect = "Closer fit."
+tip = ""
+video_at = "20:00"
+part = 0
+
+[[steps]]
+title = "Blends"
+body = "Add fillets; if they fail, trim long surfaces shorter. Or trim and blend with 3D sketch curves."
+menu_path = "Fillet, 3D sketch"
+expect = "Blends between faces."
+tip = ""
+video_at = "28:00"
+part = 0
+
+[[steps]]
+title = "Free form areas"
+body = "Use free form for complex areas, increase resolution for precision, snap points."
+menu_path = "Free form, Increase resolution"
+expect = "Complex faces captured."
+tip = "Free form gives full control of every point."
+video_at = "40:00"
+part = 0
+
+[[steps]]
+title = "Remaining surfaces"
+body = "Mirror the first group and keep adding free forms and simple surfaces; trim and fillet."
+menu_path = "Mirror, Free form, Trim"
+expect = "The finished winglet."
+tip = ""
+video_at = "56:00"
+part = 0
+
+[[quiz]]
+q = "How do you plan surfaces on a glossy plastic part?"
+choices = ["Look at reflections to find faces and blends", "Use auto surface", "Count triangles"]
+answer = 0
+
+[[quiz]]
+q = "How do you make a surface symmetric?"
+choices = ["Scale it", "Use extrude", "Mirror half and loft with curvature constraint"]
+answer = 2

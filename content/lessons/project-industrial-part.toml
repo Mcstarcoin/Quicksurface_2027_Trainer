@@ -1,0 +1,104 @@
+slug = "project-industrial-part"
+title = "Project: industrial part"
+module = "workshops"
+site_group = "Workshops"
+order = 107
+minutes = 64
+difficulty = "advanced"
+summary = "Reverse engineer an industrial part from start to finish."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-an-industrial-part"
+video = { youtube_id = "-K8nULkfOHM" }
+tools = ["Extract primitives", "2D sketch", "Align by coordinate system", "Extrude", "Draft", "Fillet", "Cut from selected solid", "Compare"]
+samples = []
+builtin_example = ""
+prereqs = ["project-parametric-freeform-surfacing"]
+replaces = ["reverse-engineering-of-an-industrial-part"]
+status = "draft"
+
+[[parts]]
+title = "Reverse Engineering of an Industrial Part"
+youtube_id = "-K8nULkfOHM"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reverse-engineering-of-an-industrial-part"
+minutes = 64
+
+[[steps]]
+title = "Align"
+body = "Fit the top plane, then use sketch lines (Shift-drag over slice points) as secondary features and align by coordinate system."
+menu_path = "Extract primitives, Align > Align by coordinate system"
+expect = "The cast part is aligned."
+tip = "The scan data is shared with the workshop."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Outer shape"
+body = "Shift-select slice points to fit lines, add missing ones by hand, Ctrl-drag to connect."
+menu_path = "2D sketch"
+expect = "The outer profile."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Perpendicular planes"
+body = "Fit a plane with segmentation and constrain it perpendicular to the YZ plane."
+menu_path = "Extract primitives"
+expect = "A perfect CAD plane."
+tip = ""
+video_at = "09:00"
+part = 0
+
+[[steps]]
+title = "Draft by eye"
+body = "Extrude with a draft angle (try 18-20°) and check Compare."
+menu_path = "Extrude > Draft, Analysis > Compare"
+expect = "Draft faces fit well."
+tip = "A single line can't define a draft direction: add a second line at an angle."
+video_at = "14:00"
+part = 0
+
+[[steps]]
+title = "Fillets with live deviation"
+body = "Add fillets one by one (1, 2, 3.5 mm) watching live deviation."
+menu_path = "Fillet"
+expect = "Each fillet matches the scan."
+tip = "No need to run Compare each time."
+video_at = "18:00"
+part = 0
+
+[[steps]]
+title = "Cut features"
+body = "Sketch and extrude cutters, then Cut from selected solid; if it fails, shrink a fillet or change the angle."
+menu_path = "Cut from selected solid"
+expect = "Pockets cut."
+tip = ""
+video_at = "21:00"
+part = 0
+
+[[steps]]
+title = "Parting line and pads"
+body = "Note the casting parting line; fit a plane, sketch cutters for the small pads, cut and fillet them (1 mm)."
+menu_path = "Extract primitives, Cut, Fillet"
+expect = "The finished casting."
+tip = ""
+video_at = "36:00"
+part = 0
+
+[[steps]]
+title = "Q&A"
+body = "Plugin vs standalone, STEP/STL export, auto surface vs parametric."
+menu_path = ""
+expect = "Answers to common questions."
+tip = ""
+video_at = "45:00"
+part = 0
+
+[[quiz]]
+q = "Why can't a single straight line give a draft direction?"
+choices = ["It doesn't define a plane", "Lines can't be extruded", "Drafts need circles"]
+answer = 0
+
+[[quiz]]
+q = "What does live deviation save you?"
+choices = ["Saving files", "Aligning", "Running Compare after every fillet"]
+answer = 2

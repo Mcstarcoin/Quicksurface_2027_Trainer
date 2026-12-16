@@ -204,7 +204,7 @@ mod tests {
     fn events_flow_through_to_rewards_and_summary() {
         let mut e = engine();
         let r = e.record(Event::StepChecked {
-            lesson: "fit-surface".into(),
+            lesson: "primitives".into(),
             step: 0,
         });
         assert!(r.contains(&Reward::Xp {
@@ -212,9 +212,9 @@ mod tests {
             reason: "Step done".into()
         }));
         e.record(Event::LessonCompleted {
-            lesson: "fit-surface".into(),
+            lesson: "primitives".into(),
         });
-        let p = e.lesson("fit-surface");
+        let p = e.lesson("primitives");
         assert!(p.completed);
         assert!(p.steps_checked.contains(&0));
         let s = e.summary();
@@ -228,11 +228,11 @@ mod tests {
     fn export_then_import_merges() {
         let mut a = engine();
         a.record(Event::LessonCompleted {
-            lesson: "fit-surface".into(),
+            lesson: "primitives".into(),
         });
         let mut b = engine();
         b.import_json(&a.export_json()).unwrap();
-        assert!(b.lesson("fit-surface").completed);
+        assert!(b.lesson("primitives").completed);
         assert!(b.import_json("{oops").is_err());
     }
 }

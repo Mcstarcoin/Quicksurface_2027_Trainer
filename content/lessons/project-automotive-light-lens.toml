@@ -1,0 +1,127 @@
+slug = "project-automotive-light-lens"
+title = "Project: automotive light lens"
+module = "workshops"
+site_group = "Workshops"
+order = 104
+minutes = 70
+difficulty = "advanced"
+summary = "Reverse engineer an automotive light lens."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=automotive-light-lens"
+video = { youtube_id = "20UmU_MiL9I" }
+tools = ["Extract primitives", "Align by coordinate system", "Offset", "Analysis", "Mesh outline", "2D sketch", "Extrude", "Sweep", "Fillet", "Draft analysis", "Solid trim"]
+samples = []
+builtin_example = ""
+prereqs = ["project-threads"]
+replaces = ["automotive-light-lens"]
+status = "draft"
+
+[[parts]]
+title = "Reverse Engineering an Automotive Light Lens"
+youtube_id = "20UmU_MiL9I"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=automotive-light-lens"
+minutes = 70
+
+[[steps]]
+title = "Intro"
+body = "Costa introduces the session; Victors starts modelling around 6:00."
+menu_path = ""
+expect = "Context."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Find the orientation"
+body = "Decide the logical orientation of the lens; fit a plane and a line."
+menu_path = "Extract primitives"
+expect = "Features for alignment."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Align"
+body = "Align by coordinate system: plane as front, line as Z."
+menu_path = "Align > Align by coordinate system"
+expect = "The lens is aligned."
+tip = ""
+video_at = "09:00"
+part = 0
+
+[[steps]]
+title = "Check thickness"
+body = "Offset the front surface with analysis on: about 2.1 mm fits well."
+menu_path = "Offset, Analysis"
+expect = "Wall thickness known."
+tip = ""
+video_at = "12:00"
+part = 0
+
+[[steps]]
+title = "Section sketch"
+body = "Make a cross-section, fit arcs by snapping to slice points, trim to a closed profile."
+menu_path = "2D sketch"
+expect = "A closed profile to sweep or extrude."
+tip = ""
+video_at = "15:00"
+part = 0
+
+[[steps]]
+title = "Outline the front"
+body = "Outline the mesh, fit entities with 2D deviation on, trim."
+menu_path = "Mesh outline, 2D sketch"
+expect = "The front boundary."
+tip = "2D deviation shows how close you are live."
+video_at = "24:00"
+part = 0
+
+[[steps]]
+title = "Fix a failed trim"
+body = "If a trim fails and white edges appear, check the sketch for gaps."
+menu_path = "CAD > Trim"
+expect = "A clean solid."
+tip = ""
+video_at = "30:00"
+part = 0
+
+[[steps]]
+title = "Fillets and draft"
+body = "Add 2 mm fillets, find the extrusion axis with brushed points, check draft."
+menu_path = "Fillet, Draft analysis"
+expect = "A manufacturable shape."
+tip = ""
+video_at = "33:00"
+part = 0
+
+[[steps]]
+title = "Thicken and solid trim"
+body = "Offset the outline (1.7 mm), extrude, then Solid trim to keep what you need."
+menu_path = "Offset, Extrude, Solid trim"
+expect = "One solid body."
+tip = "Solid trim merges what you keep."
+video_at = "54:00"
+part = 0
+
+[[steps]]
+title = "Wrap up"
+body = "Resources: Help > Tutorials, the website and support."
+menu_path = ""
+expect = "Where to learn more."
+tip = ""
+video_at = "63:00"
+part = 0
+
+[[quiz]]
+q = "What does 2D deviation analysis show while sketching?"
+choices = ["How close the sketch is to the scan section", "The file size", "Draft angles"]
+answer = 0
+
+[[quiz]]
+q = "White edges after a trim usually mean..."
+choices = ["Success", "Hidden mesh", "A problem in the sketch or surfaces"]
+answer = 2
+
+[[quiz]]
+q = "What does Solid trim do?"
+choices = ["Removes what you pick and merges the rest", "Splits the mesh", "Exports STEP"]
+answer = 0

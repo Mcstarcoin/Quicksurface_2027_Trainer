@@ -3,7 +3,7 @@ title = "Sections and outlines"
 module = "sketch-2d"
 site_group = "2D sketch"
 order = 34
-minutes = 21
+minutes = 28
 difficulty = "beginner"
 summary = "Cut sections through the scan, stack them, and take outlines of a mesh."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mesh-section"
@@ -43,7 +43,7 @@ minutes = 5
 title = "Outline 3D mesh"
 youtube_id = "uEJqQAAyVTY"
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=outline-3d-mesh"
-minutes = 0
+minutes = 7
 
 [[steps]]
 title = "Start a sketch"

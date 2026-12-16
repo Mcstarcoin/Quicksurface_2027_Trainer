@@ -1,0 +1,104 @@
+slug = "project-fan-base"
+title = "Project: fan base"
+module = "workshops"
+site_group = "Workshops"
+order = 110
+minutes = 56
+difficulty = "advanced"
+summary = "Reconstruct a fan base."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fan-base-reconstruction"
+video = { youtube_id = "pQ2E8ZD6aXg" }
+tools = ["Symmetry plane", "Align by coordinate system", "Fit surface", "Extrude", "Draft analysis", "Variable fillet", "Mirror", "Trim", "Mesh outline"]
+samples = []
+builtin_example = ""
+prereqs = ["project-complex-freeform-surfaces"]
+replaces = ["fan-base-reconstruction"]
+status = "draft"
+
+[[parts]]
+title = "Fan Base reconstruction"
+youtube_id = "pQ2E8ZD6aXg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fan-base-reconstruction"
+minutes = 56
+
+[[steps]]
+title = "Intro"
+body = "Costa explains reverse engineering and where QuickSurface fits."
+menu_path = ""
+expect = "Context."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Symmetry and alignment"
+body = "Compute the symmetry plane and check deviation: mostly symmetric except the back corners. Align."
+menu_path = "Construct > Symmetry plane, Align"
+expect = "An aligned, symmetric base."
+tip = ""
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Drafted extrusions"
+body = "Extrude duplicated sketches with the interactive draft analysis to find the angle (about 8.5°)."
+menu_path = "Extrude > Draft"
+expect = "Side walls with draft."
+tip = ""
+video_at = "09:00"
+part = 0
+
+[[steps]]
+title = "Variable fillets"
+body = "Live deviation shows the corners need a variable fillet; add them one at a time."
+menu_path = "Fillet > Variable"
+expect = "Corners fit the scan."
+tip = "Variable fillets are made one by one."
+video_at = "15:00"
+part = 0
+
+[[steps]]
+title = "Fit surfaces"
+body = "Where faces aren't flat, use Fit surface instead of a plane."
+menu_path = "Fit surface"
+expect = "Curved faces captured."
+tip = ""
+video_at = "18:00"
+part = 0
+
+[[steps]]
+title = "Mirror and trim"
+body = "Extend surfaces before mirroring, then trim; each trim should give a single surface or solid."
+menu_path = "Mirror, Trim"
+expect = "\"Single surface\" in the status."
+tip = "Always aim for one surface or solid per trim."
+video_at = "21:00"
+part = 0
+
+[[steps]]
+title = "Outline and side walls"
+body = "Outline the mesh, fit simple curves (ignore plastic bumps), extrude so surfaces fully intersect, trim."
+menu_path = "Mesh outline, Extrude, Trim"
+expect = "The closed outer shape."
+tip = ""
+video_at = "36:00"
+part = 0
+
+[[steps]]
+title = "Finish"
+body = "Add the final fillets; front/back and sides have different drafts."
+menu_path = "Fillet"
+expect = "The finished base."
+tip = "Design intent over a deformed plastic scan."
+video_at = "45:00"
+part = 0
+
+[[quiz]]
+q = "What should every trim produce?"
+choices = ["Two bodies", "A mesh", "A single surface or solid"]
+answer = 2
+
+[[quiz]]
+q = "Live deviation shows a corner radius changing. Which fillet fits?"
+choices = ["A chamfer", "A constant fillet", "A variable fillet"]
+answer = 2

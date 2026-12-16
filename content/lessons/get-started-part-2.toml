@@ -3,7 +3,7 @@ title = "Get started, part 2"
 module = "quickstart"
 site_group = "Quickstart"
 order = 4
-minutes = 0
+minutes = 14
 difficulty = "beginner"
 summary = "Finish your first models from the built-in examples and export them."
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-4"
@@ -19,13 +19,13 @@ status = "draft"
 title = "Get started - Lesson 4"
 youtube_id = "ckTPK_mIFcg"
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-4"
-minutes = 0
+minutes = 5
 
 [[parts]]
 title = "Get started - Lesson 5"
 youtube_id = "iyZqPIlqWlA"
 official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-5"
-minutes = 0
+minutes = 9
 
 [[steps]]
 title = "Load the Aerosol knob"
