@@ -2927,7 +2927,7 @@ checksum = "9d5207175643fe365c695fd1305b42d6092df342c55a9e9468fed7f65b6ad54f"
 
 [[package]]
 name = "qs-app"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "clap",
  "directories 6.0.0",
@@ -2942,7 +2942,7 @@ dependencies = [
 
 [[package]]
 name = "qs-catalog"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "include_dir",
  "serde",
@@ -2952,7 +2952,7 @@ dependencies = [
 
 [[package]]
 name = "qs-fetch"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "futures-util",
  "hex",
@@ -2972,7 +2972,7 @@ dependencies = [
 
 [[package]]
 name = "qs-gui"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "chrono",
  "cpal",
@@ -2993,7 +2993,7 @@ dependencies = [
 
 [[package]]
 name = "qs-progress"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "chrono",
  "directories 5.0.1",
@@ -3763,7 +3763,7 @@ dependencies = [
 
 [[package]]
 name = "sync-catalog"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "clap",
  "regex",

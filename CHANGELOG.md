@@ -1,11 +1,13 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-16)
 
 - **Fewer, richer lessons.** The 146 one-video lessons are now 57: 29 course lessons that each combine a few related tutorials, and 28 projects built from the workshops and QUICKSURFACE Academy. Every lesson has written steps with video timestamps, tools and a quiz.
 - **Lessons in parts.** A lesson lists its tutorial videos as parts; each step's video button opens the right one.
 - Lessons you already finished carry over to the lesson that now holds them.
 - The "Finish 73 lessons" badge now asks for 28.
+
+Run the new installer over the old version; your progress is kept.
 
 ## 0.2.0 (2026-12-15)
 
