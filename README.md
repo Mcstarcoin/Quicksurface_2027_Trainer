@@ -6,7 +6,7 @@ A guided course for [QUICKSURFACE](https://www.quicksurface.com/?p=quicksurface8
 
 ## Install on Windows
 
-**[⬇ Download QS-Trainer-Setup.msi](https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/raw/main/installer/QS-Trainer-Setup.msi)** (version 0.2.0, Windows 10 or 11, [what's new](CHANGELOG.md))
+**[⬇ Download QS-Trainer-Setup.msi](https://github.com/Mcstarcoin/Quicksurface_2027_Trainer/raw/main/installer/QS-Trainer-Setup.msi)** (version 0.3.0, Windows 10 or 11, [what's new](CHANGELOG.md))
 
 1. Click the link above. The installer saves to your Downloads folder.
 2. Double-click `QS-Trainer-Setup.msi`.
