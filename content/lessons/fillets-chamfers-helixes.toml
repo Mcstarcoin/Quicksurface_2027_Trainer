@@ -1,0 +1,211 @@
+slug = "fillets-chamfers-helixes"
+title = "Fillets, chamfers and helixes"
+module = "cad-features"
+site_group = "CAD features"
+order = 54
+minutes = 16
+difficulty = "intermediate"
+summary = "Add fillets and chamfers, and make helix curves for threads."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fillet"
+video = { youtube_id = "iOypcgntlWs" }
+tools = ["Fillet", "Tolerance display", "Drag radius", "Reset", "Chamfer option", "2D sketch", "Helix", "Measure pitch", "Auto adjust", "Sweep", "Extend start/end", "Radius in/out", "Combine", "Cut solids"]
+samples = ["mill_turn_QSF", "thread_tutorial"]
+builtin_example = ""
+prereqs = ["trim-into-solids"]
+replaces = ["fillet", "chamfer", "helix-curve"]
+status = "draft"
+
+[[parts]]
+title = "Fillet"
+youtube_id = "iOypcgntlWs"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fillet"
+minutes = 7
+
+[[parts]]
+title = "Chamfer"
+youtube_id = "oUVfjYRb5Zk"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=chamfer"
+minutes = 1
+
+[[parts]]
+title = "Helix Curve"
+youtube_id = "yinNEMutiec"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=helix-curve"
+minutes = 8
+
+[[steps]]
+title = "Start Fillet"
+body = "After trimming leaves sharp edges, select the body, right-click > Fillet (or toolbar)."
+menu_path = "Right-click > Fillet"
+expect = "Edges highlight as you hover."
+tip = ""
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Pick an edge"
+body = "Click one edge; tangent-continuous edges are taken along with it."
+menu_path = "Fillet > edge"
+expect = "A point and arrow appear at the edge's middle."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Type a radius"
+body = "Type a radius (1 mm, then smaller if needed)."
+menu_path = "Fillet > Radius"
+expect = "The edge is rounded. Reset clears the edge list."
+tip = ""
+video_at = "01:30"
+part = 0
+
+[[steps]]
+title = "Drag to size it"
+body = "Hover the arrow until it becomes a hand and drag."
+menu_path = "Fillet > drag arrow"
+expect = "The radius updates live; round it off (0.3 mm)."
+tip = ""
+video_at = "02:00"
+part = 0
+
+[[steps]]
+title = "Use the tolerance colours"
+body = "Turn on tolerance display (50 µm) and drag until the fillet turns green against the scan."
+menu_path = "Fillet > Tolerance"
+expect = "Red means too far, green means within tolerance (about 3 mm here)."
+tip = "Preview, then OK."
+video_at = "03:00"
+part = 0
+
+[[steps]]
+title = "Several edges at once"
+body = "Click more edges (click again to remove one); drag once to fillet all."
+menu_path = "Fillet > edges"
+expect = "All selected edges get the same radius (0.2 mm)."
+tip = "An error at the bottom means that size fails."
+video_at = "05:00"
+part = 0
+
+[[steps]]
+title = "Open the fillet tool"
+body = "Select the body and start Fillet: chamfers live in the same command."
+menu_path = "Right-click > Fillet"
+expect = "The fillet panel opens."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Pick an edge and drag"
+body = "Click an edge and drag the arrow."
+menu_path = "Fillet > edge"
+expect = "A rounded preview."
+tip = ""
+video_at = "00:10"
+part = 1
+
+[[steps]]
+title = "Switch to chamfer"
+body = "Change the shape type from Fillet to Chamfer."
+menu_path = "Fillet > Type > Chamfer"
+expect = "The edge becomes a flat bevel."
+tip = ""
+video_at = "00:20"
+part = 1
+
+[[steps]]
+title = "Size it"
+body = "Type the size (5 mm in the video) and press OK."
+menu_path = "Fillet > Size, OK"
+expect = "A chamfered edge."
+tip = ""
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Sketch the thread profile"
+body = "Section through the thread and sketch one tooth profile; dimension it."
+menu_path = "2D sketch"
+expect = "A closed thread profile."
+tip = "Use the thread_tutorial sample."
+video_at = "01:00"
+part = 2
+
+[[steps]]
+title = "Start Helix"
+body = "Open Helix and pick the axis: a global axis, or Select and click a cylindrical face."
+menu_path = "Surfacing > Thread > Helix"
+expect = "The helix uses that axis."
+tip = ""
+video_at = "01:15"
+part = 2
+
+[[steps]]
+title = "Measure the pitch"
+body = "Use Measure and click two neighbouring crests."
+menu_path = "Helix > Measure"
+expect = "An approximate pitch (2.3 mm)."
+tip = "Inaccurate clicks are fine: points are projected on the axis."
+video_at = "02:00"
+part = 2
+
+[[steps]]
+title = "Set start and end"
+body = "Pick the start point and the end point of the thread."
+menu_path = "Helix > Start / End"
+expect = "The helix runs between them, but may not land on the end."
+tip = ""
+video_at = "02:40"
+part = 2
+
+[[steps]]
+title = "Auto adjust"
+body = "Press Auto adjust, then round the pitch (2.49 to 2.5 mm)."
+menu_path = "Helix > Auto adjust"
+expect = "The helix starts and ends exactly where you picked."
+tip = ""
+video_at = "03:30"
+part = 2
+
+[[steps]]
+title = "Sweep the profile"
+body = "Sweep the profile along the helix as a solid."
+menu_path = "Surfacing > Sweep"
+expect = "A thread body."
+tip = ""
+video_at = "04:00"
+part = 2
+
+[[steps]]
+title = "Fade the thread ends"
+body = "Extend start/end: Natural continues the helix; Radius in/out curves it into the body (slider up to 200%)."
+menu_path = "Helix > Extend"
+expect = "The ends sink into the main body."
+tip = ""
+video_at = "04:40"
+part = 2
+
+[[steps]]
+title = "Combine and cut"
+body = "Combine the thread with the outer body, then cut the inner body."
+menu_path = "Combine, Cut solids"
+expect = "A finished threaded part with clean run-outs."
+tip = ""
+video_at = "07:00"
+part = 2
+
+[[quiz]]
+q = "How do you add more edges to a fillet?"
+choices = ["Hold Alt", "Just click them; click again to remove", "Restart the tool"]
+answer = 1
+
+[[quiz]]
+q = "Where is the chamfer option?"
+choices = ["In Extrude", "In Mesh editing", "Inside the Fillet command, as a shape type"]
+answer = 2
+
+[[quiz]]
+q = "What does Auto adjust do in Helix?"
+choices = ["Deletes the helix", "Tunes the pitch so the helix ends exactly at your end point", "Rounds the profile"]
+answer = 1

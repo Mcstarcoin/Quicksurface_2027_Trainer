@@ -1,0 +1,267 @@
+slug = "patterns-mirror-move"
+title = "Patterns, mirror and moving bodies"
+module = "cad-features"
+site_group = "CAD features"
+order = 56
+minutes = 15
+difficulty = "intermediate"
+summary = "Repeat features with circular and linear patterns, mirror surfaces and move CAD bodies."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=circular-pattern"
+video = { youtube_id = "pDZstDqBptk" }
+tools = ["Extract Primitives", "Trim", "Circular pattern", "Axis from cylinder", "Flip rotation", "Linear pattern", "Flip direction", "Instances", "Spacing", "Construct line", "Second direction", "Mirror", "Default planes", "Construct plane", "Move body", "Sensitivity slider", "Numeric move", "Copy"]
+samples = ["mill_turn_QSF", "watch_QSF"]
+builtin_example = ""
+prereqs = ["fillets-chamfers-helixes"]
+replaces = ["circular-pattern", "linear-pattern", "mirror-surfaces", "move-cad-body"]
+status = "draft"
+
+[[parts]]
+title = "Circular pattern"
+youtube_id = "pDZstDqBptk"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=circular-pattern"
+minutes = 5
+
+[[parts]]
+title = "Linear pattern"
+youtube_id = "jxR7P4XcIOE"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=linear-pattern"
+minutes = 5
+
+[[parts]]
+title = "Mirror Surfaces"
+youtube_id = "NnsWWbidwe4"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mirror-surfaces"
+minutes = 2
+
+[[parts]]
+title = "Move CAD body"
+youtube_id = "9GvWszsIIUI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=move-cad-body"
+minutes = 3
+
+[[steps]]
+title = "Find the repeat"
+body = "On the sample part, note the feature repeated 5 times around a hole whose axis is not the world axis."
+menu_path = ""
+expect = "You know the count and that you need your own axis."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Make an axis"
+body = "Extract a small cylinder in the hole, parallel to the repeat axis."
+menu_path = "Extract Primitives > Cylinder"
+expect = "A cylinder whose axis can drive the pattern."
+tip = ""
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Build one instance"
+body = "Model one feature (fit a surface, trim the two elements)."
+menu_path = "Trim"
+expect = "One instance."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Start Circular pattern"
+body = "Select it and choose Pattern > Circular."
+menu_path = "Pattern > Circular"
+expect = "Copies around Z by default; 4 instances fill 360°."
+tip = ""
+video_at = "01:30"
+part = 0
+
+[[steps]]
+title = "Partial angles"
+body = "Set an angle below 360° (180° with 7 instances) and Flip rotation if they go the wrong way."
+menu_path = "Circular pattern > Angle, Flip"
+expect = "Copies spread over that angle."
+tip = "Flip only matters when the angle isn't 360°."
+video_at = "02:00"
+part = 0
+
+[[steps]]
+title = "Use the cylinder's axis"
+body = "Pick your small cylinder from the axis list, set 5 instances, Preview and OK."
+menu_path = "Circular pattern > Axis"
+expect = "All five features in place."
+tip = ""
+video_at = "03:00"
+part = 0
+
+[[steps]]
+title = "Trim into the body"
+body = "Select the pattern and the body, Trim and remove extra pieces."
+menu_path = "Trim"
+expect = "A solid with all instances."
+tip = "Edit the pattern later to change count or angle."
+video_at = "03:30"
+part = 0
+
+[[steps]]
+title = "Model one feature"
+body = "Model the repeated feature once."
+menu_path = ""
+expect = "One instance exists."
+tip = ""
+video_at = "00:00"
+part = 1
+
+[[steps]]
+title = "Start Linear pattern"
+body = "Pick the modelled surface and choose Pattern > Linear pattern."
+menu_path = "Pattern > Linear pattern"
+expect = "Copies appear along X by default."
+tip = "Hide the mesh to see clearly."
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Set direction, count, spacing"
+body = "Switch to Y, flip if needed, set instances (3) and spacing (40 mm), then Preview."
+menu_path = "Linear pattern"
+expect = "Copies line up with the scan's repeats."
+tip = "Show the mesh to check."
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Use a reference line"
+body = "Construct a line from the intersection of two planes, then in Linear pattern pick it as the direction."
+menu_path = "Construct > Line, Linear pattern > Pick"
+expect = "Copies follow that slanted line."
+tip = ""
+video_at = "02:00"
+part = 1
+
+[[steps]]
+title = "Add a second direction"
+body = "Pick a second axis or line and set its count and spacing (30 mm)."
+menu_path = "Linear pattern > Direction 2"
+expect = "A 2D array of copies."
+tip = ""
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "Pattern a pattern"
+body = "Select an existing pattern and pattern it again in another direction."
+menu_path = "Pattern > Linear pattern"
+expect = "More instances in a new direction."
+tip = ""
+video_at = "04:00"
+part = 1
+
+[[steps]]
+title = "Spot the symmetry"
+body = "On the watch sample, see that one side is a mirror of the other."
+menu_path = ""
+expect = "You only need to model one side."
+tip = ""
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Mirror a feature"
+body = "Select the entity and choose Mirror (toolbar or Construct > Mirror); pick a default plane such as Front."
+menu_path = "Construct > Mirror"
+expect = "A mirrored copy, then OK."
+tip = "Turn the default planes on to see them."
+video_at = "00:15"
+part = 2
+
+[[steps]]
+title = "It stays linked"
+body = "Edit the source feature."
+menu_path = "Edit feature"
+expect = "The mirrored copy updates too."
+tip = ""
+video_at = "01:00"
+part = 2
+
+[[steps]]
+title = "Mirror a half surface"
+body = "Select a half-modelled free form surface and Mirror it about the Front plane."
+menu_path = "Pattern > Mirror"
+expect = "The whole part; touching edges merge into one surface."
+tip = ""
+video_at = "01:30"
+part = 2
+
+[[steps]]
+title = "Use your own plane"
+body = "Construct a plane and use it as the mirror reference."
+menu_path = "Construct > Plane, Mirror"
+expect = "Mirroring about any plane you need."
+tip = ""
+video_at = "02:00"
+part = 2
+
+[[steps]]
+title = "Start Move body"
+body = "Select a finished body and choose Move body from the CAD menu."
+menu_path = "CAD > Move body"
+expect = "A manipulator appears."
+tip = ""
+video_at = "00:00"
+part = 3
+
+[[steps]]
+title = "Drag it"
+body = "Drag the manipulator; lower the sensitivity slider for fine moves. Reset undoes."
+menu_path = "Move body > drag"
+expect = "The body moves in space."
+tip = ""
+video_at = "00:30"
+part = 3
+
+[[steps]]
+title = "Move by numbers"
+body = "Click an arrow or rotation ring and type a value (10 mm, 45°)."
+menu_path = "Move body > numeric"
+expect = "An exact move or rotation."
+tip = ""
+video_at = "01:00"
+part = 3
+
+[[steps]]
+title = "Keep a copy"
+body = "Tick Copy to keep the original and move a copy, then OK."
+menu_path = "Move body > Copy"
+expect = "Two bodies."
+tip = "Like a free-form pattern."
+video_at = "01:30"
+part = 3
+
+[[steps]]
+title = "Edit later"
+body = "Right-click the feature > Edit. Changes to the source (e.g. the extrusion) update the copy."
+menu_path = "Right-click > Edit"
+expect = "The model stays parametric."
+tip = ""
+video_at = "02:00"
+part = 3
+
+[[quiz]]
+q = "Your repeat axis isn't a world axis. What do you use?"
+choices = ["Rotate the whole scan", "You can't pattern it", "The axis of a cylinder you extracted there"]
+answer = 2
+
+[[quiz]]
+q = "What can define a linear pattern direction?"
+choices = ["Only the X axis", "A global axis or a constructed line", "The view"]
+answer = 1
+
+[[quiz]]
+q = "When you mirror half a free form surface, the touching edges..."
+choices = ["Stay as two surfaces", "Are deleted", "Merge into one surface"]
+answer = 2
+
+[[quiz]]
+q = "What does the Copy option in Move body do?"
+choices = ["Deletes the original", "Keeps the original and moves a copy", "Mirrors it"]
+answer = 1

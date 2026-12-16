@@ -1,0 +1,448 @@
+slug = "editing-sketches"
+title = "Editing sketches"
+module = "sketch-2d"
+site_group = "2D sketch"
+order = 38
+minutes = 35
+difficulty = "intermediate"
+summary = "Trim, fillet, offset, mirror, pattern and project sketch geometry."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=corner-trim"
+video = { youtube_id = "tiKHc_riEKw" }
+tools = ["Stacked sections", "Paint fit", "Corner trim", "Fixed fillet", "Auto fillet", "Ctrl-paint shortcut", "Brush selection", "Hide selected", "Fit primitives", "Instant fit", "Minimum radius", "Circle by centre and radius", "Line", "Trim", "Extrude", "Select", "Offset", "Distance", "Construction line", "Rectangle selection", "Mirror", "Duplicate selected entities", "Linear duplication", "Circular duplication", "Pick centre", "Create sketch", "Snap to other sketches", "Project visible sketches"]
+samples = []
+builtin_example = ""
+prereqs = ["sketch-to-surface"]
+replaces = ["corner-trim", "auto-fillet", "trimming-in-2D-sketch", "offset-in-2D-sketch", "mirror-in-2D-sketch", "linear-and-circular-patterns", "project-other-sketches"]
+status = "draft"
+
+[[parts]]
+title = "Corner Trim"
+youtube_id = "tiKHc_riEKw"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=corner-trim"
+minutes = 10
+
+[[parts]]
+title = "Auto Fillet"
+youtube_id = "kOcuXkHdvmw"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=auto-fillet"
+minutes = 8
+
+[[parts]]
+title = "Trimming in 2D Sketch"
+youtube_id = "RLvBUmnnlIQ"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=trimming-in-2D-sketch"
+minutes = 4
+
+[[parts]]
+title = "Offset in 2D Sketch"
+youtube_id = "lRKu_O8mcc8"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=offset-in-2D-sketch"
+minutes = 3
+
+[[parts]]
+title = "Mirror in 2D Sketch"
+youtube_id = "h-jJBIuYFJE"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=mirror-in-2D-sketch"
+minutes = 3
+
+[[parts]]
+title = "Linear and Circular patterns"
+youtube_id = "-QunnxE7QnA"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=linear-and-circular-patterns"
+minutes = 5
+
+[[parts]]
+title = "Project other sketches"
+youtube_id = "8ydLlhEy95A"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=project-other-sketches"
+minutes = 2
+
+[[steps]]
+title = "Build a dense revolve section"
+body = "Select a wide band of the mesh and create a revolved sketch with stacked sections."
+menu_path = "2D sketch > Create sketch > Stacked"
+expect = "Many sections overlaid in the sketch plane."
+tip = "Too noisy for the auto sketcher, so you work by hand."
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Paint-fit the lines"
+body = "Paint over points and choose Line in the floating window, or just Shift-paint."
+menu_path = "2D sketch > Fit / Shift + paint"
+expect = "Straight lines along each flat side."
+tip = "Alt + paint removes points from the selection."
+video_at = "01:30"
+part = 0
+
+[[steps]]
+title = "Intersect corners"
+body = "Open Corner trim and paint over the two ends that should meet."
+menu_path = "2D sketch > Corner trim"
+expect = "The lines are extended or cut to a sharp corner."
+tip = ""
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Fixed-radius fillets"
+body = "Switch to the fixed fillet option, type a radius (1 mm worked; 5 was too big) and paint over corners."
+menu_path = "Corner trim > Fillet"
+expect = "Rounded corners of that radius. Ctrl+Z undoes."
+tip = "Turn on automatic dimensions to show the radius."
+video_at = "03:30"
+part = 0
+
+[[steps]]
+title = "Auto fillet from the scan"
+body = "Choose Auto fillet and paint over a corner."
+menu_path = "Corner trim > Auto fillet"
+expect = "A fillet with the best-fit radius from the scan data."
+tip = ""
+video_at = "05:00"
+part = 0
+
+[[steps]]
+title = "Use the shortcuts"
+body = "From the main mode: Shift-paint fits primitives; Ctrl-paint over open ends trims a corner, over a joined corner it fillets it."
+menu_path = "Shift / Ctrl + paint"
+expect = "A full profile without changing modes."
+tip = "On noisy spots draw two lines instead of letting it guess an arc."
+video_at = "06:00"
+part = 0
+
+[[steps]]
+title = "Make the surface"
+body = "Select the finished profile as a revolved surface."
+menu_path = "2D sketch > Close"
+expect = "The revolved surface is built from your profile."
+tip = ""
+video_at = "09:30"
+part = 0
+
+[[steps]]
+title = "Hide data you don't need"
+body = "Brush over unrelated areas (select-through on or off as needed), right-click and Hide selected."
+menu_path = "Edit scan > Brush, Hide selected"
+expect = "Only the main profile's area stays visible."
+tip = "Stacked sections cut through everything visible."
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Stacked revolve section"
+body = "Create a revolved sketch with stacked sections enabled."
+menu_path = "2D sketch > Create sketch > Stacked"
+expect = "A clean averaged profile."
+tip = ""
+video_at = "02:00"
+part = 1
+
+[[steps]]
+title = "Fit primitives"
+body = "In Fit primitives paint over points and click the suggested button (line, circle)."
+menu_path = "2D sketch > Fit primitives"
+expect = "Best-fit primitives; undo a wrong guess."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Turn on instant fit"
+body = "Enable Instant fit so each brush stroke fits the current type when you release."
+menu_path = "Fit primitives > Instant fit"
+expect = "A line appears as soon as you lift the mouse."
+tip = "Also in the right-click menu."
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "Turn on auto fillet"
+body = "Enable Auto fillet and keep brushing lines."
+menu_path = "Fit primitives > Auto fillet"
+expect = "Neighbouring lines are joined with tangent fillets automatically."
+tip = "Lines that never intersect are not joined."
+video_at = "04:00"
+part = 1
+
+[[steps]]
+title = "Keep small corners sharp"
+body = "Set a minimum radius (1 mm in the video)."
+menu_path = "Auto fillet > Minimum radius"
+expect = "Corners below it stay sharp."
+tip = ""
+video_at = "06:00"
+part = 1
+
+[[steps]]
+title = "Refine"
+body = "Back in the main sketch mode, modify, join, add dimensions and set fillet values."
+menu_path = "2D sketch > Modify"
+expect = "The profile matches your design intent."
+tip = ""
+video_at = "07:00"
+part = 1
+
+[[steps]]
+title = "Make crossing geometry"
+body = "In a sketch, fit a circle (click it to convert an arc), add a circle by centre and radius, and a line across."
+menu_path = "2D sketch > Circle / Line"
+expect = "Overlapping sketch entities."
+tip = ""
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Trim by painting"
+body = "Choose Trim (toolbar or right-click), hold the left button and paint across the pieces to remove."
+menu_path = "2D sketch > Trim"
+expect = "Each piece you cross is cut away instantly."
+tip = "Ctrl+Z undoes a cut."
+video_at = "00:50"
+part = 2
+
+[[steps]]
+title = "Build a closed shape"
+body = "Trim two overlapping circles and a line until only one closed outline remains."
+menu_path = "2D sketch > Trim"
+expect = "One closed profile."
+tip = ""
+video_at = "01:50"
+part = 2
+
+[[steps]]
+title = "Extrude it"
+body = "Close the sketch and extrude it."
+menu_path = "2D sketch > Close, Extrude"
+expect = "A solid from the trimmed outline."
+tip = ""
+video_at = "02:30"
+part = 2
+
+[[steps]]
+title = "Join ends with corner trim"
+body = "Instead of dragging ends (which moves the best fit), use Corner trim and paint over the two ends."
+menu_path = "2D sketch > Corner trim"
+expect = "The curves extend and meet without losing their fit."
+tip = ""
+video_at = "03:00"
+part = 2
+
+[[steps]]
+title = "Open the sketch"
+body = "Double-click the sketch you want to work in."
+menu_path = "2D sketch > Edit"
+expect = "The sketch is in edit mode."
+tip = "This video's captions are not usable, so watch it alongside these steps."
+video_at = "00:00"
+part = 3
+
+[[steps]]
+title = "Select the elements"
+body = "Select the lines and arcs to offset (Ctrl adds to the selection)."
+menu_path = "2D sketch > Modify"
+expect = "The chain is highlighted."
+tip = ""
+video_at = "00:20"
+part = 3
+
+[[steps]]
+title = "Choose Offset"
+body = "Pick Offset from the toolbar or the right-click menu."
+menu_path = "2D sketch > Offset"
+expect = "A preview copy appears beside the selection."
+tip = ""
+video_at = "00:30"
+part = 3
+
+[[steps]]
+title = "Set distance and side"
+body = "Type the offset distance and flip the side if needed."
+menu_path = "Offset > Distance"
+expect = "The copy sits at the exact distance, joined at the corners."
+tip = ""
+video_at = "01:00"
+part = 3
+
+[[steps]]
+title = "Apply"
+body = "Confirm the offset."
+menu_path = "Offset > OK"
+expect = "A new parallel chain in the same sketch, ready to trim or extrude."
+tip = ""
+video_at = "01:30"
+part = 3
+
+[[steps]]
+title = "Sketch one half"
+body = "Build the profile for one side of a symmetric part."
+menu_path = "2D sketch"
+expect = "Half the profile is done."
+tip = ""
+video_at = "00:00"
+part = 4
+
+[[steps]]
+title = "Draw the mirror line"
+body = "Draw a line through the symmetry axis and mark it Construction."
+menu_path = "2D sketch > Line, Construction"
+expect = "A construction line on the axis."
+tip = "Only one construction line may be selected, or Mirror fails."
+video_at = "00:30"
+part = 4
+
+[[steps]]
+title = "Select what to mirror"
+body = "Rectangle-select the entities to copy, including the construction line."
+menu_path = "2D sketch > Rectangle selection"
+expect = "Entities and the mirror line are selected."
+tip = "Without the line selected, the tool stops and asks for it."
+video_at = "01:00"
+part = 4
+
+[[steps]]
+title = "Mirror"
+body = "Press Mirror (toolbar or right-click)."
+menu_path = "2D sketch > Mirror"
+expect = "A mirrored copy of the selected entities."
+tip = ""
+video_at = "01:45"
+part = 4
+
+[[steps]]
+title = "Connect the halves"
+body = "Join the halves with lines or corner trims."
+menu_path = "2D sketch > Line / Corner trim"
+expect = "A complete profile."
+tip = "Mirror is a one-time copy: no symmetry link is kept."
+video_at = "02:00"
+part = 4
+
+[[steps]]
+title = "Make a shape to copy"
+body = "Sketch a small shape (e.g. a trimmed circle)."
+menu_path = "2D sketch"
+expect = "A closed shape."
+tip = ""
+video_at = "00:00"
+part = 5
+
+[[steps]]
+title = "Start Duplicate selected entities"
+body = "Pre-select the entities and press Duplicate."
+menu_path = "2D sketch > Duplicate selected entities"
+expect = "Linear mode starts, copying along X."
+tip = ""
+video_at = "01:00"
+part = 5
+
+[[steps]]
+title = "Set spacing and count"
+body = "Type the spacing and number of instances, or drag the arrow handle; flip if needed."
+menu_path = "Duplicate > Linear"
+expect = "A row of copies."
+tip = ""
+video_at = "01:30"
+part = 5
+
+[[steps]]
+title = "Add a second direction"
+body = "Set instances in the second direction (Y by default) for a grid."
+menu_path = "Duplicate > Direction 2"
+expect = "A grid of copies."
+tip = ""
+video_at = "02:00"
+part = 5
+
+[[steps]]
+title = "Use sketch lines as directions"
+body = "Click any sketch line to use its direction instead of X or Y, then Accept."
+menu_path = "Duplicate > pick line"
+expect = "Copies follow your lines; relations inside each copy are kept."
+tip = ""
+video_at = "02:30"
+part = 5
+
+[[steps]]
+title = "Circular duplication"
+body = "Switch to Circular: set instances and the angle to fill (e.g. 180°), flip if needed."
+menu_path = "Duplicate > Circular"
+expect = "Copies rotated around the origin."
+tip = ""
+video_at = "03:30"
+part = 5
+
+[[steps]]
+title = "Pick another centre"
+body = "Use Pick mode and click a point as the rotation centre, then Accept."
+menu_path = "Duplicate > Pick centre"
+expect = "Copies rotated around that point."
+tip = "Not parametric: copies are separate entities; redo the pattern to change it."
+video_at = "04:00"
+part = 5
+
+[[steps]]
+title = "Start a second sketch"
+body = "Pick where the new sketch plane goes (e.g. offset from the first) and create it."
+menu_path = "2D sketch > Create sketch"
+expect = "Sketch 2 opens; other visible sketches show as references."
+tip = "You can already snap new lines to them."
+video_at = "00:00"
+part = 6
+
+[[steps]]
+title = "Show only the source"
+body = "Leave visible only the sketch you want to copy."
+menu_path = ""
+expect = "Just the source sketch is visible."
+tip = ""
+video_at = "00:40"
+part = 6
+
+[[steps]]
+title = "Project it"
+body = "Click Project visible sketches and confirm."
+menu_path = "2D sketch > Project other visible sketches"
+expect = "Its lines and arcs are copied into the current sketch."
+tip = ""
+video_at = "01:00"
+part = 6
+
+[[steps]]
+title = "Edit and finish"
+body = "Hide the source sketch, modify or delete projected entities, then OK."
+menu_path = "2D sketch > Modify, OK"
+expect = "An identical, independent sketch at the new place."
+tip = ""
+video_at = "01:30"
+part = 6
+
+[[quiz]]
+q = "Ctrl-painting over two unconnected line ends does what?"
+choices = ["Deletes them", "Fits an arc", "Trims them to a sharp corner"]
+answer = 2
+
+[[quiz]]
+q = "What does Auto fillet do while you brush lines?"
+choices = ["Joins neighbouring lines with tangent fillets", "Deletes small lines", "Mirrors the sketch"]
+answer = 0
+
+[[quiz]]
+q = "How do you remove pieces with Trim?"
+choices = ["Double-click each point", "Press Delete", "Paint across them with the left button held"]
+answer = 2
+
+[[quiz]]
+q = "What does Offset make in a 2D sketch?"
+choices = ["A mirrored copy", "A parallel copy of the selected elements at a set distance", "A pattern"]
+answer = 1
+
+[[quiz]]
+q = "What must be selected for Mirror to work?"
+choices = ["Only the entities", "The entities plus exactly one construction line", "Two construction lines"]
+answer = 1
+
+[[quiz]]
+q = "Can you change the number of copies after accepting a 2D sketch pattern?"
+choices = ["Yes, double-click the pattern", "Only in circular mode", "No, the copies are independent; recreate the pattern"]
+answer = 2
