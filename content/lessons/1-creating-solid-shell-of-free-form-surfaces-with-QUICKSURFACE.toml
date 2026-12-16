@@ -13,5 +13,5 @@ video = { youtube_id = "6r-PE8TBEyQ" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["merge-quad-surfaces"]
+prereqs = []
 status = "stub"

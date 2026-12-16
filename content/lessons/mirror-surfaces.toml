@@ -13,5 +13,5 @@ video = { youtube_id = "NnsWWbidwe4" }
 tools = []
 samples = ["watch_QSF"]
 builtin_example = ""
-prereqs = ["move-cad-body"]
+prereqs = []
 status = "stub"

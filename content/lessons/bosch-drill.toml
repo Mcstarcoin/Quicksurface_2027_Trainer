@@ -13,5 +13,5 @@ video = { youtube_id = "jcGsDuY7DUA" }
 tools = []
 samples = ["bosch_battery"]
 builtin_example = ""
-prereqs = ["motor-casing"]
+prereqs = []
 status = "stub"

@@ -13,5 +13,5 @@ video = { youtube_id = "iMGXIR9Yxbg" }
 tools = []
 samples = ["hydraulic_fitting"]
 builtin_example = ""
-prereqs = ["wheel-cap"]
+prereqs = []
 status = "stub"

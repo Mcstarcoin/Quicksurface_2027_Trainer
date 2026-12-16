@@ -13,5 +13,5 @@ video = { youtube_id = "J2oltNeDp5k" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["inspecting-cad-model"]
+prereqs = []
 status = "stub"

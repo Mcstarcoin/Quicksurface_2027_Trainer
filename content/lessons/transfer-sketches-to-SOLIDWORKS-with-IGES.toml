@@ -13,5 +13,5 @@ video = { youtube_id = "q5-0FE7mQb0" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["qsconnect-for-autodesk-inventor"]
+prereqs = []
 status = "stub"

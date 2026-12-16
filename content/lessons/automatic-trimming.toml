@@ -13,5 +13,5 @@ video = { youtube_id = "CEvJ0gHwyUM" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["trimming"]
+prereqs = []
 status = "stub"

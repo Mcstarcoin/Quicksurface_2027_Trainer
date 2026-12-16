@@ -13,5 +13,5 @@ video = { youtube_id = "4_MQ9ugVtuc" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["compare-scan-data-wit-CAD"]
+prereqs = []
 status = "stub"

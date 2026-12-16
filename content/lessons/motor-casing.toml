@@ -13,5 +13,5 @@ video = { youtube_id = "jpSonla2OQA" }
 tools = []
 samples = ["MotorCasing"]
 builtin_example = ""
-prereqs = ["reverse-engineering-of-impeller"]
+prereqs = []
 status = "stub"

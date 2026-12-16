@@ -13,5 +13,5 @@ video = { youtube_id = "pQ2E8ZD6aXg" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["reverse-engineering-complex-freeform-surfaces"]
+prereqs = []
 status = "stub"

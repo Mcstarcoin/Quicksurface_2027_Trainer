@@ -13,5 +13,5 @@ video = { youtube_id = "ARnycA4A_P0" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["reverse-engineering-a-metal-frame"]
+prereqs = []
 status = "stub"

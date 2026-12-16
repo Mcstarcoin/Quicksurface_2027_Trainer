@@ -13,5 +13,5 @@ video = { youtube_id = "jxR7P4XcIOE" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["circular-pattern"]
+prereqs = []
 status = "stub"

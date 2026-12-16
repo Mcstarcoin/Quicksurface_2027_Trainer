@@ -13,5 +13,5 @@ video = { youtube_id = "iOypcgntlWs" }
 tools = []
 samples = ["mill_turn_QSF"]
 builtin_example = ""
-prereqs = ["automatic-trimming"]
+prereqs = []
 status = "stub"

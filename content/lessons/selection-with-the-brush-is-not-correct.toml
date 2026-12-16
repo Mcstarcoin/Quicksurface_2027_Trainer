@@ -13,5 +13,5 @@ video = { youtube_id = "RJ20lGFw2pE" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["solver-results-inconsistent"]
+prereqs = []
 status = "stub"

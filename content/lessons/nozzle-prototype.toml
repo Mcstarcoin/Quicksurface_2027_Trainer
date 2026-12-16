@@ -13,5 +13,5 @@ video = { youtube_id = "SPmpuzSdcJ0" }
 tools = []
 samples = ["nozzle_prototype"]
 builtin_example = ""
-prereqs = ["gearbox-shifter-knob"]
+prereqs = []
 status = "stub"

@@ -13,5 +13,5 @@ video = { youtube_id = "yyWcCB0YAGI" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["2-creating-solid-shell-of-free-form-surfaces-with-QUICKSURFACE"]
+prereqs = []
 status = "stub"

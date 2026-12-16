@@ -13,5 +13,5 @@ video = { youtube_id = "g1VC9sa1PEI" }
 tools = []
 samples = ["shifter_knob_mesh"]
 builtin_example = ""
-prereqs = ["radio-panel-part2"]
+prereqs = []
 status = "stub"

@@ -13,5 +13,5 @@ video = { youtube_id = "d_AflZrLy2s" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["enabling-disabling-features"]
+prereqs = []
 status = "stub"

@@ -13,5 +13,5 @@ video = { youtube_id = "QDLznL1TF9Q" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["move-face"]
+prereqs = []
 status = "stub"

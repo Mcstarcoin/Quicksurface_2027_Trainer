@@ -13,5 +13,5 @@ video = { youtube_id = "1dGqnUftV4M" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["stacked-sections"]
+prereqs = []
 status = "stub"

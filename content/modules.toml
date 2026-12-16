@@ -82,9 +82,9 @@ description = "Full scan-to-CAD projects, from 10 minutes to almost two hours, t
 [[path]]
 id = "beginner"
 title = "Beginner path"
-description = "Start here: the quickstart, the basics and alignment, then your first two complete projects."
+description = "Start here: the quickstart, the basics and alignment, then your first complete project."
 modules = ["quickstart", "basics", "alignment"]
-lessons = ["beginner-course-1", "intermediate-course-2"]
+lessons = ["project-mechanical-part"]
 
 [[path]]
 id = "full"

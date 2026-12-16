@@ -292,7 +292,19 @@ fn show(catalog: &Catalog, slug: &str) -> ExitCode {
         println!("Tools:      {}", l.tools.join(", "));
     }
     println!("Official:   {}", l.official_url);
-    println!("Video:      {}", l.video_url(None));
+    if l.parts.is_empty() {
+        println!("Video:      {}", l.video_url(None));
+    } else {
+        println!("Parts:");
+        for (i, p) in l.parts.iter().enumerate() {
+            println!(
+                "  {}. {} https://www.youtube.com/watch?v={}",
+                i + 1,
+                p.title,
+                p.youtube_id
+            );
+        }
+    }
     if !l.summary.is_empty() {
         println!("\n{}", l.summary);
     }
@@ -346,11 +358,7 @@ fn show(catalog: &Catalog, slug: &str) -> ExitCode {
             println!("     Tip: {}", s.tip);
         }
         if !s.video_at.is_empty() {
-            println!(
-                "     Video at {}: {}",
-                s.video_at,
-                l.video_url(Some(&s.video_at))
-            );
+            println!("     Video at {}: {}", s.video_at, l.step_video_url(s));
         }
     }
 

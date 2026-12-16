@@ -13,5 +13,5 @@ video = { youtube_id = "oUVfjYRb5Zk" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["fillet"]
+prereqs = []
 status = "stub"

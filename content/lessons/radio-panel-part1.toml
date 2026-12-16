@@ -13,5 +13,5 @@ video = { youtube_id = "FqcRCmPKMag" }
 tools = []
 samples = ["radio_panel"]
 builtin_example = ""
-prereqs = ["truck-wheel-cap"]
+prereqs = []
 status = "stub"

@@ -13,5 +13,5 @@ video = { youtube_id = "h-jJBIuYFJE" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["offset-in-2D-sketch"]
+prereqs = []
 status = "stub"

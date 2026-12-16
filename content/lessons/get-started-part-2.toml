@@ -1,0 +1,223 @@
+slug = "get-started-part-2"
+title = "Get started, part 2"
+module = "quickstart"
+site_group = "Quickstart"
+order = 4
+minutes = 0
+difficulty = "beginner"
+summary = "Finish your first models from the built-in examples and export them."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-4"
+video = { youtube_id = "ckTPK_mIFcg" }
+tools = ["Free form", "Snap mode", "Symmetry", "Thicken", "Environment map", "2D Sketch", "Fit line", "Auto join", "Extrude", "Duplicate mesh", "Split mesh", "Isolate", "Auto Surface", "Offset boundary to surface", "Trim"]
+samples = []
+builtin_example = "Help > Examples > Aerosol knob; Help > Examples > Tool"
+prereqs = ["get-started-part-1"]
+replaces = ["get-started-lesson-4", "get-started-lesson-5"]
+status = "draft"
+
+[[parts]]
+title = "Get started - Lesson 4"
+youtube_id = "ckTPK_mIFcg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-4"
+minutes = 0
+
+[[parts]]
+title = "Get started - Lesson 5"
+youtube_id = "iyZqPIlqWlA"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=get-started-lesson-5"
+minutes = 0
+
+[[steps]]
+title = "Load the Aerosol knob"
+body = "Open the Aerosol knob example."
+menu_path = "Help > Examples > Aerosol knob"
+expect = "The knob scan appears."
+tip = ""
+video_at = "00:19"
+part = 0
+
+[[steps]]
+title = "Start a free form body"
+body = "Click New free form, choose Add face, check snap mode is on, and click four points on the scan for the first face."
+menu_path = "Free form > New free form"
+expect = "One quad face snapped to the scan."
+tip = "You only model one half; symmetry does the rest."
+video_at = "00:31"
+part = 0
+
+[[steps]]
+title = "Grow across the top"
+body = "Hover over an edge and drag it to add the next face. Repeat over the top surface."
+menu_path = ""
+expect = "A strip of faces covers the top."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Add the side faces"
+body = "Double-click an edge and drag to make a side face. Adjust the side vertices until it looks right."
+menu_path = ""
+expect = "Faces now wrap down the side."
+tip = ""
+video_at = "01:38"
+part = 0
+
+[[steps]]
+title = "Fix edges by hand"
+body = "Turn snap mode off to move awkward edges manually, then back on to snap vertices to the scan."
+menu_path = ""
+expect = "Edges follow the shape without kinks."
+tip = ""
+video_at = "02:07"
+part = 0
+
+[[steps]]
+title = "Build the back side"
+body = "Click the top edge and drag it down to form the back, matching up the vertices."
+menu_path = ""
+expect = "One half of the knob is covered."
+tip = ""
+video_at = "02:38"
+part = 0
+
+[[steps]]
+title = "Turn on symmetry"
+body = "Set Symmetry to the YZ plane. Double-click a full middle edge and click Set on symmetry plane, then tidy any points and Close."
+menu_path = "Free form > Symmetry"
+expect = "The surface is mirrored and meets cleanly in the middle."
+tip = ""
+video_at = "03:02"
+part = 0
+
+[[steps]]
+title = "Thicken into a solid"
+body = "Select the surface, choose Thicken, set 2.5 mm, Preview, then OK."
+menu_path = "Free form > Thicken"
+expect = "A solid shell of the knob."
+tip = ""
+video_at = "04:04"
+part = 0
+
+[[steps]]
+title = "Inspect and export"
+body = "Show the environment map (Stainless steel), then export."
+menu_path = "Analysis > Environment map; Main button > Export"
+expect = "A CAD file of the knob."
+tip = ""
+video_at = "04:21"
+part = 0
+
+[[steps]]
+title = "Load the Tool example"
+body = "Open the Tool example. It is already aligned."
+menu_path = "Help > Examples > Tool"
+expect = "The tool scan appears."
+tip = ""
+video_at = "00:22"
+part = 1
+
+[[steps]]
+title = "Plan the hybrid model"
+body = "Make the main body as an extruded sketch, then cut the freeform pocket with an auto surface and trim."
+menu_path = ""
+expect = "You know which part is CAD and which is freeform."
+tip = ""
+video_at = "00:39"
+part = 1
+
+[[steps]]
+title = "Sketch the main profile"
+body = "Create a 2D sketch at a useful height. In Extract Primitives turn auto fillet off and fit the main lines, including the short tangent lines at each fillet."
+menu_path = "2D Sketch; Extract Primitives > Fit line"
+expect = "The outline is made of straight lines."
+tip = ""
+video_at = "01:04"
+part = 1
+
+[[steps]]
+title = "Join and add fillets"
+body = "Click Back and Auto join; join any leftovers by hand. Hold Ctrl and drag over each corner to add fillets. Click OK."
+menu_path = "Auto join"
+expect = "A closed profile with rounded corners."
+tip = "The software finds the fillet radius from the scan."
+video_at = "02:07"
+part = 1
+
+[[steps]]
+title = "Extrude the body"
+body = "Select the sketch, extrude the top arrow past the mesh and the bottom arrow to the bottom of the scan."
+menu_path = "Extrude"
+expect = "The main solid body."
+tip = ""
+video_at = "03:09"
+part = 1
+
+[[steps]]
+title = "Duplicate the mesh"
+body = "Hide the body. Right-click the mesh, choose Duplicate, then hide the original."
+menu_path = ""
+expect = "A copy of the mesh for the freeform work."
+tip = ""
+video_at = "03:27"
+part = 1
+
+[[steps]]
+title = "Split off the freeform area"
+body = "Extract the top plane with the magic wand. Then use Split mesh with other solid, surface or mesh, with envelope 0.3 mm, Preview and OK."
+menu_path = "Edit scan > Split mesh"
+expect = "The mesh is cut into two parts at the plane."
+tip = ""
+video_at = "04:03"
+part = 1
+
+[[steps]]
+title = "Isolate the freeform part"
+body = "In individual meshes select the freeform part and click Isolate, then hide the plane."
+menu_path = ""
+expect = "Only the pocket area is visible."
+tip = ""
+video_at = "05:29"
+part = 1
+
+[[steps]]
+title = "Auto surface the pocket"
+body = "Run Auto Surface with the highest feature details and Improve holes boundaries on, Preview, then OK."
+menu_path = "Auto Surface"
+expect = "A surface follows the pocket."
+tip = ""
+video_at = "05:55"
+part = 1
+
+[[steps]]
+title = "Extend the edge to the plane"
+body = "Double-click the auto surface, select its whole top edge, and use Offset boundary to surface onto the plane with 0.5 mm extra."
+menu_path = "Offset boundary to surface"
+expect = "The surface reaches just past the plane."
+tip = ""
+video_at = "06:55"
+part = 1
+
+[[steps]]
+title = "Final trim"
+body = "Shift-select all parts, click Trim and click away the unwanted pieces, including the 0.5 mm overlap. Check it reports a solid, then OK."
+menu_path = "Trim"
+expect = "One hybrid solid body."
+tip = ""
+video_at = "08:06"
+part = 1
+
+[[quiz]]
+q = "Why model only half of the knob?"
+choices = ["Symmetry mirrors it, saving work and keeping it even", "To make the file smaller", "Free form cannot do full parts"]
+answer = 0
+
+[[quiz]]
+q = "What is a hybrid model?"
+choices = ["A mix of freeform surfaces and CAD features", "Two copies of the scan", "A mesh with colour"]
+answer = 0
+
+[[quiz]]
+q = "How do you add a new face next to an existing one?"
+choices = ["Drag one of its edges", "Import another mesh", "Press Export"]
+answer = 0

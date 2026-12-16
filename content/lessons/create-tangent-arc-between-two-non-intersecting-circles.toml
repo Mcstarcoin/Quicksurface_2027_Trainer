@@ -13,5 +13,5 @@ video = { youtube_id = "QD5xzgJgleE" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["optimised-position-of-the-end-planar-surfaces-of-extruded-surface"]
+prereqs = []
 status = "stub"

@@ -13,5 +13,5 @@ video = { youtube_id = "8gz4U2Z12gk" }
 tools = []
 samples = ["Bracket2"]
 builtin_example = ""
-prereqs = ["turbine-impeller"]
+prereqs = []
 status = "stub"

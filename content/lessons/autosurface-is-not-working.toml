@@ -13,5 +13,5 @@ video = { youtube_id = "NfeYTpfWdZc" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["selection-with-the-brush-is-not-correct"]
+prereqs = []
 status = "stub"

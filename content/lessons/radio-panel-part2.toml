@@ -13,5 +13,5 @@ video = { youtube_id = "rYf14UrFdkE" }
 tools = []
 samples = ["radio_panel"]
 builtin_example = ""
-prereqs = ["radio-panel-part1"]
+prereqs = []
 status = "stub"

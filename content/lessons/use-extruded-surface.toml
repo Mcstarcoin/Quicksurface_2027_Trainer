@@ -13,5 +13,5 @@ video = { youtube_id = "d-huELNpPRg" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["choosing-the-right-axis-for-Revolved-surface"]
+prereqs = []
 status = "stub"

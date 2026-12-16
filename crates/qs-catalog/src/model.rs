@@ -144,6 +144,26 @@ pub struct Step {
     /// Video timestamp, "mm:ss" or "h:mm:ss"; empty if none.
     #[serde(default)]
     pub video_at: String,
+    /// Index into the lesson's `parts`, from 0. Ignored when the lesson
+    /// has no parts.
+    #[serde(default)]
+    pub part: usize,
+}
+
+/// One official tutorial that a lesson covers, in the lesson as
+/// `[[parts]]`. A lesson that combines several tutorials lists one part
+/// for each, and each step names its part.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Part {
+    pub title: String,
+    pub youtube_id: String,
+    /// The tutorial's page on the official site.
+    #[serde(default)]
+    pub official_url: String,
+    /// Video length in minutes, 0 if not known.
+    #[serde(default)]
+    pub minutes: u32,
 }
 
 /// One multiple-choice question.
@@ -196,6 +216,14 @@ pub struct Lesson {
     /// Optional note about differences in newer QUICKSURFACE versions.
     #[serde(default)]
     pub version_note: String,
+    /// The official tutorials this lesson covers, in order. Empty for a
+    /// lesson made from a single tutorial (`video` and `official_url`).
+    #[serde(default)]
+    pub parts: Vec<Part>,
+    /// Slugs of older lessons merged into this one, so earlier progress
+    /// carries over.
+    #[serde(default)]
+    pub replaces: Vec<String>,
     #[serde(default)]
     pub steps: Vec<Step>,
     #[serde(default)]
@@ -206,6 +234,29 @@ impl Lesson {
     /// The YouTube URL of the lesson video, starting at `at` if given.
     pub fn video_url(&self, at: Option<&str>) -> String {
         self.video.url(at)
+    }
+
+    /// The YouTube id of the video a step belongs to: its part's video, or
+    /// the lesson video when the lesson has no parts.
+    pub fn step_youtube_id(&self, step: &Step) -> &str {
+        match self.parts.get(step.part) {
+            Some(p) if !self.parts.is_empty() => &p.youtube_id,
+            _ => &self.video.youtube_id,
+        }
+    }
+
+    /// The part a step belongs to, if the lesson has parts.
+    pub fn step_part(&self, step: &Step) -> Option<&Part> {
+        self.parts.get(step.part)
+    }
+
+    /// The YouTube URL for a step, at its timestamp.
+    pub fn step_video_url(&self, step: &Step) -> String {
+        let at = (!step.video_at.is_empty()).then_some(step.video_at.as_str());
+        Video {
+            youtube_id: self.step_youtube_id(step).to_string(),
+        }
+        .url(at)
     }
 
     pub fn has_files(&self) -> bool {

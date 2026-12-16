@@ -1,0 +1,229 @@
+slug = "clean-up-a-scan"
+title = "Clean up a scan"
+module = "mesh-editing"
+site_group = "Mesh editing"
+order = 24
+minutes = 16
+difficulty = "beginner"
+summary = "Reduce polygons, edit the mesh and remove floating outliers."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=polygon-reduction"
+video = { youtube_id = "jWHzv-AHzb8" }
+tools = ["Properties", "Reduce polygons", "Deviation of original mesh", "Edit scan", "Magic wand", "Brush", "Delete", "Smooth", "Invert", "Isolate", "Grow/Shrink", "Rectangle selection", "Circle selection", "Wireframe", "Individual meshes", "Remove by area", "Measure", "Leave selected only"]
+samples = []
+builtin_example = ""
+prereqs = []
+replaces = ["polygon-reduction", "edit-individual-meshes", "remove-floating-outliers-from-the-mesh"]
+status = "draft"
+
+[[parts]]
+title = "Polygon reduction"
+youtube_id = "jWHzv-AHzb8"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=polygon-reduction"
+minutes = 4
+
+[[parts]]
+title = "Edit individual meshes"
+youtube_id = "3630NErVasg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=edit-individual-meshes"
+minutes = 7
+
+[[parts]]
+title = "Remove floating outliers from the mesh"
+youtube_id = "TP5-B7m_yaw"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=remove-floating-outliers-from-the-mesh"
+minutes = 5
+
+[[steps]]
+title = "Check the triangle count"
+body = "Right-click the mesh and open Properties."
+menu_path = "Right-click > Properties"
+expect = "The video's scan has about 6 million triangles."
+tip = "Large meshes load fine but can slow a weaker PC."
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Open Reduce polygons"
+body = "Select the reference mesh, then choose Reduce polygons."
+menu_path = "Scan data > Reduce polygons"
+expect = "The dialog shows the current triangle count."
+tip = ""
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Set a target"
+body = "Type a percentage (50%) or a target triangle count."
+menu_path = "Reduce polygons > Target"
+expect = "The dialog shows the resulting count (about 3 million)."
+tip = ""
+video_at = "01:00"
+part = 0
+
+[[steps]]
+title = "Preview"
+body = "Press Preview and wait; the dialog may vanish while it works."
+menu_path = "Reduce polygons > Preview"
+expect = "A preview of the decimated mesh."
+tip = ""
+video_at = "01:30"
+part = 0
+
+[[steps]]
+title = "Check the deviation"
+body = "Click Deviation of original mesh and set a tolerance (30 microns, then 10)."
+menu_path = "Reduce polygons > Deviation"
+expect = "A colour map and a % of points within tolerance (99% at 30 µm)."
+tip = "Retry with other numbers until you are happy."
+video_at = "02:00"
+part = 0
+
+[[steps]]
+title = "Keep the original"
+body = "Press OK, answer No to replacing, and pick Keep the original mesh."
+menu_path = "Reduce polygons > OK"
+expect = "Two meshes in the tree: the 6M original and the 3M copy."
+tip = "Hide the original and save both."
+video_at = "03:00"
+part = 0
+
+[[steps]]
+title = "Start editing the mesh"
+body = "Select the mesh in the tree (or click it on screen), right-click and choose Edit."
+menu_path = "Right-click > Edit"
+expect = "Selection tools appear and the mesh edges are shown so holes stand out."
+tip = ""
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Select areas"
+body = "Use the magic wand with its sensitivity slider or paint with the brush. Hold Alt to unselect."
+menu_path = "Edit scan > Magic wand / Brush"
+expect = "Selected triangles are highlighted and a quick dialog pops up."
+tip = "You can switch the quick dialog off."
+video_at = "01:30"
+part = 1
+
+[[steps]]
+title = "Delete and undo"
+body = "Press Delete on a selection; Ctrl+Z or right-click > Undo brings it back."
+menu_path = "Quick dialog > Delete"
+expect = "Unwanted triangles are removed."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Smooth a noisy patch"
+body = "Paint an area and press Smooth."
+menu_path = "Quick dialog > Smooth"
+expect = "The noise in that patch is reduced."
+tip = ""
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "Focus on an area"
+body = "Use Invert, Isolate (hide everything else) or Hide selected; Show hidden brings things back."
+menu_path = "Quick dialog > Invert / Isolate / Hide"
+expect = "Only the region you care about is visible."
+tip = "Very handy on big scans."
+video_at = "03:30"
+part = 1
+
+[[steps]]
+title = "Grow or shrink"
+body = "Enlarge or shrink the current selection for precision."
+menu_path = "Quick dialog > Enlarge / Shrink"
+expect = "The selection border moves by one ring of triangles."
+tip = ""
+video_at = "04:00"
+part = 1
+
+[[steps]]
+title = "Rectangle and circle selection"
+body = "In top view drag a rectangle, or hold the mouse and trace a circle around a hole."
+menu_path = "Edit scan > Rectangle / Circle selection"
+expect = "Everything inside is selected."
+tip = "Circle selection suits cylinders and holes."
+video_at = "04:30"
+part = 1
+
+[[steps]]
+title = "Check the structure"
+body = "Turn on the mesh wireframe, and read the counts of individual meshes and holes."
+menu_path = "Edit scan > Wireframe"
+expect = "The video shows 87 individual meshes; aim for 1 mesh and 0 holes for printing."
+tip = "The next lessons fix these."
+video_at = "05:30"
+part = 1
+
+[[steps]]
+title = "Open individual meshes"
+body = "Edit the mesh and look at the count: 20 individual meshes in the video. Enter the individual meshes mode."
+menu_path = "Edit scan > Individual meshes"
+expect = "A control panel for the separate pieces opens."
+tip = "An individual mesh is a group of connected triangles."
+video_at = "00:00"
+part = 2
+
+[[steps]]
+title = "Step through the pieces"
+body = "Use the left and right buttons to jump from one piece to the next."
+menu_path = "Individual meshes > Next / Previous"
+expect = "Each piece is shown in its own colour, even ones you could not see."
+tip = ""
+video_at = "00:30"
+part = 2
+
+[[steps]]
+title = "Delete single pieces"
+body = "Click a piece and press Delete in the quick dialog."
+menu_path = "Quick dialog > Delete"
+expect = "That floating piece is gone."
+tip = ""
+video_at = "01:30"
+part = 2
+
+[[steps]]
+title = "Measure a size"
+body = "Use Measure: hold the left button and drag a circle to judge sizes."
+menu_path = "Individual meshes > Measure"
+expect = "You get an idea of a sensible area limit."
+tip = "Clicking a piece also shows its surface area."
+video_at = "03:00"
+part = 2
+
+[[steps]]
+title = "Remove all small pieces"
+body = "Type an area limit (0.1 mm² in the video) and press Remove."
+menu_path = "Individual meshes > Remove"
+expect = "Every piece smaller than that is deleted; only a few remain."
+tip = "Undo if you went too far."
+video_at = "02:30"
+part = 2
+
+[[steps]]
+title = "Keep only the main mesh"
+body = "Click the largest mesh and choose Leave selected only."
+menu_path = "Quick dialog > Leave selected only"
+expect = "Exactly one individual mesh remains."
+tip = "Holes are next."
+video_at = "03:30"
+part = 2
+
+[[quiz]]
+q = "How do you judge if a reduction kept enough detail?"
+choices = ["Count the triangles by eye", "Use Deviation of original mesh and check the % within tolerance", "Look at the file name"]
+answer = 1
+
+[[quiz]]
+q = "How do you unselect while painting?"
+choices = ["Hold Shift and paint", "Press Delete", "Hold Alt and paint"]
+answer = 2
+
+[[quiz]]
+q = "What does Remove with an area of 0.1 mm² do?"
+choices = ["Fills holes smaller than 0.1 mm²", "Smooths the whole mesh", "Deletes every separate piece smaller than 0.1 mm²"]
+answer = 2

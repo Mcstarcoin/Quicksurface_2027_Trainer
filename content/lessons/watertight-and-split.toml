@@ -1,0 +1,348 @@
+slug = "watertight-and-split"
+title = "Watertight meshes and splitting"
+module = "mesh-editing"
+site_group = "Mesh editing"
+order = 27
+minutes = 40
+difficulty = "intermediate"
+summary = "Fill holes, split meshes with surfaces or 3D sketches and repair boundaries."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fill-mesh-holes"
+video = { youtube_id = "_ZFGkAfAQpo" }
+tools = ["Edit scan", "Holes", "Fill holes", "Measure", "Expand selected hole", "Fill semi-hole", "Bridge", "Smooth boundary", "Split mesh", "Extruded surface", "Auto Surface", "Circle selection", "3D sketch", "Modify curves", "Duplicate", "Individual meshes", "Edit boundaries", "Anchor points", "Mirror mesh", "Merge", "Construct plane", "Zip boundaries"]
+samples = []
+builtin_example = "Help > Examples > Free form shape (last example)"
+prereqs = ["clean-up-a-scan"]
+replaces = ["fill-mesh-holes", "split-mesh", "split-mesh-3dsketch", "boundary-edit"]
+status = "draft"
+
+[[parts]]
+title = "Fill mesh holes"
+youtube_id = "_ZFGkAfAQpo"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fill-mesh-holes"
+minutes = 12
+
+[[parts]]
+title = "Split mesh"
+youtube_id = "NMjB6p5T5aQ"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=split-mesh"
+minutes = 9
+
+[[parts]]
+title = "Split mesh with 3D sketch"
+youtube_id = "2NTG7WzRr04"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=split-mesh-3dsketch"
+minutes = 8
+
+[[parts]]
+title = "Boundary edit"
+youtube_id = "ishEEaGDgDk"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=boundary-edit"
+minutes = 11
+
+[[steps]]
+title = "Count the holes"
+body = "Edit the mesh and read the Holes count (47 in the video). Your goal for an open surface is 1 hole (the open bottom)."
+menu_path = "Edit scan > Holes"
+expect = "You know how many holes to fix."
+tip = ""
+video_at = "00:00"
+part = 0
+
+[[steps]]
+title = "Step through holes"
+body = "Enter Fill holes mode and use Next / Previous."
+menu_path = "Holes > Fill holes > Next"
+expect = "Each hole is highlighted with a quick dialog."
+tip = ""
+video_at = "00:30"
+part = 0
+
+[[steps]]
+title = "Fill one hole"
+body = "Press Fill selected hole, or just double-click a highlighted hole."
+menu_path = "Quick dialog > Fill"
+expect = "The hole is patched."
+tip = ""
+video_at = "01:30"
+part = 0
+
+[[steps]]
+title = "Batch-fill the small ones"
+body = "Measure a typical small hole, set a size (1 mm), and fill every hole smaller than that."
+menu_path = "Fill holes > Measure, Fill all below"
+expect = "Only the big holes remain (10 in the video)."
+tip = "Leaves big holes for careful work."
+video_at = "02:30"
+part = 0
+
+[[steps]]
+title = "Clean a messy rim"
+body = "Press Expand selected hole once or twice to trim ragged triangles around it before filling."
+menu_path = "Quick dialog > Expand"
+expect = "A clean boundary that fills smoothly."
+tip = ""
+video_at = "03:30"
+part = 0
+
+[[steps]]
+title = "Pick the algorithm"
+body = "Auto uses tangent filling under 40 edges and curvature-based above; force one if the patch looks wobbly."
+menu_path = "Fill holes > Algorithm"
+expect = "A smooth patch."
+tip = "Undo and experiment."
+video_at = "04:00"
+part = 0
+
+[[steps]]
+title = "Fill a semi-hole"
+body = "Switch to Fill semi-hole (or hold Ctrl), pick first and last point, then click the side to fill."
+menu_path = "Holes > Fill semi-hole"
+expect = "Part of a big hole is closed, step by step."
+tip = ""
+video_at = "06:30"
+part = 0
+
+[[steps]]
+title = "Bridge across a gap"
+body = "Switch to Bridge (or hold Shift) and pick two points to join, on two holes or across one."
+menu_path = "Holes > Bridge"
+expect = "A strip connects the two sides, splitting the hole."
+tip = ""
+video_at = "09:30"
+part = 0
+
+[[steps]]
+title = "Smooth the boundary"
+body = "On the remaining open edge, use Smooth boundary for a cleaner rim."
+menu_path = "Quick dialog > Smooth boundary"
+expect = "A smoother border."
+tip = ""
+video_at = "08:30"
+part = 0
+
+[[steps]]
+title = "Make a cutting surface"
+body = "Draw a sketch and extrude a surface that passes through the ragged edge of the mesh."
+menu_path = "2D sketch > Extrude"
+expect = "A surface cuts through the scan where you want a clean border."
+tip = "Any QUICKSURFACE surface works: extrude, revolve, even free form."
+video_at = "00:30"
+part = 1
+
+[[steps]]
+title = "Split the mesh"
+body = "Edit the mesh, choose Split mesh, pick the surface body, Preview, then OK."
+menu_path = "Edit scan > Split mesh"
+expect = "The mesh is split into two coloured pieces."
+tip = ""
+video_at = "01:00"
+part = 1
+
+[[steps]]
+title = "Keep the part you need"
+body = "In Individual meshes, select the main piece and Leave selected only."
+menu_path = "Individual meshes > Leave selected only"
+expect = "One mesh with a clean edge and one hole."
+tip = ""
+video_at = "02:00"
+part = 1
+
+[[steps]]
+title = "Tidy corners"
+body = "In Fill holes hold Ctrl to fill tiny semi-holes at the corners."
+menu_path = "Holes > Fill semi-hole"
+expect = "A continuous, sharp boundary."
+tip = ""
+video_at = "02:30"
+part = 1
+
+[[steps]]
+title = "Auto surface it"
+body = "Run Auto Surface with default options and Preview."
+menu_path = "Auto Surface"
+expect = "A surface with a crisp border, despite noise."
+tip = ""
+video_at = "03:00"
+part = 1
+
+[[steps]]
+title = "De-feature a bad hole"
+body = "On a printable scan, circle-select the poorly scanned hole area, delete it and fill the hole."
+menu_path = "Edit scan > Circle selection, Fill holes"
+expect = "The mesh is closed with no hole there."
+tip = "Expand the hole first for a better patch."
+video_at = "05:00"
+part = 1
+
+[[steps]]
+title = "Cut an exact hole"
+body = "Split mesh with an analytic cylinder set to Cut."
+menu_path = "Edit scan > Split mesh > Cut"
+expect = "A perfect, exact hole through a still-printable mesh."
+tip = "Combine adds the cylinder instead."
+video_at = "06:00"
+part = 1
+
+[[steps]]
+title = "Draw a 3D curve on the mesh"
+body = "Open the free form example, choose 3D sketch, click points on the mesh and double-click to finish; add a connected curve."
+menu_path = "Surfacing > 3D sketch > Add curve"
+expect = "A closed loop around the area you want to keep."
+tip = "Modify curves lets you drag it into place."
+video_at = "00:30"
+part = 2
+
+[[steps]]
+title = "Duplicate the mesh"
+body = "Duplicate the mesh so you keep a backup, then edit the copy."
+menu_path = "Right-click > Duplicate, Edit scan"
+expect = "You are editing the copy."
+tip = ""
+video_at = "01:00"
+part = 2
+
+[[steps]]
+title = "Split with the 3D sketch"
+body = "Choose Split mesh and make sure the 3D sketch is selected."
+menu_path = "Edit scan > Split mesh"
+expect = "A trimmer (a surface normal to the mesh along the curve) appears."
+tip = "Clicking empty space drops the selection."
+video_at = "01:30"
+part = 2
+
+[[steps]]
+title = "Set the depth and preview"
+body = "Set the offset so the trimmer goes fully through the mesh, then Preview."
+menu_path = "Split mesh > Offset, Preview"
+expect = "Coloured pieces show a clean cut."
+tip = "Too small (1 mm) and the cut fails in places."
+video_at = "02:30"
+part = 2
+
+[[steps]]
+title = "Mind the normals"
+body = "Place the curve where the mesh normals point the way you want; near fillets put it just above the fillet."
+menu_path = "3D sketch > Modify curves"
+expect = "The trimmer follows the curve without twisting."
+tip = ""
+video_at = "03:30"
+part = 2
+
+[[steps]]
+title = "Keep the piece you need"
+body = "In Individual meshes pick the piece and remove everything else."
+menu_path = "Individual meshes > Leave selected only"
+expect = "One clean mesh."
+tip = ""
+video_at = "05:00"
+part = 2
+
+[[steps]]
+title = "Prepare for auto surfacing"
+body = "Fill small holes by size, delete and refill messy patches, and smooth the outer boundary."
+menu_path = "Fill holes, Smooth boundary"
+expect = "A smooth mesh with a clean border."
+tip = "Auto free form needs a very clean mesh."
+video_at = "05:30"
+part = 2
+
+[[steps]]
+title = "Run Auto Surface"
+body = "Run automatic free form and Preview."
+menu_path = "Auto Surface"
+expect = "A surface in under a minute. Repair and rerun if needed."
+tip = ""
+video_at = "06:30"
+part = 2
+
+[[steps]]
+title = "Open boundary editing"
+body = "Select the mesh, Edit scan, then Edit boundaries."
+menu_path = "Edit scan > Edit boundaries"
+expect = "A control panel and quick dialog to step through boundaries."
+tip = ""
+video_at = "00:30"
+part = 3
+
+[[steps]]
+title = "Smooth a boundary"
+body = "Pick a boundary and press Smooth boundary (or double-click it)."
+menu_path = "Edit boundaries > Smooth"
+expect = "The ragged edge becomes smooth."
+tip = "Smooth strength controls how much."
+video_at = "01:00"
+part = 3
+
+[[steps]]
+title = "Add anchor points"
+body = "Switch to Anchor point mode, or hold Ctrl in select mode, and click corners you want fixed."
+menu_path = "Edit boundaries > Anchor points"
+expect = "Pen markers split the boundary into sub-boundaries."
+tip = "Drag an anchor away to delete it."
+video_at = "02:00"
+part = 3
+
+[[steps]]
+title = "Smooth one sub-boundary"
+body = "Hover and pick just one section between anchors, then smooth it."
+menu_path = "Edit boundaries > Smooth"
+expect = "Only that section changes; corners stay put."
+tip = "Try it on Help > Examples > Arm."
+video_at = "03:00"
+part = 3
+
+[[steps]]
+title = "Mirror and merge"
+body = "Mirror the aligned mesh about XY with Keep original, then Ctrl-select both and Merge."
+menu_path = "Scan data > Mirror, Right-click > Merge"
+expect = "One mesh, but the halves are not connected at the seam."
+tip = ""
+video_at = "04:30"
+part = 3
+
+[[steps]]
+title = "Trim the seam"
+body = "Construct an XY plane bigger than the part, then Split mesh with Envelope 0.5 mm."
+menu_path = "Construct > Plane, Edit scan > Split mesh"
+expect = "A clean gap on both sides of the plane."
+tip = ""
+video_at = "06:00"
+part = 3
+
+[[steps]]
+title = "Zip the boundaries"
+body = "In Edit boundaries choose Zip, click the first boundary then the second."
+menu_path = "Edit boundaries > Zip"
+expect = "The gap is closed: 1 mesh, 0 holes."
+tip = ""
+video_at = "08:00"
+part = 3
+
+[[steps]]
+title = "Zip with anchors"
+body = "When edges don't match, add anchor points on both sides and zip sub-boundary to sub-boundary."
+menu_path = "Edit boundaries > Anchor points, Zip"
+expect = "Controlled connections."
+tip = "Keep the gap small; zip just joins the edges."
+video_at = "09:00"
+part = 3
+
+[[quiz]]
+q = "When Auto is on, which algorithm fills a hole with fewer than 40 edges?"
+choices = ["Tangent based", "Curvature based", "None"]
+answer = 0
+
+[[quiz]]
+q = "What can you use to split a mesh?"
+choices = ["Only planes", "Only sketches", "Any surface body made in QUICKSURFACE"]
+answer = 2
+
+[[quiz]]
+q = "What is a trimmer in Split mesh with a 3D sketch?"
+choices = ["A new mesh", "A surface built along the curve, normal to the mesh, used to cut", "A sketch constraint"]
+answer = 1
+
+[[quiz]]
+q = "What do anchor points do in boundary editing?"
+choices = ["Delete triangles", "Split a boundary into sections that can be smoothed or zipped separately", "Add holes"]
+answer = 1

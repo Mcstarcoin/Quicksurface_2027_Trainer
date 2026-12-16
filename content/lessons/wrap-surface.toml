@@ -13,5 +13,5 @@ video = { youtube_id = "21FBU7HicnI" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["crease-edges"]
+prereqs = []
 status = "stub"

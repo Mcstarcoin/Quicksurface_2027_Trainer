@@ -13,5 +13,5 @@ video = { youtube_id = "jRUqmwagOoo" }
 tools = []
 samples = ["plasticcap2"]
 builtin_example = ""
-prereqs = ["intermediate-course-2"]
+prereqs = []
 status = "stub"

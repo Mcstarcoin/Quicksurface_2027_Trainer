@@ -13,5 +13,5 @@ video = { youtube_id = "Xp9CGjrJfYA" }
 tools = []
 samples = ["coolant_outlet_flange"]
 builtin_example = ""
-prereqs = ["hybrid-modelling"]
+prereqs = []
 status = "stub"

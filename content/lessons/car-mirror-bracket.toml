@@ -13,5 +13,5 @@ video = { youtube_id = "9F-IIE--EwI" }
 tools = []
 samples = ["carmirrorbracket"]
 builtin_example = ""
-prereqs = ["hydraulic_component"]
+prereqs = []
 status = "stub"

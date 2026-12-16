@@ -13,5 +13,5 @@ video = { youtube_id = "6r-PE8TBEyQ" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["offset-free-form-surface-by-other-primitives"]
+prereqs = []
 status = "stub"

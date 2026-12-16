@@ -13,5 +13,5 @@ video = { youtube_id = "KqRt4-hKSUw" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["extrude-3D-sketch"]
+prereqs = []
 status = "stub"

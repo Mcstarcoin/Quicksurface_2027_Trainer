@@ -1,0 +1,451 @@
+slug = "primitives"
+title = "Primitives"
+module = "basics"
+site_group = "Basics"
+order = 10
+minutes = 30
+difficulty = "beginner"
+summary = "Extract, constrain, edit and construct planes, cylinders and other primitives, plus symmetry planes, fit surfaces and reference geometry."
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extract-primitives"
+video = { youtube_id = "AO-PfFuymxg" }
+tools = ["Extract Primitives", "Magic wand", "Freehand selection", "Deviation analysis", "Isolate", "Auto constrain", "Primitive handles", "Construct", "Lock", "Align to world axis", "Edit scan", "Symmetry plane", "Align by coordinate system", "Align interactive", "Fit Surface", "Mesh selection", "Deviation inspection", "Trim", "Reference line", "Reference point"]
+samples = []
+builtin_example = "Help > Examples > Basic part; Help > Examples > Aerosol knob; Help > Examples > Impeller"
+prereqs = ["the-workspace"]
+replaces = ["extract-primitives", "auto-constrain-primitives", "edit-and-construct-primitives", "symmetry-plane", "fit-surface", "reference-geometries"]
+status = "draft"
+
+[[parts]]
+title = "Extract primitives"
+youtube_id = "AO-PfFuymxg"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=extract-primitives"
+minutes = 6
+
+[[parts]]
+title = "Auto constrain primitives"
+youtube_id = "DFbI9UJvLo8"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=auto-constrain-primitives"
+minutes = 2
+
+[[parts]]
+title = "Edit and construct primitives"
+youtube_id = "epncIW8wprI"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=edit-and-construct-primitives"
+minutes = 8
+
+[[parts]]
+title = "Symmetry Plane"
+youtube_id = "_iK8S8m7t2s"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=symmetry-plane"
+minutes = 3
+
+[[parts]]
+title = "Fit Surface"
+youtube_id = "yWB7zbiqSAQ"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=fit-surface"
+minutes = 5
+
+[[parts]]
+title = "Reference geometries"
+youtube_id = "7vQKmMHtUxk"
+official_url = "https://www.quicksurface.com/?p=quicksurface8_tutorials&topic=reference-geometries"
+minutes = 6
+
+[[steps]]
+title = "Load the Basic part"
+body = "Open the Basic part example."
+menu_path = "Help > Examples > Basic part"
+expect = "The part scan appears."
+tip = "Primitives are what you use to align the scan in space."
+video_at = "00:06"
+part = 0
+
+[[steps]]
+title = "Open Extract Primitives"
+body = "Start Extract Primitives from the main toolbar."
+menu_path = "Extract Primitives"
+expect = "The selection tools and primitive types are shown."
+tip = ""
+video_at = "00:38"
+part = 0
+
+[[steps]]
+title = "Select a flat face with the magic wand"
+body = "Click the face and raise the angle tolerance slider until the whole face is covered."
+menu_path = "Extract Primitives > Magic wand"
+expect = "The face is highlighted up to its edges."
+tip = ""
+video_at = "00:46"
+part = 0
+
+[[steps]]
+title = "Fit a plane"
+body = "Click the plane type, then Create and stay."
+menu_path = ""
+expect = "A best-fit plane is created and the tool stays open."
+tip = ""
+video_at = "01:19"
+part = 0
+
+[[steps]]
+title = "Fit a cylinder"
+body = "Magic-wand the curved area and choose cylinder. Use the freehand tool for awkward areas."
+menu_path = ""
+expect = "A cylinder is created."
+tip = ""
+video_at = "01:36"
+part = 0
+
+[[steps]]
+title = "Check the fit"
+body = "Turn on the analysis tool to see the deviation map of each primitive."
+menu_path = ""
+expect = "Colours show noise and any tilt."
+tip = "Real parts usually need exact parallel or perpendicular faces; that is the next lessons."
+video_at = "01:58"
+part = 0
+
+[[steps]]
+title = "Learn the other selection tools"
+body = "Try the paintbrush, rectangle and pen tools, plus expand and shrink, and Isolate to hide what you do not need."
+menu_path = ""
+expect = "You can pick the best tool for each area."
+tip = ""
+video_at = "03:12"
+part = 0
+
+[[steps]]
+title = "Fit a sphere and a cone"
+body = "On the practice project, fit a sphere and a cylinder with the magic wand, and a cone with the freehand tool, checking each one."
+menu_path = ""
+expect = "Three more primitives are created."
+tip = ""
+video_at = "04:32"
+part = 0
+
+[[steps]]
+title = "Extract a first primitive"
+body = "Open Extract Primitives, select the geometry and fit it, then Create and stay."
+menu_path = "Extract Primitives"
+expect = "One primitive is created."
+tip = ""
+video_at = "00:04"
+part = 1
+
+[[steps]]
+title = "Turn on auto constrain"
+body = "Select the second area (a plane) and switch on Auto constrain."
+menu_path = "Extract Primitives > Auto constrain"
+expect = "The new primitive snaps to the nearest axis, or parallel or perpendicular to others."
+tip = ""
+video_at = "00:35"
+part = 1
+
+[[steps]]
+title = "Check it"
+body = "Turn on the analysis and the coordinate system to confirm the snap."
+menu_path = ""
+expect = "The plane lines up with the axis."
+tip = ""
+video_at = "00:52"
+part = 1
+
+[[steps]]
+title = "Set the tolerances"
+body = "The angle slider (0.5° in the video) and the coincident distance decide when a constraint is applied."
+menu_path = ""
+expect = "Only near-matches are snapped."
+tip = ""
+video_at = "01:01"
+part = 1
+
+[[steps]]
+title = "Choose a constraint by hand"
+body = "Override where it snaps, for example make it perpendicular to the first plane, then click Create."
+menu_path = ""
+expect = "The two primitives are exactly perpendicular."
+tip = ""
+video_at = "01:23"
+part = 1
+
+[[steps]]
+title = "Extract a plane and a cylinder"
+body = "Fit a plane and a cylinder on the Basic part."
+menu_path = "Extract Primitives"
+expect = "Both are listed."
+tip = ""
+video_at = "00:11"
+part = 2
+
+[[steps]]
+title = "Edit with handles"
+body = "Click a primitive and drag its arrows to resize it. Planes also have rotate and offset controls."
+menu_path = ""
+expect = "The primitive changes size or position."
+tip = ""
+video_at = "00:38"
+part = 2
+
+[[steps]]
+title = "Construct a plane"
+body = "Open Construct and add a plane. Start from a standard plane, or from another plane."
+menu_path = "Construct > Plane"
+expect = "A new plane appears."
+tip = ""
+video_at = "01:19"
+part = 2
+
+[[steps]]
+title = "Offset and tilt it"
+body = "Type an offset (150 mm in the video), then tilt it 45° and rotate it 15° the other way. Apply."
+menu_path = ""
+expect = "A plane at an exact distance and angle."
+tip = ""
+video_at = "02:09"
+part = 2
+
+[[steps]]
+title = "Middle or perpendicular planes"
+body = "Use Constructed to make a mid-plane between two planes, or a plane perpendicular to a cylinder."
+menu_path = "Construct > Plane"
+expect = "New planes built from references."
+tip = ""
+video_at = "03:08"
+part = 2
+
+[[steps]]
+title = "Edit and lock"
+body = "Double-click a primitive (or right-click > Edit) to change it. Lock it so it cannot be dragged by accident."
+menu_path = ""
+expect = "A locked plane can resize but not move."
+tip = ""
+video_at = "03:48"
+part = 2
+
+[[steps]]
+title = "Align a plane to the world axis"
+body = "In the edit dialog choose Align to world axis, then OK."
+menu_path = ""
+expect = "The plane is square in the standard views."
+tip = ""
+video_at = "04:53"
+part = 2
+
+[[steps]]
+title = "Construct cylinders, cones and spheres"
+body = "Make a cylinder coincident with another and type a radius (50 in the video). Tick closed or solid for Boolean work. Cones and spheres work the same way."
+menu_path = "Construct > Cylinder"
+expect = "A related cylinder that follows the first one."
+tip = ""
+video_at = "05:30"
+part = 2
+
+[[steps]]
+title = "Hide the non-symmetric scan"
+body = "In Edit scan, paint over areas that are not part of the symmetric shape and hide them."
+menu_path = "Edit scan > Paintbrush"
+expect = "Only the symmetric part is visible."
+tip = ""
+video_at = "00:25"
+part = 3
+
+[[steps]]
+title = "Draw a first guess"
+body = "Roughly face the symmetry, then choose Symmetry plane, Define interactive, and draw a line of symmetry."
+menu_path = "Construct > Symmetry plane"
+expect = "The mesh is reflected across your line."
+tip = ""
+video_at = "00:47"
+part = 3
+
+[[steps]]
+title = "Check with analysis"
+body = "Turn on analysis to see how well the halves match."
+menu_path = ""
+expect = "Colours show the mismatch."
+tip = ""
+video_at = "00:56"
+part = 3
+
+[[steps]]
+title = "Rebuild for best fit"
+body = "Click Rebuild so the software finds the best-fit plane. Fine-tune with the rotate and move tools and the drag strength slider."
+menu_path = ""
+expect = "Mostly green colours."
+tip = ""
+video_at = "01:12"
+part = 3
+
+[[steps]]
+title = "Create the plane"
+body = "Click Create."
+menu_path = ""
+expect = "The symmetry plane is in the tree."
+tip = ""
+video_at = "01:36"
+part = 3
+
+[[steps]]
+title = "Align to it"
+body = "Use Align by coordinate system on the mesh, Apply and close. Adjust with the Alt key, then Align interactive > As current view."
+menu_path = "Align > Align by coordinate system; Align > Align interactive"
+expect = "The mesh is aligned to the symmetry plane."
+tip = ""
+video_at = "01:47"
+part = 3
+
+[[steps]]
+title = "Select the area"
+body = "Load the Impeller example and select the area to surface. It need not be exact; refine with the brush."
+menu_path = "Help > Examples > Impeller"
+expect = "The area is highlighted."
+tip = ""
+video_at = "00:18"
+part = 4
+
+[[steps]]
+title = "Fit the surface"
+body = "Press Fit Surface."
+menu_path = "Fit Surface"
+expect = "A surface starts from the nearest plane with 10 × 10 control points."
+tip = ""
+video_at = "00:41"
+part = 4
+
+[[steps]]
+title = "Raise the control points"
+body = "Increase U and V (20 in the video) and watch the deviation in inspection mode."
+menu_path = ""
+expect = "The surface follows the scan more closely."
+tip = "Turn inspection off to see the shape itself."
+video_at = "01:03"
+part = 4
+
+[[steps]]
+title = "Choose the orientation"
+body = "Keep the selection-based orientation, or align it to the world coordinate system."
+menu_path = ""
+expect = "The surface grid follows your choice."
+tip = ""
+video_at = "01:43"
+part = 4
+
+[[steps]]
+title = "Set smoothness"
+body = "Use the smoothness slider. Smoother means more deviation from the scan."
+menu_path = ""
+expect = "A balance between smoothness and accuracy."
+tip = ""
+video_at = "02:14"
+part = 4
+
+[[steps]]
+title = "Use Auto"
+body = "Set a target tolerance (50 microns in the video) and press Auto. It raises control points until 95% of points fit."
+menu_path = ""
+expect = "The fit stops when the tolerance is met (19 × 19 in the video)."
+tip = "Do not aim too tight; noisy scans hit the 50 × 50 maximum."
+video_at = "02:46"
+part = 4
+
+[[steps]]
+title = "Accept and trim"
+body = "Press OK, then trim it with other surfaces like any surface."
+menu_path = "Trim"
+expect = "A trimmed surface for further modelling."
+tip = ""
+video_at = "04:35"
+part = 4
+
+[[steps]]
+title = "Find the commands"
+body = "Reference line and reference point are in the primitives menu or under construct primitives."
+menu_path = "Primitives > Reference line; Primitives > Reference point"
+expect = "You can start either command."
+tip = ""
+video_at = "00:13"
+part = 5
+
+[[steps]]
+title = "Pick a line mode"
+body = "Choose Typed (enter start and end), Constructed (from primitives) or Average."
+menu_path = ""
+expect = "The line options are shown."
+tip = ""
+video_at = "00:52"
+part = 5
+
+[[steps]]
+title = "Line from two planes"
+body = "In Constructed mode pick two planes."
+menu_path = ""
+expect = "A line on their intersection."
+tip = ""
+video_at = "01:30"
+part = 5
+
+[[steps]]
+title = "Line from a plane and a cylinder"
+body = "Pick a plane then a cylinder: its axis is projected onto the plane."
+menu_path = ""
+expect = "A projected axis line."
+tip = "Reference lines update if the primitives move."
+video_at = "02:09"
+part = 5
+
+[[steps]]
+title = "Average line"
+body = "Use Average and pick several cylinders to get one averaged axis."
+menu_path = ""
+expect = "A more accurate axis line."
+tip = ""
+video_at = "03:02"
+part = 5
+
+[[steps]]
+title = "Point from a line and a plane"
+body = "Create a reference point in Constructed mode and pick a line and a plane."
+menu_path = ""
+expect = "A point at their intersection."
+tip = "Two parallel lines give no point."
+video_at = "04:13"
+part = 5
+
+[[steps]]
+title = "Point from three planes"
+body = "Pick three planes."
+menu_path = ""
+expect = "A point where all three meet."
+tip = "Use points and lines later to build a coordinate system."
+video_at = "05:13"
+part = 5
+
+[[quiz]]
+q = "Which tool selects a whole face based on curvature?"
+choices = ["Magic wand", "Rectangle", "Export"]
+answer = 0
+
+[[quiz]]
+q = "What does auto constrain do?"
+choices = ["Snaps primitives to axes or makes them parallel or perpendicular to others", "Fills holes", "Exports the part"]
+answer = 0
+
+[[quiz]]
+q = "How do you open the edit dialog of a primitive?"
+choices = ["Double-click it or right-click > Edit", "Press Export", "Reload the mesh"]
+answer = 0
+
+[[quiz]]
+q = "What does Rebuild do?"
+choices = ["Finds the best-fit symmetry plane", "Deletes the plane", "Exports the mesh"]
+answer = 0
+
+[[quiz]]
+q = "What does Fit Surface make?"
+choices = ["A smooth surface that approximates the mesh", "A plane", "A sketch"]
+answer = 0
+
+[[quiz]]
+q = "Two planes in Constructed mode give you..."
+choices = ["A line", "A sphere", "A mesh"]
+answer = 0

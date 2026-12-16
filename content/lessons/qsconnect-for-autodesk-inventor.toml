@@ -13,5 +13,5 @@ video = { youtube_id = "p6dpgjxfUIM" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["exporting-reconstructed-cad-model-for-use-in-other-packages"]
+prereqs = []
 status = "stub"

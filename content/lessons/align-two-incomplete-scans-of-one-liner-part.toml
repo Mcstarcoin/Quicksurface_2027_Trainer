@@ -13,5 +13,5 @@ video = { youtube_id = "lsOGizKHhjA" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["reverse-engineering-a-complex-thread-with-QUICKSURFACE"]
+prereqs = []
 status = "stub"

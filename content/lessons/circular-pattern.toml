@@ -13,5 +13,5 @@ video = { youtube_id = "pDZstDqBptk" }
 tools = []
 samples = ["mill_turn_QSF"]
 builtin_example = ""
-prereqs = ["chamfer"]
+prereqs = []
 status = "stub"

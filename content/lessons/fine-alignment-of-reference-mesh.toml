@@ -13,5 +13,5 @@ video = { youtube_id = "RC4xVJQnXIE" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["n-points-alignment"]
+prereqs = []
 status = "stub"

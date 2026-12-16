@@ -13,5 +13,5 @@ video = { youtube_id = "S-SRBb0JDpo" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["mesh-outline"]
+prereqs = []
 status = "stub"

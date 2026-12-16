@@ -13,5 +13,5 @@ video = { youtube_id = "Z1tCBevvfGc" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["wrap-surface"]
+prereqs = []
 status = "stub"

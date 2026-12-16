@@ -13,5 +13,5 @@ video = { youtube_id = "nqYrZkQf0Po" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["bracket"]
+prereqs = []
 status = "stub"

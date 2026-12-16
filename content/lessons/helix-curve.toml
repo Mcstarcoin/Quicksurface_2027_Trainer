@@ -13,5 +13,5 @@ video = { youtube_id = "yinNEMutiec" }
 tools = []
 samples = ["thread_tutorial"]
 builtin_example = ""
-prereqs = ["cut-solids"]
+prereqs = []
 status = "stub"

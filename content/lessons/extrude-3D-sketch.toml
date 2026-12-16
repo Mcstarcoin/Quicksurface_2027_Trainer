@@ -13,5 +13,5 @@ video = { youtube_id = "2itIGd1LVXc" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["3D-sketch"]
+prereqs = []
 status = "stub"

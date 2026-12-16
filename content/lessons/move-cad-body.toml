@@ -13,5 +13,5 @@ video = { youtube_id = "9GvWszsIIUI" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["linear-pattern"]
+prereqs = []
 status = "stub"

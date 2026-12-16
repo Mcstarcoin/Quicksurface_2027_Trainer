@@ -13,5 +13,5 @@ video = { youtube_id = "f2Ld8ulfPWU" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["isolate-hide-show"]
+prereqs = []
 status = "stub"

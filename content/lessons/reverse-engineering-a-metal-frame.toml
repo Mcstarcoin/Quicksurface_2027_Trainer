@@ -13,5 +13,5 @@ video = { youtube_id = "c67kSi3F2ug" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["reverse-engineering-of-an-industrial-part"]
+prereqs = []
 status = "stub"

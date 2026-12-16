@@ -13,5 +13,5 @@ video = { youtube_id = "sKpW7eZOdaQ" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["snap-mode"]
+prereqs = []
 status = "stub"

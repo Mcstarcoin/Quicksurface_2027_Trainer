@@ -13,5 +13,5 @@ video = { youtube_id = "H5pzmDO6AgM" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["export-sketches-in-dxf-file-format"]
+prereqs = []
 status = "stub"

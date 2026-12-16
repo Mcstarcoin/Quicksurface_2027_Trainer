@@ -41,9 +41,9 @@ PATHS = [
     {
         "id": "beginner",
         "title": "Beginner path",
-        "description": "Start here: the quickstart, the basics and alignment, then your first two complete projects.",
+        "description": "Start here: the quickstart, the basics and alignment, then your first complete project.",
         "modules": ["quickstart", "basics", "alignment"],
-        "lessons": ["beginner-course-1", "intermediate-course-2"],
+        "lessons": ["project-mechanical-part"],
     },
     {
         "id": "full",
@@ -168,10 +168,20 @@ def main():
     samples_path.write_text("\n".join(out), encoding="utf-8")
 
     # lessons/<slug>.toml
+    # Tutorials already merged into a combined lesson (listed in its
+    # `replaces`) get no stub of their own.
+    import tomllib
+
+    merged = set()
+    for f in (content / "lessons").glob("*.toml"):
+        merged.update(tomllib.loads(f.read_text(encoding="utf-8")).get("replaces", []))
     previous_in_module = {}
     written = skipped = 0
     for l in lessons:
         slug = l["slug"]
+        if slug in merged:
+            skipped += 1
+            continue
         prev = previous_in_module.get(l["module"])
         previous_in_module[l["module"]] = slug
         path = content / "lessons" / f"{slug}.toml"

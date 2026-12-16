@@ -13,5 +13,5 @@ video = { youtube_id = "NCD_Q1DC5CI" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["diameter-or-radius"]
+prereqs = []
 status = "stub"

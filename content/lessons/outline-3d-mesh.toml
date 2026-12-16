@@ -13,5 +13,5 @@ video = { youtube_id = "uEJqQAAyVTY" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["reconstruction-of-broken-part"]
+prereqs = []
 status = "stub"

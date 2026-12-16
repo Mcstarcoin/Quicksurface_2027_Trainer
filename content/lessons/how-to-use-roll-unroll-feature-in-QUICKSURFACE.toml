@@ -13,5 +13,5 @@ video = { youtube_id = "jlnnvFkOmx8" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["how-to-do-hybrid-modelling-with-QUICKSURFACE"]
+prereqs = []
 status = "stub"

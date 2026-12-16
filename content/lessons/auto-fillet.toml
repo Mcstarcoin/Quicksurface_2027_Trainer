@@ -13,5 +13,5 @@ video = { youtube_id = "kOcuXkHdvmw" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["corner-trim"]
+prereqs = []
 status = "stub"

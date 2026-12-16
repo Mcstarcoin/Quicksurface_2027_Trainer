@@ -13,5 +13,5 @@ video = { youtube_id = "q-pkNtcjACY" }
 tools = []
 samples = ["cardoor"]
 builtin_example = ""
-prereqs = ["reverse-engineering-of-plastic-cap"]
+prereqs = []
 status = "stub"

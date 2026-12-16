@@ -13,5 +13,5 @@ video = { youtube_id = "xOvs5wkVnRA" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["qsai-setup"]
+prereqs = []
 status = "stub"

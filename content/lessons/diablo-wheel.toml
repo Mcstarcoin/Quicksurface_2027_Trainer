@@ -13,5 +13,5 @@ video = { youtube_id = "_qnBSeMupBs" }
 tools = []
 samples = ["rim_insert"]
 builtin_example = ""
-prereqs = ["bosch-drill"]
+prereqs = []
 status = "stub"

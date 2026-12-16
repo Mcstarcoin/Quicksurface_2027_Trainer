@@ -13,5 +13,5 @@ video = { youtube_id = "IkVpK-lEbmU" }
 tools = []
 samples = ["bumper_insert"]
 builtin_example = ""
-prereqs = ["game-controller"]
+prereqs = []
 status = "stub"

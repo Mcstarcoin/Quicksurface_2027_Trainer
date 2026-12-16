@@ -13,5 +13,5 @@ video = { youtube_id = "MK7pCmyMkvg" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["extend-surface"]
+prereqs = []
 status = "stub"

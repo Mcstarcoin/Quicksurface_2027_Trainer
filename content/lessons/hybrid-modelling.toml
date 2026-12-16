@@ -13,5 +13,5 @@ video = { youtube_id = "brzY28_w6ic" }
 tools = []
 samples = ["spindle"]
 builtin_example = ""
-prereqs = ["variable-pitch-thread"]
+prereqs = []
 status = "stub"

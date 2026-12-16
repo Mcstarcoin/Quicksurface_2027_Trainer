@@ -13,5 +13,5 @@ video = { youtube_id = "fj-3mhXmSKA" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["parametric-history-based-modelling"]
+prereqs = []
 status = "stub"

@@ -13,5 +13,5 @@ video = { youtube_id = "JaKijy4iJAA" }
 tools = []
 samples = ["npointsalign"]
 builtin_example = ""
-prereqs = ["show-mirrored-points"]
+prereqs = ["square-a-scan"]
 status = "stub"

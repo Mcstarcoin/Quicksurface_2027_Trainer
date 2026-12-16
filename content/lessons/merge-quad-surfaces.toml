@@ -13,5 +13,5 @@ video = { youtube_id = "A-kpzsZf5Ww" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["automatic-surfacing"]
+prereqs = []
 status = "stub"

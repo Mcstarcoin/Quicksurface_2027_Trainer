@@ -13,5 +13,5 @@ video = { youtube_id = "atlXnNk6GVk" }
 tools = []
 samples = ["Z900_Cowl"]
 builtin_example = ""
-prereqs = ["reverse-engineering-of-turbine"]
+prereqs = []
 status = "stub"

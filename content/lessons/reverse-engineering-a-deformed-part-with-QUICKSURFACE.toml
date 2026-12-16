@@ -13,5 +13,5 @@ video = { youtube_id = "trNCtTfbXjk" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["fan-base-reconstruction"]
+prereqs = []
 status = "stub"

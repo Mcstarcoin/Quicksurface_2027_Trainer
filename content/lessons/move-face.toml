@@ -13,5 +13,5 @@ video = { youtube_id = "YIvJUJt1ksU" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["revolved-feature"]
+prereqs = []
 status = "stub"

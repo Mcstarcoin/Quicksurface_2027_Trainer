@@ -13,5 +13,5 @@ video = { youtube_id = "hnRLSB6b_z4" }
 tools = []
 samples = ["turbine"]
 builtin_example = ""
-prereqs = ["car-door-decal"]
+prereqs = []
 status = "stub"

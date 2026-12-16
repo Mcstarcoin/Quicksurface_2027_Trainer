@@ -13,5 +13,5 @@ video = { youtube_id = "UnH9gZe3xFg" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["extruded-feature"]
+prereqs = []
 status = "stub"

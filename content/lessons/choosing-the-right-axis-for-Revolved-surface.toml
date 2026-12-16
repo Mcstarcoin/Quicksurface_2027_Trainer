@@ -13,5 +13,5 @@ video = { youtube_id = "z4ZibsvEQ5M" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["extending-free-form-surface"]
+prereqs = []
 status = "stub"

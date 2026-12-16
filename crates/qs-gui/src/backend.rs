@@ -50,6 +50,19 @@ pub struct Step {
     pub tip: String,
     /// "mm:ss" or "h:mm:ss", empty when the step has no timestamp.
     pub video_at: String,
+    /// The video this step's timestamp belongs to.
+    pub youtube_id: Option<String>,
+    /// Index into the lesson's parts, when the lesson has parts.
+    pub part: Option<usize>,
+}
+
+/// One official tutorial covered by a lesson that combines several.
+#[derive(Clone, Debug, Default)]
+pub struct Part {
+    pub title: String,
+    pub youtube_id: String,
+    pub official_url: String,
+    pub minutes: u32,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -72,6 +85,8 @@ pub struct Lesson {
     pub summary: String,
     pub official_url: String,
     pub youtube_id: Option<String>,
+    /// The official tutorials this lesson covers; empty for a one-video lesson.
+    pub parts: Vec<Part>,
     pub tools: Vec<String>,
     pub samples: Vec<String>,
     pub builtin_example: String,

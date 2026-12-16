@@ -13,5 +13,5 @@ video = { youtube_id = "qoUruzPhgPE" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["outline-3d-mesh"]
+prereqs = []
 status = "stub"

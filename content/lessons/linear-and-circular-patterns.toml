@@ -13,5 +13,5 @@ video = { youtube_id = "-QunnxE7QnA" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["mirror-in-2D-sketch"]
+prereqs = []
 status = "stub"

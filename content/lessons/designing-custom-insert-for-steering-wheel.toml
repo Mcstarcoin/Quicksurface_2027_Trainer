@@ -13,5 +13,5 @@ video = { youtube_id = "gMepRiogM9k" }
 tools = []
 samples = ["bmw_steering_wheel"]
 builtin_example = ""
-prereqs = ["reverse-engineering-of-coolant-outlet-flange-with-QUICKSURFACE"]
+prereqs = []
 status = "stub"

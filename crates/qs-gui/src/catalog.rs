@@ -2,7 +2,8 @@
 //! compiled into the binary.
 
 use crate::backend::{
-    ContentStatus, Course, Difficulty, LearningPath, Lesson, Module, QuizQuestion, Sample, Step,
+    ContentStatus, Course, Difficulty, LearningPath, Lesson, Module, Part, QuizQuestion, Sample,
+    Step,
 };
 
 /// Load the embedded catalog.
@@ -47,6 +48,16 @@ pub fn from_catalog(cat: &qs_catalog::Catalog) -> Course {
             summary: l.summary.clone(),
             official_url: l.official_url.clone(),
             youtube_id: Some(l.video.youtube_id.clone()).filter(|s| !s.is_empty()),
+            parts: l
+                .parts
+                .iter()
+                .map(|p| Part {
+                    title: p.title.clone(),
+                    youtube_id: p.youtube_id.clone(),
+                    official_url: p.official_url.clone(),
+                    minutes: p.minutes,
+                })
+                .collect(),
             tools: l.tools.clone(),
             samples: l.samples.clone(),
             builtin_example: l.builtin_example.clone(),
@@ -67,6 +78,8 @@ pub fn from_catalog(cat: &qs_catalog::Catalog) -> Course {
                     expect: s.expect.clone(),
                     tip: s.tip.clone(),
                     video_at: s.video_at.clone(),
+                    youtube_id: Some(l.step_youtube_id(s).to_string()).filter(|s| !s.is_empty()),
+                    part: (!l.parts.is_empty()).then_some(s.part),
                 })
                 .collect(),
             quiz: l

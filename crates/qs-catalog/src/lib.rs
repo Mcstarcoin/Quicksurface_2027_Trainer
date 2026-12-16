@@ -24,8 +24,8 @@ use std::path::{Path, PathBuf};
 use include_dir::{include_dir, Dir};
 
 pub use model::{
-    parse_timestamp, Difficulty, LearningPath, Lesson, LessonStatus, Module, QuizQuestion, Sample,
-    Step, Video,
+    parse_timestamp, Difficulty, LearningPath, Lesson, LessonStatus, Module, Part, QuizQuestion,
+    Sample, Step, Video,
 };
 pub use search::Filter;
 pub use validate::{Issue, Severity, ValidationReport};

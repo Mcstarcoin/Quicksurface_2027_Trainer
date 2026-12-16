@@ -67,11 +67,12 @@ impl ProgressStore {
     /// Open (or start) `progress.json` in `dir`.
     pub fn open_in(dir: &Path, course: CourseInfo) -> Result<Self> {
         let path = dir.join(FILE_NAME);
-        let data = if path.exists() {
+        let mut data = if path.exists() {
             load(&path)?
         } else {
             ProgressData::default()
         };
+        data.carry_over_renamed(&course);
         Ok(Self {
             path: Some(path),
             data,

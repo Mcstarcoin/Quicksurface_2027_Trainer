@@ -111,9 +111,9 @@ rule = { kind = "lessons_completed", count = 10 }
 [[badge]]
 id = "halfway"
 name = "Halfway There"
-description = "Finish 73 lessons."
+description = "Finish 28 lessons."
 icon = "⛰️"
-rule = { kind = "lessons_completed", count = 73 }
+rule = { kind = "lessons_completed", count = 28 }
 
 [[badge]]
 id = "completionist"

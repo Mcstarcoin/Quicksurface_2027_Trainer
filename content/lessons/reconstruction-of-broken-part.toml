@@ -13,5 +13,5 @@ video = { youtube_id = "tUMtCvB5a68" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["replacement-panels-for-race-cars"]
+prereqs = []
 status = "stub"

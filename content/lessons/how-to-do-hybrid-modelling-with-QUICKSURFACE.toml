@@ -13,5 +13,5 @@ video = { youtube_id = "1QutnLkd560" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["reverse-engineering-a-deformed-part-with-QUICKSURFACE"]
+prereqs = []
 status = "stub"

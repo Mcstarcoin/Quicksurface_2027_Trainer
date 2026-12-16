@@ -13,5 +13,5 @@ video = { youtube_id = "IOUXruUKusU" }
 tools = []
 samples = ["variable_thread"]
 builtin_example = ""
-prereqs = ["diablo-wheel"]
+prereqs = []
 status = "stub"

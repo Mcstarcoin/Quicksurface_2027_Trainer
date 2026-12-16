@@ -13,5 +13,5 @@ video = { youtube_id = "2JSqNVJR7So" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["designing-custom-insert-for-steering-wheel"]
+prereqs = []
 status = "stub"

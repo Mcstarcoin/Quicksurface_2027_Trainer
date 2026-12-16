@@ -13,5 +13,5 @@ video = { youtube_id = "gfWJP1fHowQ" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["organising-objects-explorer"]
+prereqs = []
 status = "stub"

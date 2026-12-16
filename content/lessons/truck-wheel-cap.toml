@@ -13,5 +13,5 @@ video = { youtube_id = "sRGduVmFzFo" }
 tools = []
 samples = ["HubCap_Wheel_Truck"]
 builtin_example = ""
-prereqs = ["winglet"]
+prereqs = []
 status = "stub"

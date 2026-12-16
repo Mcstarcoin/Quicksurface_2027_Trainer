@@ -13,5 +13,5 @@ video = { youtube_id = "BIl7TU4yTSU" }
 tools = []
 samples = ["mechanicalpart"]
 builtin_example = ""
-prereqs = ["beginner-course-1"]
+prereqs = []
 status = "stub"

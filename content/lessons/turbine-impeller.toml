@@ -13,5 +13,5 @@ video = { youtube_id = "rCDabCChODw" }
 tools = []
 samples = ["Impellerv2_mesh"]
 builtin_example = ""
-prereqs = ["reverse-engineering-bumper-insert"]
+prereqs = []
 status = "stub"

@@ -13,5 +13,5 @@ video = { youtube_id = "YpTJ2dHkpFI" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["2d-sketching-revolved-and-extruded-surfaces"]
+prereqs = []
 status = "stub"

@@ -13,5 +13,5 @@ video = { youtube_id = "tiKHc_riEKw" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["fit-primitives-in-2D-sketch-mode"]
+prereqs = []
 status = "stub"

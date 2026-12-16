@@ -13,5 +13,5 @@ video = { youtube_id = "slYwa49rpbI" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["tapered-extruded-surface"]
+prereqs = []
 status = "stub"

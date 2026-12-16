@@ -13,5 +13,5 @@ video = { youtube_id = "kTvna6N4DdU" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["straightness"]
+prereqs = []
 status = "stub"

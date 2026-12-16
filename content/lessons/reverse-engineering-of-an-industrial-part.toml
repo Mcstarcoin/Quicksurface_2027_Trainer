@@ -13,5 +13,5 @@ video = { youtube_id = "-K8nULkfOHM" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["parametric-freeform-surfacing"]
+prereqs = []
 status = "stub"

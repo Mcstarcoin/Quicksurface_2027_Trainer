@@ -13,5 +13,5 @@ video = { youtube_id = "-aCmjPPKhn0" }
 tools = []
 samples = []
 builtin_example = ""
-prereqs = ["transfer-sketches-to-SOLIDWORKS-with-IGES"]
+prereqs = []
 status = "stub"
